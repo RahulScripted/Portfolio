@@ -1,7 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 
-// TechText is a heavy canvas effect — load it after first paint so the LCP
-// heading renders instantly as plain text, then the effect layers on top.
 const TechText = lazy(() => import("@components/shared/TechText"));
 
 export default function Masthead() {
@@ -12,7 +10,6 @@ export default function Masthead() {
 
   const [showFx, setShowFx] = useState(false);
   useEffect(() => {
-    // Defer the canvas until the browser is idle so it never blocks LCP.
     const run = () => setShowFx(true);
     const id = "requestIdleCallback" in window
       ? window.requestIdleCallback(run, { timeout: 1500 })
@@ -36,9 +33,6 @@ export default function Masthead() {
             className="relative mx-auto flex items-center justify-center font-display font-normal text-ink leading-[0.9] tracking-[-0.02em]"
             style={{ fontSize: "clamp(44px, 9vw, 108px)", height: "clamp(56px, 11vw, 128px)" }}
           >
-            {/* Plain text paints instantly (LCP) and is the heading's accessible
-                content. When the canvas mounts it fades to opacity 0 — still real
-                text in the layout and a11y tree, so the heading is never empty. */}
             <span style={{ opacity: showFx ? 0 : 1 }}>Rahul Goswami</span>
             {showFx && (
               <span aria-hidden="true" className="absolute inset-0">
@@ -70,7 +64,6 @@ export default function Masthead() {
           </p>
         </div>
         <div className="mt-1 border-y-[3px] border-ink py-[7px] font-gothic text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-ink-soft">
-          {/* Desktop: single row with pipes */}
           <div className="hidden md:flex items-center justify-center gap-x-[22px]">
             <span>{dateStr}</span>
             <span className="text-ink-soft/50" aria-hidden="true">|</span>
@@ -80,7 +73,6 @@ export default function Masthead() {
             <span className="text-ink-soft/50" aria-hidden="true">|</span>
             <span>Open to Opportunities</span>
           </div>
-          {/* Mobile & tablet: stacked rows, each label left with its value right */}
           <div className="flex flex-col gap-y-1 md:hidden">
             <div className="flex items-center justify-between gap-3">
               <span>{dateStr}</span>

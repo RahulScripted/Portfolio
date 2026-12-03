@@ -3,14 +3,12 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import "./index.css";
 
-// Critical above-the-fold — loaded eagerly
 import Loader from "@components/loader";
 import Masthead from "@components/masthead";
 import Nav from "@components/nav";
 import Hero from "@components/hero";
 import InfiniteRibbon from "@components/infinite-ribbon";
 
-// Below-the-fold sections — lazy loaded
 const Projects = lazy(() => import("@components/projects"));
 const LabReport = lazy(() => import("@components/lab-report"));
 const Career = lazy(() => import("@components/career"));
@@ -20,7 +18,6 @@ const CaseStudies = lazy(() => import("@components/case-studies"));
 const Contact = lazy(() => import("@components/contact"));
 const Footer = lazy(() => import("@components/footer"));
 
-// Separate route — lazy loaded
 const BookCall = lazy(() => import("@components/book-call"));
 const CaseStudyDetail = lazy(() => import("@components/case-studies/detail"));
 const NotFound = lazy(() => import("@components/not-found"));
@@ -29,7 +26,6 @@ const Terms = lazy(() => import("@components/legal/Terms"));
 
 import CookieConsent from "@components/cookie-consent";
 
-// Minimal fallback for lazy sections (invisible, no layout shift)
 const SectionFallback = () => <div className="min-h-[200px]" />;
 
 function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" }) {
@@ -54,7 +50,7 @@ function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" 
   useEffect(() => {
     if (!anchorId || shown) return;
     const onNav = (e) => {
-      if (e.detail === anchorId) setShown(true);
+      if (e.detail === anchorId || e.detail === "all") setShown(true);
     };
     window.addEventListener("defermount:show", onNav);
     if (window.location.hash === `#${anchorId}`) setShown(true);
@@ -68,7 +64,6 @@ function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" 
   );
 }
 
-// Ink curtain that wipes in then out on every route change
 const pageFade = {
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.25, 0.1, 0.25, 1] } },
@@ -157,6 +152,7 @@ function MainSite() {
   );
 }
 
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);

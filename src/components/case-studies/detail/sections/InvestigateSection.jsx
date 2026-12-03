@@ -27,7 +27,6 @@ export default function InvestigateSection({ data }) {
         {...settle(0.15)}
         className="bg-paper-warm border border-rule rounded-lg p-4 sm:p-6"
       >
-        {/* Desktop: horizontal flow with arrows */}
         <div className="hidden lg:flex items-stretch">
           {data.findings.map((finding, idx) => {
             const Icon = findingIcons[idx % findingIcons.length];
@@ -53,7 +52,6 @@ export default function InvestigateSection({ data }) {
           })}
         </div>
 
-        {/* Mobile/Tablet: stacked with vertical connectors */}
         <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
           {data.findings.map((finding, idx) => {
             const Icon = findingIcons[idx % findingIcons.length];

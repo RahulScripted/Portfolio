@@ -18,13 +18,11 @@
 
 @layer base {
   :root {
-    /* ─── Design Tokens ─────────────────────────────────────── */
     --color-paper: #fbfaf5;
     --color-ink: #16140f;
     --color-stamp: #a6382c;
     --color-pipe: #d8cdb2;
 
-    /* Fluid type scale */
     --text-hero: clamp(38px, 6.6vw, 84px);
     --text-section: clamp(28px, 4vw, 46px);
     --text-featured: clamp(22px, 3.2vw, 34px);
@@ -33,11 +31,9 @@
 
   html {
     scroll-behavior: smooth;
-    /* Reserve scrollbar space so toggling overflow (loader lock) doesn't reflow */
     scrollbar-gutter: stable;
   }
 
-  /* Remove focus outline on recharts elements and all SVG */
   .recharts-wrapper,
   .recharts-surface,
   .recharts-sector,
@@ -57,7 +53,6 @@
     overflow-x: hidden;
   }
 
-  /* Paper grain */
   body::after {
     content: "";
     position: fixed;
@@ -69,7 +64,6 @@
     background-size: 256px 256px;
   }
 
-  /* SVG rough filter for stamp effects */
   #rg-filter {
     position: absolute;
     width: 0;
@@ -78,7 +72,6 @@
 }
 
 @layer components {
-  /* Section heading pattern */
   .section-eyebrow {
     @apply font-gothic text-2xs font-bold uppercase tracking-[0.18em] text-stamp;
   }
@@ -90,17 +83,14 @@
     font-size: clamp(28px, 4vw, 46px);
   }
 
-  /* Tech tag */
   .tech-tag {
     @apply inline-flex items-center border border-ink px-2.5 py-[3px] font-mono text-[11px] font-medium text-ink;
   }
 
-  /* Editorial link underline */
   .link-editorial {
     @apply border-b border-stamp text-stamp font-gothic text-xs font-bold uppercase tracking-[0.08em] hover:text-ink hover:border-ink transition-colors duration-150;
   }
 
-  /* Dropcap for first paragraph */
   .dropcap::first-letter {
     float: left;
     font-family: "Playfair Display", Georgia, serif;
@@ -123,7 +113,6 @@
   }
 }
 
-/* 404 curved-text spinner */
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
@@ -133,7 +122,6 @@
   }
 }
 
-/* Loader grain overlay */
 .fm-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 256px 256px;
@@ -142,7 +130,6 @@
   z-index: 6;
 }
 
-/* ── Loader scene ── */
 .fm-intro {
   position: fixed;
   inset: 0;
@@ -156,8 +143,6 @@
   overflow: hidden;
   cursor: none;
   user-select: none;
-  /* Promote to its own composite layer so the zoom/scale transform is handled
-     by the compositor and never registers as page-level layout shift. */
   will-change: transform;
   transform: translateZ(0);
   contain: layout paint;
@@ -281,7 +266,6 @@
   background: #2a2520;
 }
 
-/* Lens — exact from source */
 .fm-lens {
   z-index: 6;
   pointer-events: none;
@@ -440,7 +424,7 @@
   }
   .fm-col:nth-child(n + 4) {
     display: none;
-  } /* show only 3 cols on small screens */
+  }
   .fm-col-h {
     font-size: 5.5px;
   }
@@ -479,7 +463,6 @@
   }
 }
 
-/* ── Mobile Loader ── */
 .mobile-loader {
   position: fixed;
   inset: 0;
@@ -499,7 +482,6 @@
   opacity: 0;
 }
 
-/* Ghost Animation */
 #ghost {
   position: relative;
   scale: 0.8;
@@ -793,7 +775,6 @@
   }
 }
 
-/* Countdown */
 .mobile-loader__countdown {
   position: absolute;
   bottom: 40px;
@@ -823,7 +804,6 @@
   opacity: 0.6;
 }
 
-/* Skip button */
 .mobile-loader__skip {
   position: absolute;
   bottom: 40px;
@@ -913,7 +893,6 @@
   filter: blur(12px);
 }
 
-/* Composited fade-in (no layout shift) */
 @keyframes fadeIn {
   from {
     opacity: 0;

@@ -2,7 +2,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -18,9 +17,7 @@ export default defineConfig({
     },
   },
   build: {
-    // Target modern browsers for smaller output
     target: 'es2020',
-    // Enable CSS code splitting
     cssCodeSplit: true,
     rollupOptions: {
       onwarn(warning, warn) {
@@ -29,14 +26,12 @@ export default defineConfig({
       },
       output: {
         manualChunks: {
-          // Vendor chunks — split heavy libs so they cache independently
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-motion': ['framer-motion'],
           'vendor-charts': ['recharts'],
         },
       },
     },
-    // Increase warning limit since we're properly splitting now
     chunkSizeWarningLimit: 450,
   },
 })

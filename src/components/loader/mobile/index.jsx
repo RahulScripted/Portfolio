@@ -2,9 +2,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { randomLuffyLine } from "../messages";
 
-// Dynamically calculates grid configuration based on window width
 const getGridConfig = () => {
-  // Mobile: only 2 cards, stacked in a single column
   return {
     numCards: 2,
     cols: 1,
@@ -15,17 +13,14 @@ const getGridConfig = () => {
   };
 };
 
-// Generates the animation path so the search icon moves between the 2 cards
 const generateSearchPath = (config) => {
   const { numCards, xBase, yBase, yStep } = config;
 
-  // One position per card (single column, stacked)
   const positions = [];
   for (let i = 0; i < numCards; i++) {
     positions.push({ x: xBase, y: yBase + i * yStep });
   }
 
-  // Go from card 1 -> card 2 -> back to card 1 for a smooth loop
   const path = [...positions, positions[0]];
 
   return {
@@ -49,7 +44,6 @@ function AnimatedLoadingSkeleton() {
     controls.start(generateSearchPath(config));
   }, [controls]);
 
-  // No layout-affecting entrance animation — avoids cumulative layout shift.
   const frameVariants = {
     hidden: { opacity: 1 },
     visible: { opacity: 1 },
@@ -85,7 +79,6 @@ function AnimatedLoadingSkeleton() {
       initial="hidden"
       animate="visible"
     >
-      {/* Masthead rule with "Searching" label to match editorial theme */}
       <div className="flex items-center gap-3 mb-4">
         <motion.span
           className="font-gothic text-[11px] font-bold uppercase tracking-[0.18em] text-stamp whitespace-nowrap"
@@ -98,7 +91,6 @@ function AnimatedLoadingSkeleton() {
       </div>
 
       <div className="relative overflow-hidden bg-paper p-8">
-        {/* Search icon with animation */}
         <motion.div
           className="absolute z-10 pointer-events-none"
           animate={controls}
@@ -126,7 +118,6 @@ function AnimatedLoadingSkeleton() {
           </motion.div>
         </motion.div>
 
-        {/* Grid of animated cards */}
         <div className="grid grid-cols-1 gap-4">
           {[...Array(config.numCards)].map((_, i) => (
             <motion.div
@@ -177,7 +168,6 @@ export default function MobileLoader({ onComplete }) {
   const timeoutRef = useRef(null);
   const revealRef = useRef(null);
 
-  // Load the heavy reveal video lazily (keeps it off the initial critical path).
   useEffect(() => {
     let active = true;
     import("@assets/videos/luffy.mp4").then((m) => active && setLuffy(m.default));
@@ -196,8 +186,8 @@ export default function MobileLoader({ onComplete }) {
 
   useEffect(() => {
     if (done) return;
-    revealRef.current = setTimeout(() => setRevealing(true), 2100); // Luffy reveal
-    timeoutRef.current = setTimeout(exit, 3400); // then fade out
+    revealRef.current = setTimeout(() => setRevealing(true), 2100);
+    timeoutRef.current = setTimeout(exit, 3400);
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (revealRef.current) clearTimeout(revealRef.current);

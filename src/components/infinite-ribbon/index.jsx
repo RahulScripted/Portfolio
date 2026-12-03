@@ -1,9 +1,3 @@
-/**
- * InfiniteRibbon — a scrolling marquee "police tape" band.
- * Adapted to JSX. Keeps the original yellow-on-black tape look and leans
- * into the detective / crime-scene theme (clues, cases, evidence).
- * Respects prefers-reduced-motion.
- */
 
 const ribbonAnimationStyles = `
 @keyframes rg-infinite-ribbon {
@@ -22,7 +16,6 @@ const ribbonAnimationStyles = `
 }
 `;
 
-// Diagonal hazard stripes used as the separator between phrases
 const hazardStripes =
   "repeating-linear-gradient(45deg, #16140f 0, #16140f 8px, transparent 8px, transparent 16px)";
 
@@ -58,7 +51,6 @@ export default function InfiniteRibbon({
             <span className="font-mono text-[13px] font-bold uppercase tracking-[0.22em]">
               {children}
             </span>
-            {/* Hazard-stripe separator — reads like police tape */}
             <span
               aria-hidden="true"
               className="mx-6 inline-block h-[14px] w-16 shrink-0"

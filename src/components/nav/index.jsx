@@ -18,12 +18,10 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll to top on route change
   useEffect(() => {
     requestAnimationFrame(() => window.scrollTo(0, 0));
   }, [location.pathname]);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = "hidden";

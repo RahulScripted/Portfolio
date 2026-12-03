@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import ContactLeft from "./components/left-part";
 import ContactRight from "./components/right-part";
 
-// Web3Forms access key — public by design (submit-only). Configurable via env.
 const ACCESS_KEY =
   import.meta.env.VITE_WEB3FORMS_KEY || "2bfd616f-a72b-43ee-aa32-ff8f1b5f2f2f";
 
@@ -24,7 +23,6 @@ export default function Contact() {
 
   const onChange = (e) => {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
-    // Clear error for field being edited
     if (errors[e.target.name]) setErrors((prev) => ({ ...prev, [e.target.name]: undefined }));
   };
 

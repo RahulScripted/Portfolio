@@ -3,20 +3,17 @@ import tsSvg  from "@assets/svgs/typescript.svg";
 import cppSvg from "@assets/svgs/cplusplus.svg";
 import cssSvg from "@assets/svgs/css3.svg";
 
-/** Skill radar data — values map to rank thresholds */
 export const RADAR_DATA = [
-  { subject: "Frontend", value: 96 }, // SS+
-  { subject: "Backend",  value: 72 }, // S
-  { subject: "DSA",      value: 89 }, // SS
-  { subject: "Mobile Development",   value: 90 }, // A
-  { subject: "System Design",   value: 65 }, // A
-  { subject: "UI/UX",    value: 95 }, // S
+  { subject: "Frontend", value: 96 },
+  { subject: "Backend",  value: 72 },
+  { subject: "DSA",      value: 89 },
+  { subject: "Mobile Development",   value: 90 },
+  { subject: "System Design",   value: 65 },
+  { subject: "UI/UX",    value: 95 },
 ];
 
-/** Overall rank is SS (weighted: Frontend SS+ + DSA SS anchor the average up) */
 export const RADAR_OVERALL = "SS";
 
-/** Top language icons shown in GitHub stats tile */
 export const LANG_ICONS = [
   { src: jsSvg,  alt: "JavaScript" },
   { src: tsSvg,  alt: "TypeScript" },
@@ -24,10 +21,6 @@ export const LANG_ICONS = [
   { src: cssSvg, alt: "CSS" },
 ];
 
-/**
- * Rank thresholds — shared between RadarChart and any future rank display
- * @type {{ label: string, min: number, color: string }[]}
- */
 export const RANKS = [
   { label: "SSS", min: 95, color: "#8B0000" },
   { label: "SS+", min: 88, color: "#A6382C" },

@@ -74,7 +74,6 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
         </PieChart>
       </ResponsiveContainer>
 
-      {/* Centre label — shows active segment, otherwise total */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
         {activeSegment ? (
           <>

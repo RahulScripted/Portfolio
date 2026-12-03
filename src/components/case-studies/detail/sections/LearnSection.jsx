@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { settle } from "@animations";
 
 export default function LearnSection({ data }) {
-  // Extract key learnings from the description
   const sentences = data.description
     .split(/\.\s+/)
     .map((s) => s.trim().replace(/\.$/, ""))
@@ -34,7 +33,6 @@ export default function LearnSection({ data }) {
               {...settle(0.2 + idx * 0.1)}
               className="relative bg-paper border border-rule rounded-lg p-4 overflow-hidden"
             >
-              {/* Large background number */}
               <span className="absolute top-0 right-2 text-[5rem] leading-none font-display font-bold text-stamp/5 select-none pointer-events-none">
                 {learning.number}
               </span>

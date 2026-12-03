@@ -17,7 +17,6 @@ export default async function handler(req, res) {
       fetch(`https://api.github.com/users/${username}`, { headers }),
       fetch(`https://api.github.com/users/${username}/repos?per_page=100&type=owner`, { headers }),
       fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=${yParam}`),
-      // Events API gives us recent push events to fill the gap
       fetch(`https://api.github.com/users/${username}/events?per_page=100`, { headers }),
     ]);
 
@@ -34,7 +33,6 @@ export default async function handler(req, res) {
       ? [...new Set(repos.map((r) => r.language).filter(Boolean))]
       : [];
 
-    // Get contribution days from the external API
     let days = contrib.contributions ?? [];
 
     if (!isYear && Array.isArray(events) && days.length > 0) {
@@ -52,7 +50,6 @@ export default async function handler(req, res) {
             }
           }
 
-          // Append missing days
           const cursor = new Date(lastDate + "T00:00:00Z");
           while (true) {
             cursor.setUTCDate(cursor.getUTCDate() + 1);

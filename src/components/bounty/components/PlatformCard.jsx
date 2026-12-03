@@ -14,10 +14,8 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
 
   return (
     <div className="relative bg-paper-warm p-4 flex flex-col h-full">
-      {/* Center tape */}
       <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
 
-      {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <img src={icon} alt={name} className="w-6 h-6 object-contain" />
@@ -38,7 +36,6 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         )}
       </div>
 
-      {/* Empty state — shown when the platform data couldn't load */}
       {empty ? (
         <div className="flex-1 flex items-center justify-center">
           <EmptyState
@@ -49,7 +46,6 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         </div>
       ) : (
        <>
-      {/* Donut — grows to fill */}
       {hasDonut && (
         <div className="flex-1 flex flex-col">
           <DonutChart
@@ -82,7 +78,6 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         </div>
       )}
 
-      {/* Stats grid */}
       <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {stats.map(({ label, value }) => (
           <div key={label} className="border border-rule p-1.5 sm:p-2">

@@ -8,7 +8,6 @@ const rotations = [-2, 1.5, -1.5, 2, -1, 1.8, -1.6, -2, 1.4, -1.6, 2, 3];
 const allCardIds = mobileZones.flatMap((z) => z.cards);
 
 function pinCenter(el, boardEl) {
-  // Walk up the offset tree relative to boardEl for scroll-safe coords
   let top = 0, left = 0;
   let node = el;
   while (node && node !== boardEl) {
@@ -90,7 +89,6 @@ export default function MobileBoard() {
       <div ref={boardRef} className="relative max-w-[600px] mx-auto px-4 pb-8">
         <svg ref={svgRef} className="absolute top-0 left-0 pointer-events-none z-[1] overflow-visible" />
 
-        {/* Suspect card */}
         <div className="flex justify-center mb-6 relative z-[2]">
           <div ref={suspectRef} className="w-[200px] bg-paper-bright border border-rule shadow-[3px_4px_10px_rgba(0,0,0,0.2)] px-[14px] pt-[14px] pb-[16px] -rotate-[1.2deg]">
             <div className="w-full h-[140px] mb-[10px] border border-ink/20 overflow-hidden">
@@ -104,7 +102,6 @@ export default function MobileBoard() {
 
 
 
-        {/* Zones */}
         {mobileZones.map((zone, zoneIdx) => (
           <div key={zone.id} className="relative mb-6" style={{ zIndex: 10 + zoneIdx }}>
             <div className="font-mono text-[11px] tracking-[0.2em] text-ink bg-[#f4e07a] px-[9px] py-[3px] shadow-[2px_2px_4px_rgba(0,0,0,0.2)] -rotate-[2deg] w-fit mb-3 uppercase">
@@ -133,7 +130,6 @@ export default function MobileBoard() {
                     <div className="absolute bottom-[6px] right-[6px] font-mono text-[8px] font-bold text-stamp px-1 py-[1px] -rotate-[8deg] rounded-[3px]">
                       {node.badge}
                     </div>
-                    {/* Case note tooltip - appears above card on click */}
                     {isActive && (
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[180px] bg-paper-warm border-l-4 border-stamp px-[10px] py-[8px] font-mono text-[11px] leading-[1.4] shadow-[2px_3px_6px_rgba(0,0,0,0.2)]">
                         <div className="font-mono text-[9px] tracking-[0.12em] text-stamp uppercase mb-1">Case Note</div>

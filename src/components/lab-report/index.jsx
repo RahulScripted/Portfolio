@@ -13,17 +13,14 @@ export default function LabReport() {
           aside="Tools used to design, build, debug and ship production software."
         />
 
-        {/* Intro line */}
         <p className="mb-6 font-mono text-[13px] text-ink-soft max-w-[480px]">
           My primary focus is frontend and product engineering, supported by the tools I use for application architecture, API integration, testing, performance and deployment.
         </p>
 
-        {/* Desktop board */}
         <div className="hidden sm:block">
           <DesktopBoard />
         </div>
 
-        {/* Mobile board */}
         <div className="block sm:hidden pt-6">
           <MobileBoard />
         </div>

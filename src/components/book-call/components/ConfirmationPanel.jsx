@@ -11,7 +11,6 @@ export default function ConfirmationPanel({ name, time, email }) {
       transition={{ duration: 0.45 }}
       className="border-2 border-ink bg-paper-warm p-8 sm:p-12 text-center"
     >
-      {/* Stamp: rough filter on border span only, text stays clean */}
       <div className="relative inline-block mb-6 -rotate-[4deg]">
         <span
           aria-hidden="true"

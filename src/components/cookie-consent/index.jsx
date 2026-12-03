@@ -4,22 +4,17 @@ import { Link } from "react-router-dom";
 
 const STORAGE_KEY = "cookie_consent";
 
-/**
- * Minimal, theme-matched cookie consent banner.
- * Remembers the choice in localStorage so it only shows once.
- */
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     try {
       if (!localStorage.getItem(STORAGE_KEY)) {
-        // Small delay so it doesn't fight the intro loader
         const t = setTimeout(() => setVisible(true), 1200);
         return () => clearTimeout(t);
       }
     } catch {
-      /* localStorage unavailable — skip banner */
+      void 0;
     }
   }, []);
 
@@ -27,7 +22,7 @@ export default function CookieConsent() {
     try {
       localStorage.setItem(STORAGE_KEY, choice);
     } catch {
-      /* ignore */
+      void 0;
     }
     setVisible(false);
   };

@@ -6,7 +6,6 @@ export default function DesktopBoard() {
   return (
     <div className="relative min-h-[700px]">
 
-      {/* SVG threads */}
       <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
         {threads.map((t, i) => (
           <path
@@ -23,7 +22,6 @@ export default function DesktopBoard() {
         ))}
       </svg>
 
-      {/* Center subject card */}
       <div className="absolute left-[calc(50%+30px)] top-1/2 z-[2] w-[205px] -translate-x-1/2 -translate-y-1/2 -rotate-[2deg] bg-ink text-paper px-[22px] py-[22px] text-center shadow-[8px_10px_0_rgba(0,0,0,0.18)]">
         <span className="absolute -top-[9px] left-[14px] w-[44px] h-[16px] bg-[#eadf8c] opacity-90 -rotate-[8deg]" />
         <span className="absolute -top-[9px] right-[14px] w-[44px] h-[16px] bg-[#eadf8c] opacity-90 rotate-[7deg]" />
@@ -33,7 +31,6 @@ export default function DesktopBoard() {
         <p className="font-mono text-[10px] text-paper/60 uppercase tracking-[0.06em]">Software Engineer</p>
       </div>
 
-      {/* Tech nodes */}
       {nodes.map((node) => (
         <div
           key={node.id}
@@ -52,7 +49,6 @@ export default function DesktopBoard() {
         </div>
       ))}
 
-      {/* Case notes */}
       <div className="absolute left-[2%] top-[72%] w-[180px] bg-paper-warm border-l-4 border-stamp px-[14px] py-[18px] font-mono text-[11px] leading-[1.5] shadow-[0_12px_25px_rgba(37,29,20,0.13)] rotate-[-5deg]">
         <strong className="block font-display text-[18px] mb-[6px]">Finding #01</strong>
         React + TypeScript form the core of the frontend workflow.

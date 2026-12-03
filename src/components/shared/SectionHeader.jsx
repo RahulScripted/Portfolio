@@ -1,7 +1,3 @@
-/**
- * Reusable section header with editorial styling.
- * Used across all major portfolio sections.
- */
 export default function SectionHeader({ eyebrow, title, aside }) {
   return (
     <div className="mb-[30px]">

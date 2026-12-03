@@ -33,7 +33,6 @@ export default function CaseStudyDetail() {
 
   return (
     <div className="bg-paper min-h-screen text-ink">
-      {/* Header bar — same style as book-call */}
       <header className="border-b-4 border-ink px-5 py-3 flex items-center justify-between">
         <Link
           to="/"
@@ -46,20 +45,16 @@ export default function CaseStudyDetail() {
         </span>
       </header>
 
-      {/* Hero */}
       <HeroSection study={study} />
 
-      {/* Timeline Steps */}
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 pb-20">
         {steps.map((step, idx) => {
           const StepComponent = step.component;
           return (
             <div key={step.number} className="relative">
               <div className="flex gap-6 sm:gap-10">
-                {/* Timeline left column */}
                 <TimelineConnector number={step.number} isLast={idx === steps.length - 1} />
 
-                {/* Content right column */}
                 <div className="flex-1 pb-16 sm:pb-20">
                   <StepComponent {...step.props} />
                 </div>
@@ -69,7 +64,6 @@ export default function CaseStudyDetail() {
         })}
       </div>
 
-      {/* Footer quote */}
       <motion.div {...settle(0.1)} className="text-center pb-16 px-4">
         <div className="flex items-center justify-center gap-2 mb-2">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-stamp">

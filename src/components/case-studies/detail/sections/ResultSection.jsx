@@ -28,7 +28,6 @@ const metricColors = [
 export default function ResultSection({ data }) {
   return (
     <div className="pt-2">
-      {/* Metrics grid - light background, not black */}
       <motion.div
         {...settle(0.1)}
         className="bg-paper-warm border border-rule rounded-lg p-5 sm:p-6"
@@ -53,7 +52,6 @@ export default function ResultSection({ data }) {
           ))}
         </div>
 
-        {/* Outcomes */}
         {data.outcomes && (
           <div className="mt-6 pt-5 border-t border-rule">
             <p className="font-mono text-2xs text-ink-soft uppercase tracking-wider mb-3">

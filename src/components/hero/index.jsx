@@ -20,7 +20,6 @@ export default function Hero() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 min-[940px]:grid-cols-[1.55fr_1fr]">
-          {/* LEFT */}
           <div>
             <motion.span
               {...settle(0)}
@@ -115,12 +114,10 @@ export default function Hero() {
               ))}
             </motion.div>
 
-            {/* Focus & Current Case */}
             <motion.div
               {...settle(0.38)}
               className="mt-6 border-2 border-ink bg-paper"
             >
-              {/* Top label bar */}
               <div className="flex items-center justify-between px-4 py-2 bg-ink text-paper">
                 <div className="flex items-center gap-3">
                   <svg
@@ -156,7 +153,6 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT */}
           <div className="border-t-2 border-ink pt-[22px] min-[940px]:border-l min-[940px]:border-t-0 min-[940px]:border-ink/20 min-[940px]:pl-[34px] min-[940px]:pt-0">
             <div className="relative aspect-square w-full overflow-hidden border-2 border-ink bg-paper">
               <img

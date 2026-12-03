@@ -42,7 +42,6 @@ export default function Bounty() {
     <section className="py-14 sm:py-[76px] px-3 sm:px-5" aria-label="Coding stats dashboard">
       <div className="max-w-[1380px] mx-auto" aria-live="polite" aria-atomic="false">
 
-        {/* Header */}
         <SectionHeader
           eyebrow="Bounty Board"
           title="The Bounty Board"
@@ -53,22 +52,18 @@ export default function Bounty() {
           A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
         </p>
 
-        {/* Overview */}
         {loading ? <Skeleton /> : (
           <OverviewGrid leetcode={leetcode} github={github} codechef={codechef} />
         )}
 
-        {/* 3-column: Radar | CodeChef | LeetCode — stacks on mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 items-stretch">
 
-          {/* Skill Radar */}
           <div className="relative bg-paper-warm p-4 flex flex-col">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
             <div className="font-gothic text-[9px] uppercase tracking-[0.14em] text-ink-soft mb-2">Skill Radar</div>
             <RadarChart data={RADAR_DATA} overallLabel={RADAR_OVERALL} />
           </div>
 
-          {/* CodeChef */}
           <PlatformCard
             icon={codechefSvg} name="CodeChef" code="CC-001"
             empty={!loading && !codechef}
@@ -84,7 +79,6 @@ export default function Bounty() {
             ]}
           />
 
-          {/* LeetCode */}
           <PlatformCard
             icon={leetcodeSvg} name="LeetCode" code="LC-002"
             empty={!loading && !leetcode}
@@ -99,10 +93,8 @@ export default function Bounty() {
           />
         </div>
 
-        {/* GitHub row — stacks on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
 
-          {/* Contribution grid */}
           <div className="relative lg:col-span-2 bg-paper-warm p-2.5 sm:p-4">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -171,7 +163,6 @@ export default function Bounty() {
             </div>
           </div>
 
-          {/* GitHub stats + TechMastery */}
           <div className="flex flex-col gap-4">
             <div className="relative bg-paper-warm p-4">
               <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />

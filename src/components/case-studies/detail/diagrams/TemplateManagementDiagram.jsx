@@ -1,9 +1,3 @@
-// Case Study 1: Template Management System — Webex-style diagram
-// Flow: UI Components ↔ Redux Toolkit ↔ TanStack Query ↔ REST APIs
-// Sub-cluster: Form Builder → Field Renderer → Validation → Preview
-// Restyled to match the icon-card + colored curved arrow language of the
-// Webex xAPI reference graphic. Background is fully transparent (no base
-// fill rect) so it drops onto any page background cleanly.
 
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -15,10 +9,10 @@ const COLORS = {
   cardFill: "#FFFFFF",
   dashed: "#B9B2A2",
 
-  client: "#3F8F6E",   // sage — reusable component / UI layer
-  state: "#6C5CD1",    // violet — Redux Toolkit
-  query: "#2F7FB0",    // dusty blue — TanStack Query / caching
-  api: "#C97B4A",      // terracotta — REST APIs / external comms
+  client: "#3F8F6E",
+  state: "#6C5CD1",
+  query: "#2F7FB0",
+  api: "#C97B4A",
 };
 
 const mono = { fontFamily: "Space Mono, monospace" };
@@ -56,7 +50,6 @@ const CurvedArrow = ({ d, color, label, markerId, labelPos, len = 120 }) => {
   return (
     <g>
       <path d={d} stroke={color} strokeWidth="2" fill="none" markerEnd={`url(#${markerId})`} />
-      {/* travelling pulse along the path */}
       {!reduce && (
         <motion.path
           d={d}
@@ -87,7 +80,6 @@ const DashedLine = ({ d, markerId = "arr-dashed" }) => (
   <path d={d} stroke={COLORS.dashed} strokeWidth="1.4" strokeDasharray="4 4" fill="none" markerEnd={`url(#${markerId})`} />
 );
 
-/* ---------- icon glyphs ---------- */
 
 const iconGrid = (x, y, s) => (
   <g transform={`translate(${x + s / 2}, ${y + s / 2})`} stroke="#fff" strokeWidth="1.6" fill="none">
@@ -151,7 +143,6 @@ const iconEye = (x, y, s) => (
   </g>
 );
 
-/* ---------- Desktop diagram ---------- */
 
 export const DesktopDiagram = () => (
   <svg
@@ -186,7 +177,6 @@ export const DesktopDiagram = () => (
       </marker>
     </defs>
 
-    {/* UI Components */}
     <IconCard x={210} y={16} w={200} h={92} color={COLORS.client}
       icon={iconGrid} label="UI Components" sublabel="Presentation layer" />
 
@@ -195,7 +185,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M345,138 C345,124 345,120 345,108" color={COLORS.state}
       markerId="arr-state" label="state" labelPos={[392, 122]} />
 
-    {/* Redux Toolkit */}
     <IconCard x={210} y={140} w={200} h={92} color={COLORS.state}
       icon={iconDatabase} label="Redux Toolkit" sublabel="App state" />
 
@@ -204,7 +193,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M345,262 C345,248 345,244 345,232" color={COLORS.query}
       markerId="arr-query" label="cache" labelPos={[392, 246]} />
 
-    {/* TanStack Query */}
     <IconCard x={210} y={264} w={200} h={92} color={COLORS.query}
       icon={iconRefresh} label="TanStack Query" sublabel="Server-state cache" />
 
@@ -213,14 +201,11 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M345,386 C345,372 345,368 345,356" color={COLORS.api}
       markerId="arr-api" label="response" labelPos={[398, 370]} />
 
-    {/* REST APIs */}
     <IconCard x={210} y={388} w={200} h={92} color={COLORS.api}
       icon={iconServer} label="REST APIs" sublabel="External comms" />
 
-    {/* dashed connector: REST APIs -> reusable component cluster */}
     <DashedLine d="M275,480 C275,494 240,500 200,506" />
 
-    {/* Reusable component system cluster */}
     <rect x={20} y={508} width={580} height={128} rx="18" fill="#FDFCF9"
       stroke={COLORS.dashed} strokeWidth="1.3" strokeDasharray="5 4" />
     <text x={36} y={530} fill={COLORS.textMuted}
@@ -241,7 +226,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M300,580 C306,580 312,580 318,580" color={COLORS.client} markerId="arr-client" labelPos={[0, 0]} />
     <CurvedArrow d="M442,580 C448,580 454,580 460,580" color={COLORS.client} markerId="arr-client" labelPos={[0, 0]} />
 
-    {/* dashed feedback loop: Form Builder -> back up into UI Components */}
     <path
       d="M50,540 L50,470 Q50,462 42,462 L20,462 Q12,462 12,454 L12,60 Q12,52 20,52 L208,52"
       stroke={COLORS.dashed}
@@ -253,7 +237,6 @@ export const DesktopDiagram = () => (
   </svg>
 );
 
-/* ---------- Mobile diagram (single column) ---------- */
 
 export const MobileDiagram = () => (
   <svg

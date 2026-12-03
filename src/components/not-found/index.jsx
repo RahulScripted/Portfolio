@@ -3,10 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowLeftIcon } from "@animations";
 import luffy from "@assets/videos/luffy.mp4";
 
-/**
- * Editorial 404 — matched to "The Rahul Goswami Times" theme.
- * Rendered as a catch-all route when a URL doesn't exist.
- */
 export default function NotFound({
   postcardImage = luffy,
   postcardAlt = "Luffy — even lost pages set sail eventually",
@@ -26,7 +22,6 @@ export default function NotFound({
         transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
       >
         <div className="relative mb-16">
-          {/* Spinning curved text ring */}
           <svg
             className="absolute -top-16 -left-12 w-[150px] h-[150px] pointer-events-none z-20"
             viewBox="0 0 150 150"
@@ -56,9 +51,7 @@ export default function NotFound({
           </svg>
 
           <div className="relative z-10">
-            {/* Postcard */}
             <div className="relative p-3 bg-paper-bright shadow-2xl rotate-[4deg] hover:rotate-0 transition-transform duration-300 border border-ink/10">
-              {/* Tape strip — matches the bounty cards */}
               <span
                 aria-hidden="true"
                 className="absolute -top-3 left-1/2 z-20 h-6 w-24 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80"
@@ -76,13 +69,11 @@ export default function NotFound({
                   <track kind="captions" label="No dialogue" />
                 </video>
               </div>
-              {/* Stamp corner */}
               <div className="absolute top-1 right-1 font-gothic text-[9px] font-bold uppercase tracking-[0.12em] text-stamp border border-stamp px-1.5 py-0.5 rotate-[8deg] bg-paper-bright/90">
                 404
               </div>
             </div>
 
-            {/* Postal cancellation marks */}
             <svg
               className="absolute -right-16 top-1/2 -translate-y-1/2 w-28 h-20 hidden sm:block"
               viewBox="0 0 100 60"
@@ -101,7 +92,6 @@ export default function NotFound({
           </div>
         </div>
 
-        {/* Copy */}
         <div className="text-center max-w-2xl">
           <span className="font-gothic text-[11px] font-bold uppercase tracking-[0.18em] text-stamp">
             Page Not Found | Return to Press

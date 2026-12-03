@@ -57,8 +57,6 @@ const RadarTooltip = ({ active, payload }) => {
   );
 };
 
-// Colors each vertex by its own rank tier instead of a single flat color,
-// so a standout point on the web reads at a glance.
 const RankDot = (props) => {
   const { cx, cy, payload, active } = props;
   if (cx == null || cy == null) return null;
@@ -92,8 +90,6 @@ export default function RadarChart({ data, overallLabel, maxValue = 100 }) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      {/* Overall badge — absolute top-left, now on a soft pill so it reads
-          clearly over the chart grid regardless of where the shape sits */}
       <motion.div
         className="absolute top-0 left-0 z-10 flex flex-col items-center justify-center py-1.5 px-3"
         initial={{ opacity: 0, y: -4 }}
@@ -107,7 +103,6 @@ export default function RadarChart({ data, overallLabel, maxValue = 100 }) {
         <span className="font-gothic text-[7px] uppercase tracking-[0.1em] text-ink-soft mt-0.5">Overall</span>
       </motion.div>
 
-      {/* Chart fills all space */}
       <ResponsiveContainer width="100%" height={400} style={{ outline: "none" }}>
         <ReRadarChart data={data} cx="50%" cy="50%" outerRadius={130} style={{ outline: "none" }} tabIndex={-1}>
           <defs>
@@ -125,10 +120,6 @@ export default function RadarChart({ data, overallLabel, maxValue = 100 }) {
             dataKey="subject"
             tick={{ fontFamily: "Space Mono, monospace", fontSize: 9, fill: "#6B6459" }}
           />
-          {/* Explicit 0–maxValue domain: without this recharts scales the
-              web relative to whatever the highest value in `data` happens
-              to be, which can make an average performer's shape look
-              maxed-out. Hidden so it doesn't clutter the grid. */}
           <PolarRadiusAxis domain={[0, maxValue]} tick={false} axisLine={false} tickCount={5} />
 
           <Radar

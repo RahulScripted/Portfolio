@@ -5,13 +5,12 @@ import PageHeader from "./components/PageHeader";
 import BookingForm from "./components/BookingForm";
 import ConfirmationPanel from "./components/ConfirmationPanel";
 
-// Web3Forms access key — public by design (submit-only). Configurable via env.
 const ACCESS_KEY =
   import.meta.env.VITE_WEB3FORMS_KEY || "2bfd616f-a72b-43ee-aa32-ff8f1b5f2f2f";
 
 export default function BookCall() {
   const [form, setForm] = useState({ name: "", email: "", topic: "", time: "" });
-  const [status, setStatus] = useState(null); // null | "sending" | "ok" | "err"
+  const [status, setStatus] = useState(null);
   const [submitted, setSubmitted] = useState(false);
 
   const onChange = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
@@ -19,7 +18,6 @@ export default function BookCall() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    // Honeypot: if the hidden field is filled, silently drop (likely a bot)
     if (e.target.company?.value) return;
     if (!form.name.trim() || !form.time) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {

@@ -8,7 +8,6 @@ export default function Footer() {
         <FooterHeader />
         <FooterMiddle />
 
-        {/* Case Closed stamp */}
         <div className="mt-12 flex justify-center">
           <div className="relative inline-block -rotate-3" aria-label="End of record">
             <span

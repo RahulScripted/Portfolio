@@ -160,12 +160,8 @@ export const depthOf = (c, x, y) => x * c.sn + y * c.cs;
 
 export const mixRGB = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 export const luminance = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
-// #endregion
 
-// Newspaper theme palette (light "paper" background): empty → heaviest.
-// Four activity colours; the empty swatch is derived at runtime from the bg/fg.
 export const PALETTES = {
-  // stamp-red ramp to match the portfolio's "ink/stamp" look
   stamp: {
     light: ["#E3C9A8", "#C4A882", "#C0392B", "#A6382C", "#5C0000"],
     dark: ["#3a1512", "#7a241b", "#A6382C", "#C0392B", "#e05a4a"],
@@ -190,8 +186,8 @@ export const resolvePalette = (p, dark) => {
   return [0, 1, 2, 3].map((i) => pick[i] ?? pick[pick.length - 1] ?? base[i]);
 };
 
-const FG_FALLBACK = [22, 20, 15]; // ink
-const BG_FALLBACK = [245, 240, 232]; // paper-warm
+const FG_FALLBACK = [22, 20, 15];
+const BG_FALLBACK = [245, 240, 232];
 
 let probe = null;
 const toRGB = (color, fallback) => {
@@ -261,10 +257,10 @@ const CubeIcon = () => (
   </svg>
 );
 
-const MUTED = "#6B6459"; // ink-soft
-const THEME_BG = "#F5F0E8"; // paper-warm
-const THEME_FG = "#16140F"; // ink
-const THEME_BORDER = "#D4C9BC"; // rule
+const MUTED = "#6B6459";
+const THEME_BG = "#F5F0E8";
+const THEME_FG = "#16140F";
+const THEME_BORDER = "#D4C9BC";
 
 function Stat({ label, value, unit, sub, accent, size, align }) {
   if (align === "stack") {
@@ -474,7 +470,6 @@ export default function ContributionSkyline({
     };
 
     const retheme = () => {
-      // Use fixed theme colours (paper-warm card) rather than shadcn vars.
       fg = toRGB(THEME_FG, FG_FALLBACK) ?? FG_FALLBACK;
       bg = toRGB(THEME_BG, BG_FALLBACK) ?? BG_FALLBACK;
       isDark = luminance(bg) < 0.45;
@@ -782,7 +777,7 @@ export default function ContributionSkyline({
         try {
           canvas.setPointerCapture(ev.pointerId);
         } catch {
-          /* capture is a nicety */
+          void 0;
         }
       }
     };
@@ -1200,7 +1195,6 @@ export default function ContributionSkyline({
   );
 }
 
-// Initial empty-swatch guess for the first render (replaced on retheme).
 function mixSwatch() {
   return "#E8E0D0";
 }

@@ -24,13 +24,12 @@ const Scene = memo(function Scene() {
   return (
     <>
       {COLS.map((head, ci) => {
-        // Create paragraph-like blocks with gaps between them
         const blocks = [];
         const seed = ci * 7 + 3;
         let lineIndex = 0;
-        const numBlocks = 20 + (seed % 4); // plenty of blocks to fill full height
+        const numBlocks = 20 + (seed % 4);
         for (let b = 0; b < numBlocks; b++) {
-          const linesInBlock = 4 + ((seed + b * 5) % 7); // 4-10 lines per block
+          const linesInBlock = 4 + ((seed + b * 5) % 7);
           const lines = [];
           for (let li = 0; li < linesInBlock; li++) {
             const r = (7 * lineIndex + 5 * ci) % 13;
@@ -75,7 +74,6 @@ export default function DesktopLoader({ onComplete }) {
   const [luffy, setLuffy] = useState(null);
   const [lens, setLens] = useState({ x: 0, y: 0, r: -10 });
 
-  // Load the heavy reveal video lazily (keeps it off the initial critical path).
   useEffect(() => {
     let active = true;
     import("@assets/videos/luffy.mp4").then((m) => active && setLuffy(m.default));

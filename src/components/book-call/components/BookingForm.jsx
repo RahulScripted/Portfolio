@@ -16,7 +16,6 @@ export default function BookingForm({ form, onChange, onTimeSelect, onSubmit, st
       onSubmit={onSubmit}
       className="grid grid-cols-1 gap-7 sm:grid-cols-2"
     >
-      {/* Honeypot — hidden from users, catches bots */}
       <input className="hidden" tabIndex={-1} autoComplete="off" name="company" aria-hidden="true" />
 
       <div>

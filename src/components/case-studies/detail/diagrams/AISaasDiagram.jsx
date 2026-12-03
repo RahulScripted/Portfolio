@@ -31,7 +31,6 @@ const T = {
 
 const boxStyle = { transformBox: "fill-box", transformOrigin: "center" };
 
-/** Fades + settles a group into place. */
 const Reveal = ({ delay = 0, children }) => {
   const { play, reduce } = useContext(AnimCtx);
   return (
@@ -46,7 +45,6 @@ const Reveal = ({ delay = 0, children }) => {
   );
 };
 
-/* ---------- reusable pieces ---------- */
 
 const IconCard = ({
   x,
@@ -102,7 +100,6 @@ const IconCard = ({
   );
 };
 
-/** Soft ring that breathes around the hub card (like the center logo in the reference). */
 const HubPulse = ({ x, y, w, h, color, delay }) => {
   const { play, reduce } = useContext(AnimCtx);
   if (reduce || !play) return null;
@@ -124,10 +121,6 @@ const HubPulse = ({ x, y, w, h, color, delay }) => {
   );
 };
 
-/**
- * Curved arrow with a travelling pulse.
- * `len` ≈ the path length in px; it only controls how far/fast the pulse travels.
- */
 const CurvedArrow = ({
   d,
   color,
@@ -141,7 +134,6 @@ const CurvedArrow = ({
   const dash = Math.min(12, Math.max(6, len / 6));
   return (
     <g>
-      {/* static line + arrowhead */}
       <motion.path
         d={d}
         stroke={color}
@@ -153,7 +145,6 @@ const CurvedArrow = ({
         transition={{ delay, duration: 0.4 }}
       />
 
-      {/* travelling pulse */}
       {!reduce && play && (
         <motion.path
           d={d}
@@ -175,7 +166,6 @@ const CurvedArrow = ({
         />
       )}
 
-      {/* label pill pops in after its arrow */}
       {label && (
         <g transform={`translate(${labelPos[0]}, ${labelPos[1]})`}>
           <Reveal delay={delay + 0.25}>
@@ -203,7 +193,6 @@ const CurvedArrow = ({
   );
 };
 
-/** Dashed "protected" boundary: draws itself in, then stays still. */
 const Boundary = ({ x, y, w, h, rx, delay }) => {
   const { play, reduce } = useContext(AnimCtx);
   return (
@@ -224,7 +213,6 @@ const Boundary = ({ x, y, w, h, rx, delay }) => {
   );
 };
 
-/* ---------- icon glyphs ---------- */
 
 const iconWindow = (x, y, s) => (
   <g transform={`translate(${x + s / 2}, ${y + s / 2})`} stroke="#fff" strokeWidth="1.6" fill="none" strokeLinejoin="round">
@@ -282,7 +270,6 @@ const iconCard = (x, y, s) => (
   </g>
 );
 
-/* ---------- shared svg shell (starts the animation when scrolled into view) ---------- */
 
 const AnimatedSvg = ({ children, ...props }) => {
   const ref = useRef(null);
@@ -297,7 +284,6 @@ const AnimatedSvg = ({ children, ...props }) => {
   );
 };
 
-/* ---------- Desktop diagram ---------- */
 
 export const DesktopDiagram = () => (
   <AnimatedSvg
@@ -328,7 +314,6 @@ export const DesktopDiagram = () => (
       ))}
     </defs>
 
-    {/* Protected routes boundary */}
     <Boundary x={30} y={140} w={560} h={470} rx={20} delay={T.arrowsOut} />
     <text
       x={48}
@@ -339,34 +324,28 @@ export const DesktopDiagram = () => (
       PROTECTED API ROUTES
     </text>
 
-    {/* React Frontend */}
     <IconCard x={195} y={16} w={180} h={88} color={COLORS.frontend} icon={iconWindow}
       label="React Frontend" delay={T.frontend} />
 
-    {/* frontend -> JWT Auth / RBAC */}
     <CurvedArrow d="M255,104 C230,122 200,138 175,166" color={COLORS.auth}
       markerId="arr-auth" label="token" labelPos={[210, 138]} delay={T.arrowsOut} len={80} />
     <CurvedArrow d="M315,104 C340,122 375,138 400,166" color={COLORS.rbac}
       markerId="arr-rbac" label="role" labelPos={[368, 138]} delay={T.arrowsOut} len={80} />
 
-    {/* Auth layer */}
     <IconCard x={90} y={168} w={170} h={92} color={COLORS.auth} icon={iconLock}
       label="JWT Auth" sublabel="Verifies token identity" delay={T.auth} />
     <IconCard x={315} y={168} w={170} h={92} color={COLORS.rbac} icon={iconShield}
       label="RBAC" sublabel="Role-based permissions" delay={T.auth + 0.1} />
 
-    {/* auth -> Express Backend */}
     <CurvedArrow d="M175,260 C200,278 230,290 255,306" color={COLORS.auth}
       markerId="arr-auth" delay={T.arrowsIn} len={70} />
     <CurvedArrow d="M400,260 C375,278 345,290 320,306" color={COLORS.rbac}
       markerId="arr-rbac" delay={T.arrowsIn} len={70} />
 
-    {/* Express Backend (hub) */}
     <HubPulse x={195} y={308} w={180} h={90} color={COLORS.backend} delay={T.backend} />
     <IconCard x={195} y={308} w={180} h={90} color={COLORS.backend} icon={iconServer}
       label="Express Backend" sublabel="Routing, validation, logic" delay={T.backend} />
 
-    {/* backend -> MongoDB / AI APIs / Razorpay */}
     <CurvedArrow d="M245,398 C210,416 170,428 130,446" color={COLORS.service}
       markerId="arr-backend" label="store" labelPos={[168, 420]} delay={T.fanOut} len={125} />
     <CurvedArrow d="M285,398 C285,414 285,428 285,446" color={COLORS.service}
@@ -374,7 +353,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M325,398 C365,416 415,428 460,446" color={COLORS.service}
       markerId="arr-backend" label="charge" labelPos={[398, 420]} delay={T.fanOut + 0.2} len={150} />
 
-    {/* Bottom services */}
     <IconCard x={40} y={448} w={180} h={92} color={COLORS.service} icon={iconDatabase}
       label="MongoDB" sublabel="Data storage" delay={T.services} />
     <IconCard x={195} y={448} w={180} h={92} color={COLORS.service} icon={iconChip}
@@ -384,7 +362,6 @@ export const DesktopDiagram = () => (
   </AnimatedSvg>
 );
 
-/* ---------- Mobile diagram (single column) ---------- */
 
 export const MobileDiagram = () => (
   <AnimatedSvg
