@@ -1,10 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import "./index.css";
 
 import Loader from "@components/loader";
-import Masthead from "@components/masthead";
 import Nav from "@components/nav";
 import Hero from "@components/hero";
 import InfiniteRibbon from "@components/infinite-ribbon";
@@ -25,6 +23,7 @@ const Privacy = lazy(() => import("@components/legal/Privacy"));
 const Terms = lazy(() => import("@components/legal/Terms"));
 
 import CookieConsent from "@components/cookie-consent";
+import BlockTransition from "@components/block-transition";
 
 const SectionFallback = () => <div className="min-h-[200px]" />;
 
@@ -58,23 +57,9 @@ function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" 
   }, [anchorId, shown]);
 
   return (
-    <div id={anchorId} ref={setNode} className="scroll-mt-[50px]" style={shown ? undefined : { minHeight }}>
+    <div id={anchorId} ref={setNode} className="scroll-mt-20" style={shown ? undefined : { minHeight }}>
       {shown ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : null}
     </div>
-  );
-}
-
-const pageFade = {
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.25, 0.1, 0.25, 1] } },
-  exit:    { opacity: 0, y: -12, transition: { duration: 0.28, ease: [0.4, 0, 1, 1] } },
-};
-
-function PageTransition({ children }) {
-  return (
-    <motion.div key={useLocation().pathname} {...pageFade}>
-      {children}
-    </motion.div>
   );
 }
 
@@ -112,7 +97,6 @@ function MainSite() {
             <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </svg>
-        <Masthead />
         <Nav />
         <main>
           <Hero />
@@ -159,57 +143,24 @@ function ScrollToTop() {
   return null;
 }
 
+const lazyRoute = (node) => <Suspense fallback={<SectionFallback />}>{node}</Suspense>;
+
 function AnimatedRoutes() {
   const location = useLocation();
   return (
-    <>
-      <ScrollToTop />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<PageTransition><MainSite /></PageTransition>} />
-          <Route
-            path="/book-call"
-            element={
-              <Suspense fallback={<SectionFallback />}>
-                <PageTransition><BookCall /></PageTransition>
-              </Suspense>
-            }
-          />
-          <Route
-            path="/case-study/:id"
-            element={
-              <Suspense fallback={<SectionFallback />}>
-                <PageTransition><CaseStudyDetail /></PageTransition>
-              </Suspense>
-            }
-          />
-          <Route
-            path="/privacy"
-            element={
-              <Suspense fallback={<SectionFallback />}>
-                <PageTransition><Privacy /></PageTransition>
-              </Suspense>
-            }
-          />
-          <Route
-            path="/terms"
-            element={
-              <Suspense fallback={<SectionFallback />}>
-                <PageTransition><Terms /></PageTransition>
-              </Suspense>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<SectionFallback />}>
-                <PageTransition><NotFound /></PageTransition>
-              </Suspense>
-            }
-          />
+    <BlockTransition transitionKey={location.pathname} columns={5} duration={1} enableContentShift>
+      <div key={location.pathname}>
+        <ScrollToTop />
+        <Routes location={location}>
+          <Route path="/" element={<MainSite />} />
+          <Route path="/book-call" element={lazyRoute(<BookCall />)} />
+          <Route path="/case-study/:id" element={lazyRoute(<CaseStudyDetail />)} />
+          <Route path="/privacy" element={lazyRoute(<Privacy />)} />
+          <Route path="/terms" element={lazyRoute(<Terms />)} />
+          <Route path="*" element={lazyRoute(<NotFound />)} />
         </Routes>
-      </AnimatePresence>
-    </>
+      </div>
+    </BlockTransition>
   );
 }
 

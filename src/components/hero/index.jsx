@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { profile, cv } from "@types/hero";
 import { ChevronUpIcon, DownloadIcon, fadeIn as settle } from "@animations";
 import ScrollLink from "@components/scroll-link";
+import PendulumHero from "@components/pendulum-hero";
 
 const statCards = [
   { value: "50K+", label: "Customers Served" },
@@ -12,7 +13,11 @@ const statCards = [
 
 export default function Hero() {
   return (
-    <section id="top" className="pb-4 pt-[30px] px-3 sm:px-5">
+    <>
+    <div id="top" className="w-full">
+      <PendulumHero height="max(560px, 100svh)" />
+    </div>
+    <section className="pb-4 pt-[30px] px-3 sm:px-5">
       <div className="max-w-[1380px] mx-auto">
         <div className="mb-[18px] flex items-center justify-between gap-4 border-b border-ink/20 pb-[9px] font-gothic text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
           <span>Front Page</span>
@@ -197,5 +202,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

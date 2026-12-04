@@ -4,7 +4,7 @@ import SectionHeader from "@components/shared/SectionHeader";
 
 export default function LabReport() {
   return (
-    <section id="stack" className="scroll-mt-[50px] py-14 sm:py-[76px] px-3 sm:px-5">
+    <section id="stack" className="scroll-mt-20 py-14 sm:py-[76px] px-3 sm:px-5">
       <div className="max-w-[1380px] mx-auto">
 
         <SectionHeader

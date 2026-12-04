@@ -99,7 +99,7 @@ export default function CurvedMenu({ onClose }) {
       initial="initial"
       animate="enter"
       exit="exit"
-      className="fixed right-0 top-0 z-40 h-[100dvh] w-screen max-w-sm bg-paper text-ink min-[860px]:hidden"
+      className="fixed right-0 top-0 z-[102] h-[100dvh] w-screen max-w-sm bg-paper text-ink min-[940px]:hidden"
     >
       <div className="flex h-full flex-col justify-between pt-20">
         <div className="flex flex-col px-9">

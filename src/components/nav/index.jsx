@@ -1,92 +1,78 @@
-import { useState, useEffect } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks } from "@types/shared";
-import ScrollLink from "@components/scroll-link";
 import CurvedMenu from "./CurvedMenu";
 import MenuToggle from "./MenuToggle";
+import Brand from "./components/Brand";
+import NavLink from "./components/NavLink";
+import ContactButton from "./components/ContactButton";
+import useScroll from "./hooks/useScroll";
 
 export default function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const scrolled = useScroll(10);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const onResize = () => window.innerWidth >= 940 && setOpen(false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  useEffect(() => {
-    requestAnimationFrame(() => window.scrollTo(0, 0));
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  const close = () => setMenuOpen(false);
-
   return (
-    <div className={`sticky top-0 z-40 bg-paper border-b-2 border-ink transition-shadow duration-200 ${scrolled ? "shadow-[0_2px_12px_rgba(22,20,15,0.08)]" : ""}`}>
-      <div className="max-w-[1380px] mx-auto px-3 sm:px-5">
-        <nav className="flex min-h-[50px] items-center justify-between gap-4 py-[9px]" aria-label="Main navigation">
-          <ScrollLink to="top" className="font-display text-[22px] font-normal tracking-[-0.01em] text-ink whitespace-nowrap select-none hover:text-ink-soft transition-colors">
-            Rahul Goswami
-          </ScrollLink>
-
-          <div className="hidden min-[860px]:flex items-center gap-[26px]">
-            {navLinks.map((l) => (
-              <ScrollLink key={l.href} to={l.href.replace("#", "")} className="font-gothic text-xs font-semibold uppercase tracking-[0.12em] text-ink border-b-2 border-transparent pb-0.5 hover:border-ink transition-colors duration-150">
-                {l.label}
-              </ScrollLink>
-            ))}
-            <Link
-              to="/book-call"
-              className="inline-flex items-center gap-2 whitespace-nowrap border-2 border-ink font-gothic text-[11.5px] font-bold uppercase tracking-[0.1em] px-[15px] py-2 bg-ink text-paper hover:bg-transparent hover:text-ink transition-colors duration-150"
-            >
-              Let's Talk
-            </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-[100] mx-auto w-full max-w-full border-b border-ink/25 bg-paper/90 text-ink backdrop-blur-lg transition-all duration-300 ease-out min-[940px]:rounded-md ${
+        scrolled && !open
+          ? "min-[940px]:top-4 min-[940px]:max-w-5xl min-[940px]:border min-[940px]:border-ink/40 min-[940px]:shadow-lg min-[940px]:shadow-ink/10"
+          : ""
+      }`}
+    >
+      <nav
+        aria-label="Main navigation"
+        className={`mx-auto flex h-16 w-full max-w-[1380px] items-center justify-between px-3 transition-all duration-300 ease-out sm:px-5 ${
+          scrolled ? "min-[940px]:h-14 min-[940px]:px-3" : ""
+        }`}
+      >
+        <Brand scrolled={scrolled} />
+        <div className="ml-auto hidden items-center gap-1 min-[940px]:flex">
+          {navLinks.map((l) => (
+            <NavLink key={l.href} to={l.href.replace("#", "")} label={l.label} />
+          ))}
+          <div className="ml-2">
+            <ContactButton />
           </div>
-
-          <div className="flex items-center gap-3 min-[860px]:hidden">
-            <div
-              className={`z-50 flex h-[42px] w-[42px] flex-none items-center justify-center border-2 border-ink bg-paper text-ink ${
-                menuOpen ? "fixed right-3 top-[9px] sm:right-5" : "relative"
-              }`}
-            >
-              <MenuToggle
-                open={menuOpen}
-                onOpenChange={setMenuOpen}
-                strokeWidth={2.5}
-                className="size-6"
+        </div>
+      </nav>
+      {createPortal(
+        <>
+          <div className="fixed right-4 top-[11px] z-[103] flex size-[42px] items-center justify-center rounded-full border-2 border-ink bg-paper/90 text-ink backdrop-blur-lg min-[940px]:hidden">
+            <MenuToggle open={open} onOpenChange={setOpen} strokeWidth={2.5} className="size-6" />
+          </div>
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                key="backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4 }}
+                onClick={close}
+                className="fixed inset-0 z-[101] bg-ink/40 min-[940px]:hidden"
               />
-            </div>
-          </div>
-        </nav>
-
-      </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            key="backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            onClick={close}
-            className="fixed inset-0 z-30 bg-ink/40 min-[860px]:hidden"
-          />
-        )}
-        {menuOpen && <CurvedMenu key="curved-menu" onClose={close} />}
-      </AnimatePresence>
-    </div>
+            )}
+            {open && <CurvedMenu key="curved-menu" onClose={close} />}
+          </AnimatePresence>
+        </>,
+        document.body,
+      )}
+    </header>
   );
 }

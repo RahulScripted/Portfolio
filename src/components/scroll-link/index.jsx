@@ -1,4 +1,4 @@
-export default function ScrollLink({ to, className, children, onClose }) {
+export default function ScrollLink({ to, className, children, onClose, ...rest }) {
   const go = () => {
     window.dispatchEvent(new CustomEvent("defermount:show", { detail: "all" }));
     const start = performance.now();
@@ -30,7 +30,7 @@ export default function ScrollLink({ to, className, children, onClose }) {
     }
   };
   return (
-    <a href={`#${to}`} onClick={handleClick} className={className}>
+    <a href={`#${to}`} onClick={handleClick} className={className} {...rest}>
       {children}
     </a>
   );

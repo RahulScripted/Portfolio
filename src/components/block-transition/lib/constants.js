@@ -1,0 +1,12 @@
+export const COLUMNS = 5;
+export const STAGGER_DELAY = 0.12;
+export const COVER_DURATION = 0.72;
+export const REVEAL_DURATION = 0.68;
+export const BLOCK_OFFSET_PERCENT = 101;
+export const SHIFT_SCALE_OUT = 0.98;
+export const SHIFT_SCALE_IN = 1.02;
+export const SHIFT_BLUR = "4px";
+export const SHIFT_DURATION_OUT = 0.7;
+export const SHIFT_DURATION_IN = 0.8;
+export const REDUCED_MOTION_FADE = 0.2;
+export const BLOCK_COLOR = "#16140F";
