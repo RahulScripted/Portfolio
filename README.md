@@ -74,7 +74,7 @@ Portfolio/
 │   │   ├── projects/              ← project screenshots
 │   │   ├── svgs/                  ← brand & tech icons
 │   │   ├── webps/                 ← profile, doodle & 404 images
-│   │   └── cv.pdf
+│   │   └── Rahul_1.6yoe_frontend_resume.pdf
 │   │
 │   ├── components/
 │   │   ├── book-call/             ← booking form page
