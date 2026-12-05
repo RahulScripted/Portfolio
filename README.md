@@ -73,7 +73,7 @@ Portfolio/
 │   │   ├── projects/              ← project screenshots
 │   │   ├── svgs/                  ← brand icons; tech-stack/ holds the Navoryn tech icons
 │   │   ├── webps/                 ← profile & empty-state images
-│   │   └── Rahul_1.6yoe_frontend_resume.pdf
+│   │   └── Rahul_Goswami_1.7yoe_resume.pdf
 │   │
 │   ├── components/
 │   │   ├── book-call/             ← booking form page

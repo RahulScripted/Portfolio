@@ -1,5 +1,5 @@
 import { IconFolder } from "./IconFolder";
-import { TECH_CATEGORIES, TOOL_ICONS } from "@/types/stack";
+import { TECH_CATEGORIES, folderIcons } from "@/types/stack";
 import SectionHeader from "@components/shared/SectionHeader";
 
 export default function Technology() {
@@ -19,13 +19,18 @@ export default function Technology() {
           title="The Engineering Stack"
           aside="Tools used to design, build, debug and ship production software."
         />
+        <p className="max-w-[640px] font-mono text-[13px] leading-relaxed text-ink-soft">
+          Frontend engineer working across React.js, Next.js, React Native and TypeScript, with Redux Toolkit and
+          TanStack Query for state, REST API integration, Jest and Playwright testing, Node.js and MongoDB on the
+          backend, and AI-assisted development with OpenAI Codex, Claude, Kiro and Amazon Q.
+        </p>
         <div className="grid w-full grid-cols-1 place-items-center gap-8 pt-16 sm:grid-cols-2 lg:grid-cols-3">
           {TECH_CATEGORIES.map((cat) => (
             <IconFolder
               key={cat.no}
               title={`${cat.no}. ${cat.title}`}
               tags={cat.tools}
-              icons={cat.tools.map((label) => ({ label, src: TOOL_ICONS[label as keyof typeof TOOL_ICONS] }))}
+              icons={folderIcons(cat.tools)}
               spread={70}
             />
           ))}

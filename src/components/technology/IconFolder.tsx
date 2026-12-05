@@ -129,7 +129,7 @@ export function IconFolder(props: IconFolderProps) {
         setHover(false)
         setHi(null)
       }}
-      className={`relative isolate h-[320px] w-full max-w-[420px] cursor-pointer select-none [outline:none] [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 ${className}`}
+      className={`relative isolate h-[350px] w-full max-w-[420px] cursor-pointer select-none [outline:none] [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 ${className}`}
       style={{
         ...TOKENS,
         color: t.ink,
@@ -215,7 +215,7 @@ export function IconFolder(props: IconFolderProps) {
 
       <div
         ref={frontRef}
-        className="absolute isolate inset-x-0 bottom-0 h-[180px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150"
+        className="absolute isolate inset-x-0 bottom-0 h-[210px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150"
         style={{
           background: t.front,
           clipPath: frontD ? `path('${frontD}')` : undefined,
@@ -237,9 +237,9 @@ export function IconFolder(props: IconFolderProps) {
 
         <h3 className="m-0 px-[18px] pt-[34px] text-xl font-medium leading-[26px]">{title}</h3>
 
-        <div className="mx-[18px] mt-3.5 flex flex-wrap gap-1.5">
+        <ul className="m-0 mx-[18px] mt-3.5 flex list-none flex-wrap gap-1.5 p-0">
           {tags.map((tag) => (
-            <span
+            <li
               key={tag}
               className="h-6 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs leading-5 backdrop-blur-[7px]"
               style={{
@@ -250,9 +250,9 @@ export function IconFolder(props: IconFolderProps) {
               }}
             >
               {tag}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <span
           className="absolute bottom-3.5 right-3.5 flex h-[34px] items-center gap-1.5 rounded-full border px-1.5"
