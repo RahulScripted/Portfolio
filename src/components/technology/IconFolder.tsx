@@ -129,7 +129,7 @@ export function IconFolder(props: IconFolderProps) {
         setHover(false)
         setHi(null)
       }}
-      className={`relative isolate h-[350px] w-full max-w-[420px] cursor-pointer select-none [outline:none] [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 ${className}`}
+      className={`relative isolate h-[320px] w-full max-w-[420px] cursor-pointer select-none [outline:none] [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 ${className}`}
       style={{
         ...TOKENS,
         color: t.ink,
@@ -215,7 +215,7 @@ export function IconFolder(props: IconFolderProps) {
 
       <div
         ref={frontRef}
-        className="absolute isolate inset-x-0 bottom-0 h-[210px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150"
+        className="absolute isolate inset-x-0 bottom-0 h-[180px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150"
         style={{
           background: t.front,
           clipPath: frontD ? `path('${frontD}')` : undefined,

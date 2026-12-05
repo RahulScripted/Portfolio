@@ -53,6 +53,12 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
             innerRadius={INNER}
             outerRadius={OUTER}
             paddingAngle={3}
+            cornerRadius={6}
+            startAngle={90}
+            endAngle={-270}
+            isAnimationActive
+            animationBegin={100}
+            animationDuration={900}
             dataKey="value"
             strokeWidth={0}
             style={{ outline: "none", cursor: "pointer" }}
@@ -65,7 +71,7 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
               <Cell
                 key={entry.name}
                 fill={COLORS[entry.name]}
-                style={{ outline: "none" }}
+                style={{ outline: "none", transition: "opacity 200ms" }}
                 tabIndex={-1}
                 opacity={activeSegment && activeSegment.name !== entry.name ? 0.4 : 1}
               />

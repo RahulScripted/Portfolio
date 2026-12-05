@@ -101,7 +101,8 @@ export default function CurvedMenu({ onClose }) {
       exit="exit"
       className="fixed right-0 top-0 z-[102] h-[100dvh] w-screen max-w-sm bg-paper text-ink min-[940px]:hidden"
     >
-      <div className="flex h-full flex-col justify-between pt-20">
+      {/* Scroll lives on this inner box: overflow on the panel would clip the curve drawn outside its left edge. */}
+      <div data-lenis-prevent className="flex h-full flex-col justify-between gap-8 overflow-y-auto overscroll-contain pt-20">
         <div className="flex flex-col px-9">
           <div className="mb-2 border-b border-ink/25 pb-2 font-gothic text-[11px] font-bold uppercase tracking-[0.18em] text-ink-soft">
             Navigation

@@ -15,9 +15,10 @@ export default function Nav() {
   const close = () => setOpen(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    // <html>, not <body>: Lenis watches the root's overflow to pause smooth scrolling.
+    document.documentElement.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [open]);
 
@@ -53,7 +54,7 @@ export default function Nav() {
       </nav>
       {createPortal(
         <>
-          <div className="fixed right-4 top-[11px] z-[103] flex size-[42px] items-center justify-center rounded-full border-2 border-ink bg-paper/90 text-ink backdrop-blur-lg min-[940px]:hidden">
+          <div className="fixed right-4 top-[11px] z-[103] flex size-[42px] items-center justify-center text-ink min-[940px]:hidden">
             <MenuToggle open={open} onOpenChange={setOpen} strokeWidth={2.5} className="size-6" />
           </div>
           <AnimatePresence>

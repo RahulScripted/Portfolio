@@ -25,15 +25,18 @@ export default function Technology() {
           backend, and AI-assisted development with OpenAI Codex, Claude, Kiro and Amazon Q.
         </p>
         <div className="grid w-full grid-cols-1 place-items-center gap-8 pt-16 sm:grid-cols-2 lg:grid-cols-3">
-          {TECH_CATEGORIES.map((cat) => (
-            <IconFolder
-              key={cat.no}
-              title={`${cat.no}. ${cat.title}`}
-              tags={cat.tools}
-              icons={folderIcons(cat.tools)}
-              spread={70}
-            />
-          ))}
+          {TECH_CATEGORIES.map((cat) => {
+            const icons = folderIcons(cat.tools);
+            return (
+              <IconFolder
+                key={cat.no}
+                title={`${cat.no}. ${cat.title}`}
+                tags={icons.map((icon: { label: string }) => icon.label)}
+                icons={icons}
+                spread={70}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

@@ -26,7 +26,7 @@ import mysql from "@assets/svgs/tech-stack/database/mysql-light.svg";
 import git from "@assets/svgs/tech-stack/devops/git.svg";
 import github from "@assets/svgs/tech-stack/devops/github-light.svg";
 
-// Logos for the skills that have one; the rest show as tags only.
+// Logos for the skills that have one; folders show only these.
 export const TOOL_ICONS = {
   Figma: figma,
   GSAP: gsap,

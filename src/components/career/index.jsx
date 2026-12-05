@@ -75,7 +75,7 @@ export default function Career() {
                 )}
               </div>
               {entry.type === "Full-time" && (
-                <div className="relative mt-3 h-[260px] min-[600px]:col-span-2 min-[600px]:col-start-1 min-[600px]:row-start-2 min-[600px]:mt-0 min-[600px]:h-auto min-[600px]:min-h-[260px] min-[600px]:self-stretch">
+                <div className="relative mt-3 h-[460px] min-[600px]:col-span-2 min-[600px]:col-start-1 min-[600px]:row-start-2 min-[600px]:mt-0 min-[600px]:h-auto min-[600px]:min-h-[260px] min-[600px]:self-stretch">
                   <GravityTags
                     fill
                     tags={skillTags}

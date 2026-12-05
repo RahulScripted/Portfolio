@@ -31,7 +31,7 @@ export function ParallaxComponent() {
       return tl;
     });
 
-    const lenis = new Lenis();
+    const lenis = new Lenis({ autoToggle: true });
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);

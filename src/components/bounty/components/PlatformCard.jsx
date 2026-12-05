@@ -65,6 +65,8 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
                   onClick={() =>
                     setActiveSegment(isActive ? null : { name: segName, value })
                   }
+                  onMouseEnter={() => setActiveSegment({ name: segName, value })}
+                  onMouseLeave={() => setActiveSegment(null)}
                   className={`flex items-center gap-1 font-gothic text-[9px] transition-opacity ${
                     activeSegment && !isActive ? "opacity-40" : "opacity-100"
                   } text-ink-soft`}

@@ -281,7 +281,7 @@ export function GravityTags({
     <div
       ref={rootRef}
       className={cn(
-        "relative w-full overflow-hidden rounded-[var(--radius-card)] border border-line bg-app",
+        "relative w-full overflow-hidden rounded-[var(--radius-card)] bg-app",
         className,
       )}
       style={fill ? undefined : { height }}
