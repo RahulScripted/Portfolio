@@ -12,7 +12,7 @@ import PyramidLoader from "@components/shared/PyramidLoader";
 import { RADAR_DATA, RADAR_OVERALL, LANG_ICONS } from "@types/bounty";
 
 import leetcodeSvg  from "@assets/svgs/leetcode.svg";
-import githubSvg    from "@assets/svgs/github.svg";
+import githubSvg    from "@assets/svgs/tech-stack/devops/github-light.svg";
 import codechefSvg  from "@assets/svgs/codechef-light.svg";
 
 function Skeleton() {

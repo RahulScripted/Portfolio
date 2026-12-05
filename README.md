@@ -71,8 +71,8 @@ Portfolio/
 │   ├── assets/
 │   │   ├── icons/                 ← shared reusable SVG icon components
 │   │   ├── projects/              ← project screenshots
-│   │   ├── svgs/                  ← brand & tech icons
-│   │   ├── webps/                 ← profile, doodle & 404 images
+│   │   ├── svgs/                  ← brand icons; tech-stack/ holds the Navoryn tech icons
+│   │   ├── webps/                 ← profile & empty-state images
 │   │   └── Rahul_1.6yoe_frontend_resume.pdf
 │   │
 │   ├── components/
@@ -90,7 +90,7 @@ Portfolio/
 │   │   ├── education/             ← education section
 │   │   ├── footer/                ← footer with social links & copyright
 │   │   ├── hero/                  ← hero masthead
-│   │   ├── lab-report/            ← tech stack section
+│   │   ├── technology/            ← tech stack folders (from Navoryn)
 │   │   ├── loader/                ← intro loader (desktop + mobile) with Luffy reveal
 │   │   │   ├── desktop/           ← magnifying-glass "hunt" intro
 │   │   │   ├── mobile/            ← searching skeleton + Luffy reveal

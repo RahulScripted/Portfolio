@@ -5,10 +5,11 @@ import "./index.css";
 import Loader from "@components/loader";
 import Nav from "@components/nav";
 import Hero from "@components/hero";
-import InfiniteRibbon from "@components/infinite-ribbon";
+import CurvedLoop from "@components/curved-loop";
+import ParallaxScroll from "@/components/ui/parallax-scrolling";
 
 const Projects = lazy(() => import("@components/projects"));
-const LabReport = lazy(() => import("@components/lab-report"));
+const Technology = lazy(() => import("@components/technology/index.tsx"));
 const Career = lazy(() => import("@components/career"));
 const Education = lazy(() => import("@components/education"));
 const Bounty = lazy(() => import("@components/bounty"));
@@ -97,20 +98,43 @@ function MainSite() {
             <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </svg>
+        <ParallaxScroll />
         <Nav />
         <main>
           <Hero />
           <Suspense fallback={<SectionFallback />}>
             <Projects />
           </Suspense>
-          <div className="my-8">
-            <InfiniteRibbon duration={32}>{ribbonPhrase}</InfiniteRibbon>
+          {/* The arc dips below the svg box (overflow: visible), so reserve room for it. */}
+          <div className="my-8 pb-[9vw] text-ink">
+            <CurvedLoop
+              marqueeText={ribbonPhrase.replaceAll(" | ", " ✦ ")}
+              shape="arc"
+              speed={2}
+              curveAmount={400}
+              direction="left"
+              fontSize={96}
+              fontWeight={700}
+              separator="✦"
+              className="font-gothic"
+            />
           </div>
           <Suspense fallback={<SectionFallback />}>
-            <LabReport />
+            <Technology />
           </Suspense>
-          <div className="my-8">
-            <InfiniteRibbon duration={32} reverse>{ribbonPhraseEnd}</InfiniteRibbon>
+          {/* The arc dips below the svg box (overflow: visible), so reserve room for it. */}
+          <div className="my-8 pb-[9vw] text-ink">
+            <CurvedLoop
+              marqueeText={ribbonPhraseEnd.replaceAll(" | ", " ✦ ")}
+              shape="arc"
+              speed={2}
+              curveAmount={400}
+              direction="right"
+              fontSize={96}
+              fontWeight={700}
+              separator="✦"
+              className="font-gothic"
+            />
           </div>
           <DeferMount anchorId="career" minHeight={400}>
             <Career />

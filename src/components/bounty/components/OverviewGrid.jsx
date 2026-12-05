@@ -1,6 +1,6 @@
 import StatCard from "./StatCard";
 import leetcodeSvg  from "@assets/svgs/leetcode.svg";
-import githubSvg    from "@assets/svgs/github.svg";
+import githubSvg    from "@assets/svgs/tech-stack/devops/github-light.svg";
 import codechefSvg  from "@assets/svgs/codechef-light.svg";
 
 export default function OverviewGrid({ leetcode, github, codechef }) {

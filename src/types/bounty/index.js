@@ -1,5 +1,5 @@
-import jsSvg  from "@assets/svgs/javascript.svg";
-import tsSvg  from "@assets/svgs/typescript.svg";
+import jsSvg  from "@assets/svgs/tech-stack/frontend/javascript.svg";
+import tsSvg  from "@assets/svgs/tech-stack/frontend/typescript.svg";
 import cppSvg from "@assets/svgs/cplusplus.svg";
 import cssSvg from "@assets/svgs/css3.svg";
 

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import githubSvg   from "@assets/svgs/github.svg";
-import linkedinSvg from "@assets/svgs/linkedin.svg";
+import githubSvg   from "@assets/svgs/tech-stack/devops/github-light.svg";
+import linkedinSvg from "@assets/svgs/tech-stack/social/linkedin.svg";
 
 
 export const settle = (delay = 0) => ({

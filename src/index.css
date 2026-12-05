@@ -38,6 +38,10 @@
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
   }
+  /* Lenis drives the scroll every frame; native smooth scrolling would fight it. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
 
   .recharts-wrapper,
   .recharts-surface,

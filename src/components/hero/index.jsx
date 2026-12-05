@@ -14,8 +14,10 @@ const statCards = [
 export default function Hero() {
   return (
     <>
-    <div id="top" className="w-full">
-      <PendulumHero height="max(560px, 100svh)" />
+    <div id="top" data-parallax-layers className="w-full overflow-hidden">
+      <div data-parallax-layer="3">
+        <PendulumHero height="max(560px, 100svh)" />
+      </div>
     </div>
     <section className="pb-4 pt-[30px] px-3 sm:px-5">
       <div className="max-w-[1380px] mx-auto">
