@@ -69,7 +69,6 @@ Portfolio/
 │   │   └── index.jsx              ← shared animated icon components
 │   │
 │   ├── assets/
-│   │   ├── gif/                   ← Luffy gif (404 page & loader reveal)
 │   │   ├── icons/                 ← shared reusable SVG icon components
 │   │   ├── projects/              ← project screenshots
 │   │   ├── svgs/                  ← brand & tech icons
@@ -100,7 +99,7 @@ Portfolio/
 │   │   ├── nav/                   ← navigation
 │   │   │   ├── CurvedMenu.jsx     ← mobile curved slide-in menu
 │   │   │   └── MenuToggle.jsx     ← animated morphing hamburger/close icon
-│   │   ├── not-found/             ← editorial 404 page (Luffy postcard)
+│   │   ├── not-found/             ← animated scribble-storm 404 page
 │   │   ├── projects/              ← project showcase
 │   │   └── scroll-link/           ← smooth scroll utility
 │   │

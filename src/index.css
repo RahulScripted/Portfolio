@@ -22,6 +22,11 @@
     --color-ink: #16140f;
     --color-stamp: #a6382c;
     --color-pipe: #d8cdb2;
+    --color-app: #f6f7f4;
+    --color-line: #e3dcc8;
+    --color-accent: #c8f24e;
+    --color-accent-ink: #16200c;
+    --radius-card: 12px;
 
     --text-hero: clamp(38px, 6.6vw, 84px);
     --text-section: clamp(28px, 4vw, 46px);
@@ -113,14 +118,6 @@
   }
 }
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 .fm-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

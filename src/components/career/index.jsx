@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { ExternalLinkIcon, settle } from "@animations";
 import { careerEntries } from "@types/carrers";
 import SectionHeader from "@components/shared/SectionHeader";
+import { GravityTags } from "@/components/ui/gravity-tags";
+import { skillTags } from "@types/stack/tags";
 
 const typeLabel = {
   "Full-time": "bg-ink text-paper",
@@ -52,10 +54,12 @@ export default function Career() {
                   {entry.location}
                 </span>
               </div>
-              <div>
-                <p className="font-text text-[15px] leading-[1.55] text-ink-soft">
-                  {entry.description}
-                </p>
+              <div className="min-[600px]:col-start-3 min-[600px]:row-start-1 min-[600px]:row-span-2">
+                {entry.description && (
+                  <p className="font-text text-[15px] leading-[1.55] text-ink-soft">
+                    {entry.description}
+                  </p>
+                )}
                 {entry.contributions.length > 0 && (
                   <ul className="mt-3 space-y-1">
                     {entry.contributions.map((c, ci) => (
@@ -70,6 +74,16 @@ export default function Career() {
                   </ul>
                 )}
               </div>
+              {entry.type === "Full-time" && (
+                <div className="relative mt-3 h-[260px] min-[600px]:col-span-2 min-[600px]:col-start-1 min-[600px]:row-start-2 min-[600px]:mt-0 min-[600px]:h-auto min-[600px]:min-h-[260px] min-[600px]:self-stretch">
+                  <GravityTags
+                    fill
+                    tags={skillTags}
+                    label="Skills used across my work"
+                    className="absolute inset-0 font-mono"
+                  />
+                </div>
+              )}
             </motion.div>
           ))}
         </div>

@@ -18,7 +18,7 @@ const Footer = lazy(() => import("@components/footer"));
 
 const BookCall = lazy(() => import("@components/book-call"));
 const CaseStudyDetail = lazy(() => import("@components/case-studies/detail"));
-const NotFound = lazy(() => import("@components/not-found"));
+const NotFound = lazy(() => import("@components/not-found/index.tsx"));
 const Privacy = lazy(() => import("@components/legal/Privacy"));
 const Terms = lazy(() => import("@components/legal/Terms"));
 

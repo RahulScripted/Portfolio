@@ -13,6 +13,8 @@ export default {
         stamp:          "#A6382C",
         "stamp-bright": "#C0392B",
         rule:           "#D4C9BC",
+        app:            "var(--color-app)",
+        line:           "var(--color-line)",
       },
       fontFamily: {
         display: ['"Playfair Display"', '"Playfair Fallback"', "Georgia", "serif"],
