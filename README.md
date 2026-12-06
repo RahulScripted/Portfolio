@@ -76,7 +76,7 @@ Portfolio/
 │   │   └── Rahul_Goswami_1.7yoe_resume.pdf
 │   │
 │   ├── components/
-│   │   ├── book-call/             ← booking form page
+│   │   ├── book-call/             ← Navoryn booking card page
 │   │   ├── bounty/                ← live stats dashboard (LeetCode · GitHub · CodeChef)
 │   │   │   ├── components/        ← StatCard, PlatformCard, OverviewGrid, TechMastery
 │   │   │   ├── graphs/            ← DonutChart, RadarChart, ContributionSkyline (2D heat map ⇄ 3D skyline)
@@ -88,7 +88,7 @@ Portfolio/
 │   │   ├── career/                ← career ledger section
 │   │   ├── contact/               ← contact form section
 │   │   ├── education/             ← education section
-│   │   ├── footer/                ← footer with social links & copyright
+│   │   ├── footer/                ← Navoryn reveal footer (links, subscribe, socials)
 │   │   ├── hero/                  ← hero masthead
 │   │   ├── technology/            ← tech stack folders (from Navoryn)
 │   │   ├── loader/                ← intro loader (desktop + mobile) with Luffy reveal

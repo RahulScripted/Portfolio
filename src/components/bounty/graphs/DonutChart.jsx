@@ -71,7 +71,7 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
               <Cell
                 key={entry.name}
                 fill={COLORS[entry.name]}
-                style={{ outline: "none", transition: "opacity 200ms" }}
+                style={{ outline: "none", cursor: "pointer", transition: "opacity 200ms" }}
                 tabIndex={-1}
                 opacity={activeSegment && activeSegment.name !== entry.name ? 0.4 : 1}
               />

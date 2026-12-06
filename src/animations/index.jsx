@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import githubSvg   from "@assets/svgs/tech-stack/devops/github-light.svg";
-import linkedinSvg from "@assets/svgs/tech-stack/social/linkedin.svg";
 
 
 export const settle = (delay = 0) => ({
@@ -65,46 +63,8 @@ export function DownloadIcon({ size = 18 }) {
   );
 }
 
-export function GithubIcon({ size = 18 }) {
-  return (
-    <motion.img
-      src={githubSvg}
-      alt="GitHub"
-      width={size}
-      height={size}
-      variants={{ rest: { scale: 1 }, hover: { scale: 1.2 } }}
-      transition={spring}
-      style={{ display: "inline-block" }}
-    />
-  );
-}
 
-export function LinkedinIcon({ size = 18 }) {
-  return (
-    <motion.img
-      src={linkedinSvg}
-      alt="LinkedIn"
-      width={size}
-      height={size}
-      variants={{ rest: { scale: 1 }, hover: { scale: 1.2 } }}
-      transition={spring}
-      style={{ display: "inline-block" }}
-    />
-  );
-}
 
-export function LockIcon({ size = 18 }) {
-  return (
-    <motion.svg
-      {...iconProps(size)}
-      variants={{ rest: { rotate: 0 }, hover: { rotate: 15 } }}
-      transition={spring}
-    >
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </motion.svg>
-  );
-}
 
 export function ArrowLeftIcon({ size = 18 }) {
   return (

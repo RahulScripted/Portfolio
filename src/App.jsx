@@ -7,6 +7,7 @@ import Nav from "@components/nav";
 import Hero from "@components/hero";
 import CurvedLoop from "@components/curved-loop";
 import ParallaxScroll from "@/components/ui/parallax-scrolling";
+import RevealFooter from "@components/footer/RevealFooter";
 
 const Projects = lazy(() => import("@components/projects"));
 const Technology = lazy(() => import("@components/technology/index.tsx"));
@@ -15,9 +16,8 @@ const Education = lazy(() => import("@components/education"));
 const Bounty = lazy(() => import("@components/bounty"));
 const CaseStudies = lazy(() => import("@components/case-studies"));
 const Contact = lazy(() => import("@components/contact"));
-const Footer = lazy(() => import("@components/footer"));
 
-const BookCall = lazy(() => import("@components/book-call"));
+const BookCall = lazy(() => import("@components/book-call/index.tsx"));
 const CaseStudyDetail = lazy(() => import("@components/case-studies/detail"));
 const NotFound = lazy(() => import("@components/not-found/index.tsx"));
 const Privacy = lazy(() => import("@components/legal/Privacy"));
@@ -100,6 +100,7 @@ function MainSite() {
         </svg>
         <ParallaxScroll />
         <Nav />
+        <RevealFooter>
         <main>
           <Hero />
           <Suspense fallback={<SectionFallback />}>
@@ -151,10 +152,8 @@ function MainSite() {
           <DeferMount anchorId="contact" minHeight={400}>
             <Contact />
           </DeferMount>
-          <DeferMount minHeight={300}>
-            <Footer />
-          </DeferMount>
         </main>
+        </RevealFooter>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-export default function ScrollLink({ to, className, children, onClose, ...rest }) {
+export default function ScrollLink({ to, className, children, onClose = undefined, ...rest }) {
   const go = () => {
     window.dispatchEvent(new CustomEvent("defermount:show", { detail: "all" }));
     const start = performance.now();
@@ -13,7 +13,8 @@ export default function ScrollLink({ to, className, children, onClose, ...rest }
         stableSince = now;
       }
       if (now - stableSince > 150 || now - start > 2000) {
-        el.scrollIntoView({ behavior: "smooth" });
+        // The reveal footer pins the page in a fixed layer, where scrollIntoView can't move the window.
+        window.scrollTo({ top, behavior: "smooth" });
         return;
       }
       requestAnimationFrame(tick);

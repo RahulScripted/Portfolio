@@ -14,6 +14,15 @@ export default {
         "stamp-bright": "#C0392B",
         rule:           "#D4C9BC",
         app:            "var(--color-app)",
+        // Navoryn (shadcn) tokens; they only resolve inside .navoryn-theme.
+        foreground:     "var(--foreground)",
+        card:           { DEFAULT: "var(--card)", foreground: "var(--card-foreground)" },
+        muted:          { DEFAULT: "var(--muted)", foreground: "var(--muted-foreground)" },
+        primary:        { DEFAULT: "var(--primary)", foreground: "var(--primary-foreground)" },
+        accent:         "var(--accent)",
+        destructive:    "var(--destructive)",
+        border:         "var(--border)",
+        ring:           "var(--ring)",
         line:           "var(--color-line)",
       },
       fontFamily: {
