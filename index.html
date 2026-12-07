@@ -14,16 +14,16 @@
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
     <meta name="revisit-after" content="7 days" />
-    <link rel="canonical" href="https://rahulgoswami.dev/" />
+    <link rel="canonical" href="https://rahul-goswami-1002.vercel.app/" />
     
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="240x240" href="/favicon.svg" />
     
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rahulgoswami.dev/" />
+    <meta property="og:url" content="https://rahul-goswami-1002.vercel.app/" />
     <meta property="og:title" content="Rahul Goswami — Software Engineer | React, TypeScript, Product Engineering" />
     <meta property="og:description" content="Software Engineer at Mintifi building production fintech products used by 50K+ customers. Specializing in React, TypeScript, frontend architecture and product-driven engineering." />
-    <meta property="og:image" content="https://rahulgoswami.dev/og-image.png" />
+    <meta property="og:image" content="https://rahul-goswami-1002.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Rahul Goswami — Software Engineer Portfolio" />
@@ -31,11 +31,10 @@
     <meta property="og:locale" content="en_US" />
     
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://rahulgoswami.dev/" />
+    <meta name="twitter:url" content="https://rahul-goswami-1002.vercel.app/" />
     <meta name="twitter:title" content="Rahul Goswami — Software Engineer | React, TypeScript, Product Engineering" />
     <meta name="twitter:description" content="Software Engineer at Mintifi building production fintech products used by 50K+ customers. Specializing in React, TypeScript, frontend architecture and product-driven engineering." />
-    <meta name="twitter:image" content="https://rahulgoswami.dev/og-image.png" />
-    <meta name="twitter:creator" content="@rahulgoswami" />
+    <meta name="twitter:image" content="https://rahul-goswami-1002.vercel.app/og-image.png" />
     
     <meta property="linkedin:owner" content="Rahul Goswami" />
     
@@ -53,8 +52,8 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Rahul Goswami",
-      "url": "https://rahulgoswami.dev",
-      "image": "https://rahulgoswami.dev/og-image.png",
+      "url": "https://rahul-goswami-1002.vercel.app",
+      "image": "https://rahul-goswami-1002.vercel.app/og-image.png",
       "sameAs": [
         "https://github.com/RahulScripted",
         "https://www.linkedin.com/in/rahul-goswami-ba2b51232/"
@@ -85,7 +84,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Rahul Goswami Portfolio",
-      "url": "https://rahulgoswami.dev",
+      "url": "https://rahul-goswami-1002.vercel.app",
       "description": "Software Engineer portfolio showcasing production fintech products, React applications, and full-stack projects.",
       "author": {
         "@type": "Person",
@@ -100,7 +99,7 @@
       "@type": "ProfessionalService",
       "name": "Rahul Goswami - Software Engineering",
       "description": "Frontend and product engineering services specializing in React, TypeScript, and scalable web applications.",
-      "url": "https://rahulgoswami.dev",
+      "url": "https://rahul-goswami-1002.vercel.app",
       "areaServed": "Worldwide",
       "serviceType": ["Web Development", "Frontend Engineering", "React Development", "Product Engineering"]
     }
@@ -109,23 +108,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
-      />
-    </noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" />
   </head>
   <body>
     <svg id="rg-filter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -137,23 +120,7 @@
       </defs>
     </svg>
     <div id="root"></div>
-    <script>
-      if ('serviceWorker' in navigator) {
-        var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-        if (isLocal) {
-          navigator.serviceWorker.getRegistrations().then(function (rs) {
-            rs.forEach(function (r) { r.unregister(); });
-          });
-          if (window.caches) {
-            caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-          }
-        } else {
-          window.addEventListener('load', function () {
-            navigator.serviceWorker.register('/sw.js').catch(function () {});
-          });
-        }
-      }
-    </script>
+    <script src="/sw-register.js" defer></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

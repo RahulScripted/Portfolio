@@ -1,11 +1,11 @@
 # Robots.txt for Rahul Goswami Portfolio
-# https://rahulgoswami.dev
+# https://rahul-goswami-1002.vercel.app
 
 User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://rahulgoswami.dev/sitemap.xml
+Sitemap: https://rahul-goswami-1002.vercel.app/sitemap.xml
 
 # Crawl-delay (optional, for politeness)
 Crawl-delay: 1

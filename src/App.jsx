@@ -30,7 +30,8 @@ const SectionFallback = () => <div className="min-h-[200px]" />;
 
 function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" }) {
   const [node, setNode] = useState(null);
-  const [shown, setShown] = useState(false);
+  // The build-time render has no viewport to scroll into, so it renders every section for crawlers.
+  const [shown, setShown] = useState(typeof window === "undefined");
 
   useEffect(() => {
     if (!node || shown) return;
@@ -159,7 +160,7 @@ function MainSite() {
   );
 }
 
-if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);

@@ -2,7 +2,6 @@ import * as cheerio from "cheerio";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=86400");
-  res.setHeader("Access-Control-Allow-Origin", "*");
 
   const username = "explosion_king";
 
@@ -30,6 +29,7 @@ export default async function handler(req, res) {
 
     res.json({ rating, stars, globalRank, solved, contests, username });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    console.error(e);
+    res.status(500).json({ error: "Could not load stats" });
   }
 }

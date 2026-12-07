@@ -1,6 +1,5 @@
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=86400");
-  res.setHeader("Access-Control-Allow-Origin", "*");
 
   const username = "RahulScripted";
 
@@ -45,6 +44,7 @@ export default async function handler(req, res) {
       total: getCount("All"),
     });
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    console.error(e);
+    res.status(500).json({ error: "Could not load stats" });
   }
 }

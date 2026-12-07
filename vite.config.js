@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   server: {
     hmr: true,
@@ -25,7 +25,7 @@ export default defineConfig({
         if (warning.message?.includes('eval')) return;
         warn(warning);
       },
-      output: {
+      output: isSsrBuild ? {} : {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-motion': ['framer-motion'],
@@ -35,4 +35,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 450,
   },
-})
+}))

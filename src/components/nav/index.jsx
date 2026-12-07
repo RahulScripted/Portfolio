@@ -52,7 +52,7 @@ export default function Nav() {
           </div>
         </div>
       </nav>
-      {createPortal(
+      {typeof document !== "undefined" && createPortal(
         <>
           <div className="fixed right-4 top-[11px] z-[103] flex size-[42px] items-center justify-center text-ink min-[940px]:hidden">
             <MenuToggle open={open} onOpenChange={setOpen} strokeWidth={2.5} className="size-6" />

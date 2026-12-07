@@ -90,7 +90,7 @@ export function IconFolder(props: IconFolderProps) {
   const [open, setOpen] = React.useState(false)
   const [hover, setHover] = React.useState(false)
   const [hi, setHi] = React.useState<number | null>(null)
-  const [reduced] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  const [reduced] = React.useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 
   React.useEffect(() => {
     const el = rootRef.current
