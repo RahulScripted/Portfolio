@@ -43,7 +43,7 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
   };
 
   return (
-    <div ref={containerRef} className="relative w-full" style={{ height: 200, outline: "none" }}>
+    <div ref={containerRef} className="relative w-full [&_.recharts-pie-sector]:cursor-pointer [&_path]:cursor-pointer" style={{ height: 200, outline: "none" }}>
       <ResponsiveContainer width="100%" height="100%" style={{ outline: "none" }}>
         <PieChart style={{ outline: "none" }}>
           <Pie

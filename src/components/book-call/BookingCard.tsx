@@ -172,6 +172,8 @@ export function IllosBookingCard({
   const emailRef = useRef<HTMLInputElement>(null);
 
   const times = timesOn(day);
+  // Every slot of a bookable day, so past ones can show greyed out instead of vanishing.
+  const slots = day < earliest ? [] : getTimes(day);
   const days = Array.from({ length: 7 }, (_, i) => addDays(week, i));
   const canGoBack = week.getTime() > mondayOf(earliest).getTime();
 
@@ -360,7 +362,7 @@ export function IllosBookingCard({
                                   ? PICKED
                                   : open
                                     ? "cursor-pointer text-foreground hover:bg-muted"
-                                    : "cursor-default text-muted-foreground/40",
+                                    : "cursor-not-allowed text-muted-foreground opacity-40",
                               )}
                             >
                               {d.getDate()}
@@ -392,7 +394,7 @@ export function IllosBookingCard({
                         ? PICKED
                         : open
                           ? "cursor-pointer text-foreground hover:bg-muted"
-                          : "cursor-default text-muted-foreground/60",
+                          : "cursor-not-allowed text-muted-foreground opacity-40",
                     )}
                   >
                     <input
@@ -423,20 +425,25 @@ export function IllosBookingCard({
               {times.length ? `, ${times.length} times free` : ", no times free"}
             </p>
             <div role="radiogroup" aria-labelledby={`${uid}-times`} className="grid grid-cols-3 gap-2">
-              {times.map((t) => (
+              {slots.map((t) => {
+                const free = times.includes(t);
+                return (
                 <label
                   key={t}
                   className={cx(
-                    "flex h-10 cursor-pointer items-center justify-center rounded-[10px] text-sm font-medium tabular-nums text-foreground transition-[background-color,box-shadow] duration-150 ease-out has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
-                    time === t
-                      ? PICKED
-                      : "shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_12%,transparent)] hover:bg-muted",
+                    "flex h-10 items-center justify-center rounded-[10px] text-sm font-medium tabular-nums transition-[background-color,box-shadow] duration-150 ease-out has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+                    !free
+                      ? "cursor-not-allowed text-muted-foreground line-through opacity-40 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_12%,transparent)]"
+                      : time === t
+                        ? PICKED
+                        : "cursor-pointer text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_12%,transparent)] hover:bg-muted",
                   )}
                 >
                   <input
                     type="radio"
                     name={`${uid}-time`}
                     className="sr-only"
+                    disabled={!free}
                     checked={time === t}
                     onChange={() => {
                       setTime(t);
@@ -445,7 +452,8 @@ export function IllosBookingCard({
                   />
                   {clock.format(at(day, t))}
                 </label>
-              ))}
+                );
+              })}
             </div>
             {!times.length && <p className="text-sm text-muted-foreground">Try another day or the next week.</p>}
           </div>
