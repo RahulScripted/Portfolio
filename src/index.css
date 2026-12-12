@@ -1092,3 +1092,21 @@
   color: var(--muted-foreground);
 }
 
+
+/* Preloader: it ships in the prerendered HTML so the page never flashes before it.
+   boot.js adds .intro-seen for repeat visits in the same session. */
+.intro-seen [data-boot-loader] {
+  display: none !important;
+}
+/* Safety net if the app script never loads: React removes the loader at ~4s, so this never
+   fires normally, but a failed bundle must not leave the page covered forever. */
+[data-boot-loader] {
+  animation: boot-loader-out 0.4s ease-out 8s forwards;
+}
+@keyframes boot-loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

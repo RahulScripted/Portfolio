@@ -29,6 +29,7 @@ export default function Loader({ onComplete }) {
     <div
       role="status"
       aria-label="Loading"
+      data-boot-loader=""
       className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-paper-warm p-4 font-mono text-ink select-none transition-opacity ease-out"
       style={{ opacity: leaving ? 0 : 1, transitionDuration: EXIT_MS + "ms" }}
     >
