@@ -42,5 +42,8 @@
     "tailwindcss": "^3.4.19",
     "typescript": "^7.0.2",
     "vite": "^7.3.6"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

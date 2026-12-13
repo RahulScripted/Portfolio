@@ -923,10 +923,7 @@
   font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Navoryn footer: surface, reveal-on-scroll layout and the floating-label email field. */
-.footer-surface {
-  background: color-mix(in oklab, var(--foreground) 5%, var(--background));
-}
+/* Reveal-on-scroll footer layout (Navoryn). */
 .footer-parallax-root {
   position: relative;
   overflow: hidden;
@@ -985,112 +982,6 @@
   transition: none;
 }
 
-.subscribe-field {
-  position: relative;
-  flex: 1;
-  padding-top: 18px;
-}
-
-.subscribe-field__input {
-  font-family: inherit;
-  width: 100%;
-  border: none;
-  border-bottom: 2px solid color-mix(in oklab, var(--foreground) 35%, transparent);
-  outline: 0;
-  font-size: 0.95rem;
-  color: var(--foreground);
-  padding: 7px 0;
-  background: transparent;
-  transition: border-color 0.2s, border-width 0.2s;
-}
-
-.subscribe-field__input--has-clear {
-  padding-right: 28px;
-}
-
-.subscribe-field__input::placeholder {
-  color: transparent;
-}
-
-.subscribe-field__clear {
-  position: absolute;
-  right: 0;
-  bottom: 9px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  color: var(--destructive);
-  transition: color 0.2s, background-color 0.2s;
-}
-
-.subscribe-field__clear:hover {
-  color: var(--destructive);
-  background: color-mix(in oklab, var(--destructive) 15%, transparent);
-}
-
-.subscribe-field__clear:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.subscribe-field__input:placeholder-shown ~ .subscribe-field__label {
-  font-size: 0.95rem;
-  cursor: text;
-  top: 25px;
-}
-
-.subscribe-field__label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  transition: 0.2s;
-  font-size: 0.8rem;
-  color: var(--muted-foreground);
-  pointer-events: none;
-}
-
-.subscribe-field__input:focus {
-  padding-bottom: 6px;
-  font-weight: 600;
-  border-width: 3px;
-  border-color: var(--foreground);
-}
-
-.subscribe-field__input:focus ~ .subscribe-field__label {
-  top: 0;
-  font-size: 0.8rem;
-  color: var(--foreground);
-  font-weight: 600;
-}
-
-.subscribe-field__input[aria-invalid="true"] {
-  border-color: var(--destructive);
-}
-
-.subscribe-field__input[aria-invalid="true"] ~ .subscribe-field__label {
-  color: var(--destructive);
-}
-
-.subscribe-field__status {
-  position: absolute;
-  left: 0;
-  top: 100%;
-  margin-top: 4px;
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-
-.subscribe-field__status--error {
-  color: var(--destructive);
-}
-
-.subscribe-field__status--ok {
-  color: var(--muted-foreground);
-}
 
 
 /* Preloader: it ships in the prerendered HTML so the page never flashes before it.
