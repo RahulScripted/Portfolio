@@ -48,7 +48,7 @@ export default function Bounty() {
           aside="Live stats — refreshed every hour"
         />
 
-        <p className="mb-8 font-mono text-[13px] text-ink-soft max-w-[480px]">
+        <p className="mb-8 font-mono text-[13px] text-ink-soft">
           A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
         </p>
 

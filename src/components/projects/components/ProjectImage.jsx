@@ -1,3 +1,4 @@
+import HandCircle from "@components/shared/HandCircle";
 export default function ProjectImage({
   img,
   alt,
@@ -43,24 +44,7 @@ export default function ProjectImage({
         </span>
       </div>
       <div className="flex items-center justify-between gap-3 px-1 py-1.5 font-mono text-[11px] tracking-[0.02em] text-ink-soft">
-        <span className="relative shrink-0 font-bold uppercase text-ink">
-          {`${index}`}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 120 44"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -bottom-1.5 -left-2 -right-3 -top-1.5 h-[calc(100%+12px)] w-[calc(100%+20px)]"
-          >
-            <path
-              d="M10 24 C 8 10, 44 4, 76 7 C 104 10, 116 18, 112 28 C 108 38, 70 42, 40 39 C 16 37, 8 30, 12 20"
-              fill="none"
-              stroke="#A6382C"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              opacity="0.7"
-            />
-          </svg>
-        </span>
+        <HandCircle className="shrink-0 font-bold uppercase text-ink">{index}</HandCircle>
         <span className="truncate text-ink-soft">{domain}</span>
       </div>
     </div>

@@ -11,7 +11,6 @@ import expo from "@assets/svgs/tech-stack/mobile/expo-badge.svg";
 import reactnavigation from "@assets/svgs/tech-stack/mobile/reactnavigation.svg";
 import redux from "@assets/svgs/tech-stack/frontend/redux.svg";
 import tanstack from "@assets/svgs/tech-stack/frontend/tanstack.svg";
-import restApi from "@assets/svgs/tech-stack/api/rest-api-dark.svg";
 import postman from "@assets/svgs/tech-stack/api/postman.svg";
 import jest from "@assets/svgs/tech-stack/testing/jest.svg";
 import playwright from "@assets/svgs/tech-stack/testing/playwright.svg";
@@ -42,7 +41,6 @@ export const TOOL_ICONS = {
   "Redux Toolkit": redux,
   "TanStack Query": tanstack,
   "React Hooks": react,
-  "REST APIs": restApi,
   Postman: postman,
   Jest: jest,
   Playwright: playwright,
@@ -64,11 +62,10 @@ export const TECH_CATEGORIES = [
   { no: "02", title: "Frontend Development", tools: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"] },
   { no: "03", title: "Mobile Development", tools: ["React Native", "Expo", "React Navigation", "TypeScript"] },
   { no: "04", title: "State Management", tools: ["Redux Toolkit", "TanStack Query", "React Hooks", "Context API"] },
-  { no: "05", title: "API Integration", tools: ["REST APIs", "JSON", "API Integration", "Error Handling", "Authentication", "Postman"] },
-  { no: "06", title: "Testing", tools: ["Jest", "React Testing Library", "Playwright", "Unit Testing", "Integration Testing"] },
-  { no: "07", title: "AI-Assisted Development", tools: ["OpenAI Codex", "Claude", "Kiro", "Amazon Q"] },
-  { no: "08", title: "Backend & Database", tools: ["Node.js", "Express.js", "MongoDB", "MySQL", "JWT", "TOTP", "RBAC"] },
-  { no: "09", title: "Tools & Practices", tools: ["Git", "GitHub", "Pull Requests", "Code Reviews", "Postman", "Figma", "Agile/Scrum"] },
+  { no: "05", title: "Testing", tools: ["Jest", "React Testing Library", "Playwright", "Unit Testing", "Integration Testing"] },
+  { no: "06", title: "AI-Assisted Development", tools: ["OpenAI Codex", "Claude", "Kiro", "Amazon Q"] },
+  { no: "07", title: "Backend & Database", tools: ["Node.js", "Express.js", "MongoDB", "MySQL", "JWT", "TOTP", "RBAC"] },
+  { no: "08", title: "Tools & Practices", tools: ["Git", "GitHub", "Pull Requests", "Code Reviews", "Postman", "Figma", "Agile/Scrum"] },
 ];
 
 // Folders fan out up to four logos; more would overlap.

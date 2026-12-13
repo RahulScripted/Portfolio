@@ -15,6 +15,7 @@ const Career = lazy(() => import("@components/career"));
 const Education = lazy(() => import("@components/education"));
 const Bounty = lazy(() => import("@components/bounty"));
 const CaseStudies = lazy(() => import("@components/case-studies"));
+const AskAI = lazy(() => import("@components/ask-ai"));
 const Contact = lazy(() => import("@components/contact"));
 
 const BookCall = lazy(() => import("@components/book-call/index.tsx"));
@@ -144,6 +145,9 @@ function MainSite() {
           </DeferMount>
           <DeferMount anchorId="case-studies" minHeight={500}>
             <CaseStudies />
+          </DeferMount>
+          <DeferMount anchorId="ask-ai" minHeight={500}>
+            <AskAI />
           </DeferMount>
           <DeferMount anchorId="contact" minHeight={400}>
             <Contact />

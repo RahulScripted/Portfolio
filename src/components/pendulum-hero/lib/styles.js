@@ -33,5 +33,6 @@ export const css =
   "@keyframes pwh-rise{from{opacity:0;transform:translateY(38%)}to{opacity:1;transform:none}}" +
   ".pwh-fade{animation:pwh-fade .8s ease both}" +
   "@keyframes pwh-fade{from{opacity:0}to{opacity:1}}" +
+  ".pwh-eyebrow>span{display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:999px;padding:6px calc(14px - .16em) 6px 14px;line-height:1}" +
   "@container (max-width:520px){.pwh-eyebrow{font-size:9px}.pwh-tagline{font-size:12px}}" +
   "@media (prefers-reduced-motion:reduce){.pwh-in,.pwh-fade{animation:none}.pwh-cta,.pwh-cta svg{transition:none}}";

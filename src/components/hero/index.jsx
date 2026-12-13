@@ -5,9 +5,9 @@ import ScrollLink from "@components/scroll-link";
 import PendulumHero from "@components/pendulum-hero";
 
 const statCards = [
-  { value: "50K+", label: "Customers Served" },
-  { value: "30%", label: "Faster Dashboard" },
-  { value: "10+", label: "Reusable Components" },
+  { value: "25K+", label: "Customers Served" },
+  { value: "~30%", label: "Faster Dashboard" },
+  { value: "7+", label: "Production Apps" },
   { value: "Open", label: "To Opportunities" },
 ];
 
@@ -48,7 +48,7 @@ export default function Hero() {
               className="mt-5 max-w-[70ch] border-l-4 border-ink pl-[18px] font-text text-[clamp(17px,2vw,22px)] italic leading-[1.45] text-ink-soft"
             >
               Software Engineer at Mintifi building production fintech products
-              used by 50K+ active customers — with a focus on frontend
+              used by 25K+ active customers — with a focus on frontend
               architecture, performance, secure workflows and product-driven
               engineering.
             </motion.p>

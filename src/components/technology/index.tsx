@@ -19,7 +19,7 @@ export default function Technology() {
           title="The Engineering Stack"
           aside="Tools used to design, build, debug and ship production software."
         />
-        <p className="max-w-[640px] font-mono text-[13px] leading-relaxed text-ink-soft">
+        <p className="font-mono text-[13px] leading-relaxed text-ink-soft">
           Frontend engineer working across React.js, Next.js, React Native and TypeScript, with Redux Toolkit and
           TanStack Query for state, REST API integration, Jest and Playwright testing, Node.js and MongoDB on the
           backend, and AI-assisted development with OpenAI Codex, Claude, Kiro and Amazon Q.
