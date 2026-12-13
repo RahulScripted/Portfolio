@@ -1,4 +1,3 @@
-/* React Bits ships min-height: 100vh for its demo page; here the loop sits between sections. */
 .curved-loop-jacket {
   display: flex;
   align-items: center;

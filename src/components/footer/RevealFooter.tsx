@@ -3,8 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const Footer = lazy(() => import("./index"));
 
-// Navoryn's reveal: the page slides up off a fixed footer. Falls back to a normal footer on
-// small screens or when the footer is taller than the viewport.
 export default function RevealFooter({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const mainRef = useRef<HTMLDivElement | null>(null);

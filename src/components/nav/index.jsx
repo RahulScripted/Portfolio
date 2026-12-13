@@ -15,7 +15,6 @@ export default function Nav() {
   const close = () => setOpen(false);
 
   useEffect(() => {
-    // <html>, not <body>: Lenis watches the root's overflow to pause smooth scrolling.
     document.documentElement.style.overflow = open ? "hidden" : "";
     return () => {
       document.documentElement.style.overflow = "";

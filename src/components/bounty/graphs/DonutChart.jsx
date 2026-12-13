@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import { PieChart, Pie, Cell, ResponsiveContainer, Sector } from "recharts";
 
 const COLORS = { Easy: "#6B8F5E", Medium: "#C4922A", Hard: "#8B0000" };
 const INNER = 56;
+const POP = 7;
 const OUTER = 78;
 
 export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegment: controlledActive, onActiveChange }) {
@@ -66,6 +67,20 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
             onMouseLeave={() => !isMobile && setActive(null)}
             onClick={(entry) => toggleSegment(entry)}
             tabIndex={-1}
+            shape={(props) => {
+              const lifted = activeSegment?.name === props.payload?.name;
+              const rad = (props.midAngle * Math.PI) / 180;
+              return (
+                <g
+                  style={{
+                    transform: lifted ? `translate(${(Math.cos(rad) * POP).toFixed(2)}px, ${(-Math.sin(rad) * POP).toFixed(2)}px)` : "none",
+                    transition: "transform 200ms ease-out",
+                  }}
+                >
+                  <Sector {...props} />
+                </g>
+              );
+            }}
           >
             {data.map((entry) => (
               <Cell

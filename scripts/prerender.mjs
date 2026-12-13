@@ -1,4 +1,3 @@
-// Writes real HTML for every route into dist/, so crawlers get content without running JS.
 import { readFile, writeFile, mkdir, rm } from "fs/promises";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";

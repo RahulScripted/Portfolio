@@ -4,17 +4,6 @@ import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-/**
- * Social Preview Dock: a row of social links sharing one preview card.
- *
- * One panel owns the card surface and resizes between profiles. Hovering an icon
- * measures that card's natural box and springs the panel's width, height and x
- * onto it while the contents cross-fade inside. Only the card on screen is mounted.
- *
- * Trimmed from the original to GitHub + LinkedIn + email: there is no X account.
- */
-
-/** One day of the GitHub contribution graph. `level` is GitHub's own 0–4 ramp. */
 export interface ContributionDay {
   date: string;
   count: number;
@@ -22,15 +11,15 @@ export interface ContributionDay {
 }
 
 export interface SocialProfile {
-  /** GitHub login: shown on the GitHub card, and the key live data is fetched with. */
+
   username?: string;
-  /** Display name on the LinkedIn card. */
+
   name?: string;
-  /** Square image URL, used on both cards. */
+
   avatar?: string;
-  /** Job title on the LinkedIn card. */
+
   headline?: string;
-  /** City line on the LinkedIn card. */
+
   location?: string;
   links?: { github?: string; linkedin?: string };
 }
@@ -45,11 +34,11 @@ interface SocialPreviewItem {
 
 export interface SocialPreviewDockProps {
   profile?: SocialProfile;
-  /** Address for the copy pill. Omit it and the pill isn't rendered. */
+
   email?: string;
-  /** Fetch the live contribution graph. Needs `profile.username`. */
+
   live?: boolean;
-  /** LinkedIn banner colors, any CSS color or a `--custom-property`. */
+
   bannerColors?: string[];
   className?: string;
 }
@@ -57,15 +46,13 @@ export interface SocialPreviewDockProps {
 const SPRING_MOVE = { type: "spring" as const, stiffness: 620, damping: 46, mass: 0.8 };
 const SPRING_SIZE = { type: "spring" as const, stiffness: 700, damping: 54, mass: 0.8 };
 const FADE = { duration: 0.16, ease: [0.22, 1, 0.36, 1] as const };
-/** Gap kept between the revealed card and the viewport edge. */
-const MARGIN = 12;
-/** 52 weeks. What the grid falls back to with no data to draw. */
-const EMPTY_YEAR = 364;
-const DEFAULT_BANNER_COLORS = ["#e0f2fe", "#7dd3fc", "#3b82f6", "#1d4ed8"];
 
-/* ── Live GitHub data ──
-   Public, unauthenticated, CORS-open. Only the contribution graph is fetched:
-   the avatar is the profile photo, not the GitHub one. */
+const MARGIN = 12;
+
+const EMPTY_YEAR = 364;
+
+const DEFAULT_BANNER_COLORS = ["#2a2620", "#3a332a", "#8a3428", "#a6382c"];
+
 interface ContributionsResponse {
   total?: { lastYear?: number };
   contributions?: ContributionDay[];
@@ -84,7 +71,7 @@ function useGithubLive(username: string, enabled: boolean): GithubLive {
     fetch(`${CONTRIBUTIONS_API}/${encodeURIComponent(username)}?y=last`)
       .then((r) => (r.ok ? (r.json() as Promise<ContributionsResponse>) : Promise.reject(r.status)))
       .then((graph) => alive && setLive({ total: graph?.total?.lastYear, days: graph?.contributions }))
-      // Failure keeps the empty grid; a blank graph is honest, fake data isn't.
+
       .catch(() => {});
     return () => {
       alive = false;
@@ -93,7 +80,6 @@ function useGithubLive(username: string, enabled: boolean): GithubLive {
   return live;
 }
 
-/* ── Brand marks ── */
 const GithubMark = () => (
   <svg viewBox="0 0 256 250" fill="currentColor" aria-hidden="true">
     <path d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.830c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.710-16.242 1.240-33.874c0 0 10.749-3.440 35.210 13.121c10.210-2.836 21.160-4.258 32.038-4.307c10.878.049 21.837 1.470 32.066 4.307c24.431-16.560 35.165-13.120 35.165-13.120c6.967 17.630 2.584 30.650 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.910-.148 35.126c0 3.407 2.304 7.398 8.792 6.140C219.370 232.500 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0" />
@@ -106,14 +92,10 @@ const LinkedinMark = () => (
   </svg>
 );
 
-/* ── Cards ── */
 const CARD = "max-w-[calc(100vw-1.5rem)]";
 
-/* GitHub's own light-theme ramp. Tailwind 3 can't put an opacity modifier on a
-   var()-based color, so the tints are spelled out. */
-const LEVEL_TINT = ["bg-[#ebedf0]", "bg-[#9be9a8]", "bg-[#40c463]", "bg-[#30a14e]", "bg-[#216e39]"];
+const LEVEL_TINT = ["bg-[#332e26]", "bg-[#5a2a22]", "bg-[#8a3428]", "bg-[#c0392b]", "bg-[#ef6e5f]"];
 
-/** "2025-07-27" → "Jul 27, 2025", parsed as a local date so a timezone behind UTC doesn't shift a day. */
 function formatDay(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
@@ -164,7 +146,7 @@ function ContributionHeatmap({ days, label }: { days: ContributionDay[]; label: 
         <div
           role="tooltip"
           style={{
-            // shortcut: tooltip half-width is a fixed estimate, so it can clip near the edges if the copy grows; measure with a ref then.
+
             left: Math.min(Math.max(tip.x, TIP_HALF), (gridRef.current?.offsetWidth ?? 0) - TIP_HALF),
             top: tip.y,
           }}
@@ -204,7 +186,6 @@ function GithubCard({ profile, live }: { profile: SocialProfile; live: GithubLiv
   );
 }
 
-/* ── Banner: a WebGL mesh gradient, with a CSS gradient behind it as the no-WebGL fallback. ── */
 const VERTEX_SHADER = `
 attribute vec2 a_pos;
 void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
@@ -236,7 +217,6 @@ void main() {
 }
 `;
 
-/** Resolve CSS colors or custom properties to [r, g, b] floats via a canvas 2D context. */
 function useShaderColors(colors: string[]): number[][] {
   const [rgb, setRgb] = React.useState<number[][]>([]);
   const key = colors.join("|");
@@ -333,13 +313,12 @@ function MeshGradient({ colors, speed = 0.35, className }: { colors: string[]; s
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, speed]);
 
-  // rounded-[inherit]: a composited WebGL layer ignores the ancestor's rounded clip.
   return <canvas ref={canvasRef} aria-hidden="true" className={cn("block h-full w-full rounded-[inherit]", className)} />;
 }
 
 function Banner({ colors, className }: { colors: string[]; className?: string }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-t-2xl bg-gradient-to-br from-sky-100 via-sky-300 to-blue-600", className)}>
+    <div className={cn("relative overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#2a2620] via-[#5a2a22] to-stamp", className)}>
       <MeshGradient colors={colors} className="absolute inset-0" />
     </div>
   );
@@ -350,7 +329,7 @@ function LinkedinCard({ profile, colors }: { profile: SocialProfile; colors: str
     <div className={cn(CARD, "w-[300px]")}>
       <Banner colors={colors} className="h-14" />
       <div className="px-4 pb-4">
-        {/* relative: the banner is positioned, so a static image would paint under it. */}
+
         <img
           src={profile.avatar}
           alt=""
@@ -380,7 +359,6 @@ function LinkedinCard({ profile, colors }: { profile: SocialProfile; colors: str
   );
 }
 
-/* ── Copy pill ── */
 function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = React.useState(false);
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -393,7 +371,7 @@ function CopyEmailButton({ email }: { email: string }) {
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 3000);
     } catch {
-      // No clipboard permission (or no secure context): hand it to the mail client.
+
       window.location.assign(`mailto:${email}`);
     }
   };
@@ -405,7 +383,7 @@ function CopyEmailButton({ email }: { email: string }) {
       data-copied={copied ? "" : undefined}
       className="group relative flex items-center justify-center rounded-2xl bg-foreground px-4 py-2 text-sm font-medium text-[var(--background)] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95"
     >
-      {/* Both labels stack so the pill can't change width mid-transition. */}
+
       <span className="transition-all duration-500 group-data-[copied]:opacity-0 group-data-[copied]:blur-[2px]">
         Copy my email
       </span>
@@ -422,10 +400,8 @@ function CopyEmailButton({ email }: { email: string }) {
   );
 }
 
-/* ── Dock ── */
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
-/** Sum offsetLeft up the offsetParent chain until `ancestor`. Transform-independent. */
 function offsetLeftWithin(el: HTMLElement | null, ancestor: HTMLElement | null): number {
   let x = 0;
   let node: HTMLElement | null = el;
@@ -464,7 +440,7 @@ export function SocialPreviewDock({
   const btnRefs = React.useRef<(HTMLAnchorElement | null)[]>([]);
   const [active, setActive] = React.useState<{ index: number; id: string } | null>(null);
   const [box, setBox] = React.useState({ x: 0, width: 0, height: 0 });
-  // First open jumps into place instead of flying in from the last card's box.
+
   const openRef = React.useRef(false);
   const appearing = !openRef.current;
 
@@ -476,10 +452,10 @@ export function SocialPreviewDock({
     if (!card || !btn) return;
     const width = card.offsetWidth;
     const height = card.offsetHeight;
-    // Centre on the icon, then keep the card on screen; the left edge wins when it can't fit.
+
     const originLeft = wrapper.getBoundingClientRect().left;
     const centered = offsetLeftWithin(btn, wrapper) + btn.offsetWidth / 2 - width / 2;
-    // clientWidth, not innerWidth: innerWidth counts the scrollbar, which hid the card's right edge.
+
     const viewport = document.documentElement.clientWidth;
     const x = Math.max(MARGIN - originLeft, Math.min(centered, viewport - MARGIN - width - originLeft));
     setBox({ x, width, height });
@@ -505,7 +481,7 @@ export function SocialPreviewDock({
       }}
       className={cn("relative inline-flex items-center", className)}
     >
-      {/* pb-3 is the gap to the row, kept as padding so the pointer stays inside on the way up. */}
+
       <div
         style={{ pointerEvents: visible ? "auto" : "none" }}
         className="absolute bottom-full left-0 z-20 pb-3 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.14))_drop-shadow(0_2px_6px_rgb(0_0_0/0.08))]"

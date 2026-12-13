@@ -31,7 +31,6 @@ const SectionFallback = () => <div className="min-h-[200px]" />;
 
 function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" }) {
   const [node, setNode] = useState(null);
-  // The build-time render has no viewport to scroll into, so it renders every section for crawlers.
   const [shown, setShown] = useState(typeof window === "undefined");
 
   useEffect(() => {
@@ -75,8 +74,6 @@ const RIBBON_PHRASES = [
 ];
 
 function MainSite() {
-  // The server render always includes the loader, so it covers the page from the first paint;
-  // public/boot.js hides it before paint for visitors who already saw it this session.
   const [loaded, setLoaded] = useState(() => typeof window !== "undefined" && !!sessionStorage.getItem("intro_seen"));
   const [ribbonPhrase] = useState(
     () => RIBBON_PHRASES[Math.floor(Math.random() * RIBBON_PHRASES.length)]
@@ -103,7 +100,6 @@ function MainSite() {
           <Suspense fallback={<SectionFallback />}>
             <Projects />
           </Suspense>
-          {/* The arc dips below the svg box (overflow: visible), so reserve room for it. */}
           <div className="my-8 pb-[9vw] text-ink">
             <CurvedLoop
               marqueeText={ribbonPhrase.replaceAll(" | ", " ✦ ")}
@@ -120,7 +116,6 @@ function MainSite() {
           <Suspense fallback={<SectionFallback />}>
             <Technology />
           </Suspense>
-          {/* The arc dips below the svg box (overflow: visible), so reserve room for it. */}
           <div className="my-8 pb-[9vw] text-ink">
             <CurvedLoop
               marqueeText={ribbonPhraseEnd.replaceAll(" | ", " ✦ ")}

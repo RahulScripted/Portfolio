@@ -3,11 +3,9 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-// @studio-freight/lenis is deprecated and renamed to lenis; same API.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
-// Osmo's layer depths: how far (yPercent) each layer drifts while its container scrolls away.
 const LAYERS = [
   { layer: '1', yPercent: 70 },
   { layer: '2', yPercent: 55 },
@@ -15,7 +13,6 @@ const LAYERS = [
   { layer: '4', yPercent: 10 },
 ];
 
-/** Smooth scrolling plus parallax for any `[data-parallax-layers]` container on the page. Renders nothing. */
 export function ParallaxComponent() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -38,7 +35,6 @@ export function ParallaxComponent() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      // Only our own triggers: killing every ScrollTrigger would break other GSAP sections.
       timelines.forEach((tl) => {
         tl.scrollTrigger?.kill();
         tl.kill();

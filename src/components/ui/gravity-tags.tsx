@@ -9,24 +9,24 @@ import { VisuallyHidden } from "@/components/ui/gravity-tags-utils/visually-hidd
 export interface GravityTag {
   id: string;
   label: string;
-  /** Any CSS colour. */
+
   color?: string;
 }
 
 export interface GravityTagsProps {
   tags: GravityTag[];
-  /** Accessible name for the pile. */
+
   label: string;
   height?: number;
-  /** Size to the parent box (give the parent a height) instead of using `height`. */
+
   fill?: boolean;
-  /** Downward acceleration, in pixels per frame squared. */
+
   gravity?: number;
-  /** How much of the speed survives a collision, 0 to 1. */
+
   bounce?: number;
-  /** Pointer pushes the pile around, and a tag can be grabbed and thrown. */
+
   interactive?: boolean;
-  /** Merged last, so it wins. */
+
   className?: string;
 }
 
@@ -42,23 +42,6 @@ interface Body {
   spin: number;
 }
 
-/**
- * Tags that fall, collide, and pile up at the bottom.
- *
- * Bodies are axis-aligned rectangles resolved by overlap: on a collision the
- * pair is pushed apart along whichever axis they overlap *least*, and only that
- * axis exchanges velocity. Separating along the larger overlap is the classic
- * bug — boxes shove each other sideways when they should be stacking, and the
- * pile slides apart.
- *
- * Positions are written to `transform` on real DOM elements rather than drawn
- * on a canvas, so every tag stays real text: selectable, searchable, and
- * present in the accessibility tree. A canvas would be simpler and would turn
- * a list of words into a picture of one.
- *
- * The loop parks itself once everything has settled and wakes on interaction,
- * because a pile at rest should not be costing a frame.
- */
 export function GravityTags({
   tags,
   label,
@@ -83,8 +66,7 @@ export function GravityTags({
     bodiesRef.current = elements.map((el, index) => ({
       el,
       x: 20 + Math.random() * Math.max(1, initialWidth - 140),
-      // Staggered across the top of the box rather than far above it, so the
-      // pile is visible from the first paint and not only once it lands.
+
       y: -20 - index * 34,
       vx: (Math.random() - 0.5) * 2,
       vy: 0,
@@ -94,8 +76,6 @@ export function GravityTags({
       spin: (Math.random() - 0.5) * 1.6,
     }));
 
-    // Written once, synchronously: without it the tags sit at 0,0 until the
-    // first animation frame lands.
     for (const body of bodiesRef.current) {
       body.el.style.transform = `translate3d(${body.x}px, ${body.y}px, 0) rotate(${body.angle}deg)`;
     }
@@ -103,8 +83,7 @@ export function GravityTags({
     let frame = 0;
     let idle = 0;
     const pointer = { x: -9999, y: -9999, active: false };
-    // Tags are rotated, so their painted corners reach past the unrotated box
-    // used for collisions. This inset keeps those corners inside the frame.
+
     const INSET = 10;
     let drag: { body: Body; dx: number; dy: number; lastX: number; lastY: number; vx: number; vy: number } | null = null;
 
@@ -138,7 +117,6 @@ export function GravityTags({
           }
         }
 
-        // Walls and floor.
         if (body.x < INSET) {
           body.x = INSET;
           body.vx = -body.vx * bounce;
@@ -152,12 +130,11 @@ export function GravityTags({
           body.vy = -body.vy * bounce;
           body.vx *= 0.86;
           body.spin *= 0.7;
-          // Lying flat on the floor, so the corners don't dip below it.
+
           body.angle *= 0.9;
         }
       }
 
-      // Pairwise, separated along the *smaller* overlap.
       for (let i = 0; i < bodies.length; i += 1) {
         for (let j = i + 1; j < bodies.length; j += 1) {
           const a = bodies[i];
@@ -191,7 +168,6 @@ export function GravityTags({
         if (Math.abs(body.vx) > 0.12 || Math.abs(body.vy) > 0.12) moving = true;
       }
 
-      // A pile at rest should not cost a frame.
       idle = moving || pointer.active || drag ? 0 : idle + 1;
       if (idle > 40) {
         frame = 0;
@@ -247,7 +223,7 @@ export function GravityTags({
     const onPointerUp = (event: PointerEvent) => {
       if (!drag) return;
       const { body } = drag;
-      // Throw it with the last pointer movement.
+
       body.vx = Math.max(-25, Math.min(25, drag.vx));
       body.vy = Math.max(-25, Math.min(25, drag.vy));
       body.el.style.zIndex = "";
@@ -286,7 +262,7 @@ export function GravityTags({
       )}
       style={fill ? undefined : { height }}
     >
-      {/* Real elements, so every tag is still text. */}
+
       {tags.map((tag) => (
         <span
           key={tag.id}
@@ -294,8 +270,7 @@ export function GravityTags({
           className="absolute left-0 top-0 inline-flex cursor-grab touch-none select-none items-center rounded-full px-3.5 py-2 text-[13px] font-bold will-change-transform"
           style={{
             background: tag.color ?? "var(--color-accent)",
-            // White is only readable on a dark tag; measure it when the colour
-            // is a hex we can read, and keep the accent's label otherwise.
+
             color: tag.color
               ? tag.color.startsWith("#")
                 ? readableInk(tag.color)

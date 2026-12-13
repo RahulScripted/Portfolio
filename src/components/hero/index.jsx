@@ -7,7 +7,7 @@ import PendulumHero from "@components/pendulum-hero";
 const statCards = [
   { value: "25K+", label: "Customers Served" },
   { value: "~30%", label: "Faster Dashboard" },
-  { value: "7+", label: "Production Apps" },
+  { value: "10+", label: "Reusable Components" },
   { value: "Open", label: "To Opportunities" },
 ];
 

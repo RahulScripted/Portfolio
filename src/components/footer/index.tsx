@@ -28,7 +28,6 @@ const COLUMNS: MarkerColumn[] = [
   },
 ];
 
-// Module-level so the dock's memo sees a stable object.
 const PROFILE: SocialProfile = {
   username: "RahulScripted",
   name: "Rahul Goswami",
@@ -40,8 +39,6 @@ const PROFILE: SocialProfile = {
 
 export default function Footer() {
   const navigate = useNavigate();
-  // The wordmark footer renders plain <a>s: route "#section" through the section scroller and
-  // "/page" through the router, so neither does a native jump or a full page reload.
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const href = (e.target as HTMLElement).closest("a.mwf-link")?.getAttribute("href");
     if (!href || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -58,12 +55,8 @@ export default function Footer() {
     <div onClick={onClick}>
       <MarkerWordmarkFooter
         columns={COLUMNS}
-        email={contact.email}
         owner="Rahul Goswami"
-        availability={contact.availability}
-        // Under the viewport height, so the reveal-on-scroll still has room to slide.
-        height="min(100svh, 760px)"
-        // Clears the fixed nav, which floats over the top of the footer once it is revealed.
+        height="auto"
         style={{ paddingTop: "88px" }}
         aside={<SocialPreviewDock profile={PROFILE} />}
       />

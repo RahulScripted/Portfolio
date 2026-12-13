@@ -16,7 +16,6 @@ interface IconFolderProps {
 const mix = (pct: number) =>
   `color-mix(in oklab, var(--foreground) ${pct}%, transparent)`
 
-// Navoryn's light-theme tokens, scoped to the folder so the rest of the site keeps its palette.
 const TOKENS = {
   "--foreground": "oklch(0.145 0 0)",
   "--card": "oklch(1 0 0)",

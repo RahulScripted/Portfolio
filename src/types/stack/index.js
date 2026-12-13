@@ -25,7 +25,6 @@ import mysql from "@assets/svgs/tech-stack/database/mysql-light.svg";
 import git from "@assets/svgs/tech-stack/devops/git.svg";
 import github from "@assets/svgs/tech-stack/devops/github-light.svg";
 
-// Logos for the skills that have one; folders show only these.
 export const TOOL_ICONS = {
   Figma: figma,
   GSAP: gsap,
@@ -56,7 +55,6 @@ export const TOOL_ICONS = {
   GitHub: github,
 };
 
-// Mirrors the resume's skills section, plus Design & Animation and Mobile.
 export const TECH_CATEGORIES = [
   { no: "01", title: "Design & Animation", tools: ["Figma", "GSAP", "Framer Motion", "Responsive Design", "Accessibility"] },
   { no: "02", title: "Frontend Development", tools: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"] },
@@ -68,7 +66,6 @@ export const TECH_CATEGORIES = [
   { no: "08", title: "Tools & Practices", tools: ["Git", "GitHub", "Pull Requests", "Code Reviews", "Postman", "Figma", "Agile/Scrum"] },
 ];
 
-// Folders fan out up to four logos; more would overlap.
 export const folderIcons = (tools) =>
   tools.filter((label) => TOOL_ICONS[label]).slice(0, 4).map((label) => ({ label, src: TOOL_ICONS[label] }));
 

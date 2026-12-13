@@ -4,7 +4,6 @@ import type { CSSProperties, MouseEvent as ReactMouseEvent, PointerEvent as Reac
 import { SHEET_SIZES, faceArt, pencilArt, plateArt, sheetArt } from "./lib/art"
 import CAVEAT_WOFF2 from "@fontsource/caveat/files/caveat-latin-600-normal.woff2?url"
 
-// #region logic
 const STORY = {
   tries: 2.1,
   cross: 4.65,
@@ -28,7 +27,6 @@ const easeOutBack = (t: number) => {
 }
 const bump = (t: number, a: number, b: number) => Math.sin(Math.PI * seg(t, a, b))
 
-// Caveat SemiBold advance widths, hundredths of an em, for U+0020..U+007E.
 const ADV = [
   24, 21, 24, 56, 45, 60, 56, 12, 33, 33, 36, 45, 20, 33, 20, 33, 45, 45, 45, 45, 45, 44, 46, 45, 45, 44, 20, 20,
   45, 45, 45, 37, 64, 51, 52, 48, 58, 53, 46, 49, 57, 41, 31, 50, 43, 73, 61, 50, 47, 50, 54, 49, 46, 48, 49, 72,
@@ -55,8 +53,6 @@ function rng(seed: number) {
   }
 }
 
-// Hand-drawn digit strokes in a unit box. Only M and C with absolute pairs, so
-// mapping them into a real box is a pairwise affine map.
 const FOUR = [
   "M .66 .03 C .52 .21 .28 .46 .05 .67 C .36 .655 .68 .64 .99 .615",
   "M .74 .27 C .73 .5 .72 .76 .735 .99",
@@ -80,19 +76,13 @@ function mapPath(d: string, b: Box, deg = 0) {
   return d.replace(/-?\d*\.?\d+\s+-?\d*\.?\d+/g, () => out[k++])
 }
 
-// Each digit leans its own way, and the last 4 sits a little high.
 const TILT = [-5, 0, 4]
 
-// The painted scene: two plates (wide, tall) drawn in code. Where their
-// server rack and pencil sit, in plate pixels, so the note can keep clear of them.
 const PLATES = {
   wide: { src: "plate-wide.webp", w: 1536, h: 1024, props: [[0, 700, 360, 1024]] },
   tall: { src: "plate-tall.webp", w: 1024, h: 1536, props: [[0, 1160, 340, 1536]] },
 }
-// The pencil is its own sprite so it can twitch: its image size, the pencil's
-// length along its diagonal, and the turn that lays it tip-left on the floor.
 const PENCIL = { w: 1272, h: 760, len: 1437, rot: 49 }
-// Loose sheets in the foreground, cut from a second sheet of the same art.
 const SPRITES: [number, number][] = SHEET_SIZES
 
 export type Fly = { i: number; x: number; y: number; r: number; w: number; h: number }
@@ -116,7 +106,6 @@ export type Layout = {
   sums: Sum[]
 }
 
-// Foreground sheets: [fx, fy, rotation, width as a fraction of the frame width, sprite]
 type Spot = [number, number, number, number, number]
 const LAND: Spot[] = [
   [0.02, 0.12, -22, 0.15, 0],
@@ -132,7 +121,6 @@ const PORT: Spot[] = [
   [1.1, 0.6, 76, 0.32, 4],
 ]
 
-// Note type scale, as fractions of the note's width.
 const NOTE = { pad: 0.085, padX: 0.09, padB: 0.07, title: 0.12, msg: 0.068, link: 0.09, gap1: 0.03, gap2: 0.045 }
 
 function wrapLines(text: string, size: number, width: number) {
@@ -197,7 +185,6 @@ function layout(W: number, H: number, copy = DEFAULT_COPY): Layout {
   const chH = DH * (portrait ? 0.52 : 0.62)
   const ch = { x: cx, y: cy + DH * (portrait ? 0.44 : 0.42), s: chH / 232 }
 
-  // The plate covers the frame with a little bleed for pointer parallax.
   const P = portrait ? PLATES.tall : PLATES.wide
   const k = Math.max(W / P.w, H / P.h) * 1.04
   const plate = { src: P.src, w: P.w * k, h: P.h * k, x: (W - P.w * k) / 2, y: (H - P.h * k) / 2 }
@@ -214,11 +201,8 @@ function layout(W: number, H: number, copy = DEFAULT_COPY): Layout {
     return { i, x: fx * W, y: fy * H, r, w, h: (w * SPRITES[i][1]) / SPRITES[i][0] }
   })
 
-  // The sums the face tries, written straight onto the floor around it. Their ink
-  // later runs off to become the 404.
   const fa = DH * (portrait ? 0.11 : 0.135)
   const sums: Sum[] = [
-    // on a phone the character fills the 0, so the sums go in two rows above its head
     { text: "GET /page ?", x: cx - TW * (portrait ? 0.25 : 0.3), y: cy - DH * (portrait ? 0.33 : 0.1), size: fa, rot: -7, strike: true },
     { text: "db.find() = ?", x: cx, y: cy - DH * (portrait ? 0.17 : 0.36), size: fa * 1.05, rot: 2, strike: false },
     { text: "API = 500 ?", x: cx + TW * (portrait ? 0.25 : 0.3), y: portrait ? cy - DH * 0.33 : cy + DH * 0.02, size: fa, rot: 6, strike: true },
@@ -235,17 +219,12 @@ function layout(W: number, H: number, copy = DEFAULT_COPY): Layout {
     const nw = clamp(W * 0.21, 240, 330)
     const nh = noteHeight(nw, copy)
     note = { x: Math.min(cx + TW * 0.25 - nw / 2, W * 0.86 - nw), y: Math.min(cy + DH / 2 + H * 0.03, H - nh - H * 0.03), w: nw, h: nh, r: -3 }
-    // keep clear of the painted pencil
     for (const p of props) while (hit({ x: note.x, y: note.y, w: note.w, h: note.h }, p) && note.x > cx) note.x -= 4
   }
 
   return { W, H, portrait, cx, cy, TW, DH, sw, digits, ch, note, plate, props, pencil, fly, sums }
 }
 
-// Body acting for the face (lean, squash, timing), as plain numbers so every change is a tween:
-// arms (degrees, outward from hanging down), lid closure, eye scale, brows
-// (tilt degrees, lift), mouth (half-width, upper and lower control, tilt),
-// squash (+ squashed, - stretched), lean degrees, blush.
 export type Pose = {
   aL: number
   aR: number
@@ -270,8 +249,6 @@ const OVER = pose({ aL: 183, aR: 183, lid: 0.45, sq: 0.06, brL: -20, brR: 20, mw
 const WATCH = pose({ aL: 40, aR: 40, eye: 1.12, brL: -6, brR: 6, brY: -5, mw: 6, mu: -5, ml: 5 })
 const PUZZLED = pose({ aL: 30, aR: 190, lean: 6, brL: 8, brR: 20, brY: -3, mw: 9, mt: 4, mu: 0, ml: 3 })
 const EUREKA = pose({ aL: 150, aR: 150, eye: 1.22, brL: -10, brR: 10, brY: -10, mw: 8, mu: -9, ml: 9, sq: -0.07, blush: 0.5 })
-// Lost and scared: hands clamped on its head, eyes wide with tiny pupils,
-// brows pulled up, a small gasping mouth.
 const FEAR = pose({ aL: 186, aR: 186, eye: 1.2, brL: -22, brR: 22, brY: -12, mw: 5.5, mu: -7, ml: 7, sq: 0.03, blush: 0.15 })
 const PERK = pose({ aL: 140, aR: 58, eye: 1.2, brL: -4, brR: 4, brY: -8, mw: 15, mu: -1, ml: 13, sq: -0.05, blush: 0.7, lean: 5 })
 
@@ -309,10 +286,6 @@ function poseAt(t: number): Pose {
   return KEYS[KEYS.length - 1][1]
 }
 
-// The beats above are authored on a roomy 11 s storyboard. Playback runs
-// through this warp, [storyboard s, real s], which squeezes the slack between
-// beats harder than the moves themselves: the 404 is written by about 4 s,
-// the way home is readable at about 5.3 s, and the story settles at 5.45 s.
 const WARP: [number, number][] = [
   [0, 0],
   [2.1, 1.1],
@@ -333,9 +306,6 @@ function storyTime(real: number) {
   return STORY.end + (real - REAL_END)
 }
 
-// A brush stroke as a filled outline whose width follows pressure: a pressed
-// start, a heavier belly, a little wobble, more weight across the grain of a
-// slanted brush, and a tail that thins to a point.
 function brushOutline(d: string, maxW: number, seed: number) {
   const n = (d.match(/-?\d*\.?\d+/g) || []).map(Number)
   const raw: number[][] = [[n[0], n[1]]]
@@ -389,28 +359,22 @@ function brushOutline(d: string, maxW: number, seed: number) {
   return "M " + L.join(" L ") + " L " + Rt.join(" L ") + " A " + w0.toFixed(1) + " " + w0.toFixed(1) + " 0 0 0 " + L[0] + " Z"
 }
 
-// Width of a written sum; the division sign is drawn, about as wide as a plus.
 function sumWidth(s: { text: string; size: number }) {
   return textWidth(s.text.replace("÷", "+"), s.size)
 }
 
-// The character: the orange flower mascot, drawn in seven poses that are
-// swapped like animation drawings. Per pose: image size, the feet's centre and
-// the lowest opaque row (the anchor that keeps it sitting on one spot).
 const FLOWER = { w: 259, h: 268, fx: 131, bottom: 263 }
 const FACES = [
-  FLOWER, // 0 curious, looking up
-  FLOWER, // 1 puzzled, eyes to the side
-  FLOWER, // 2 scared, mouth open
-  FLOWER, // 3 the same, eyes squeezed shut
-  FLOWER, // 4 startled, eyes wide
-  FLOWER, // 5 an idea, happy
-  FLOWER, // 6 relieved, grinning
+  FLOWER, 
+  FLOWER, 
+  FLOWER, 
+  FLOWER, 
+  FLOWER, 
+  FLOWER, 
+  FLOWER, 
 ]
 const FACE_K = 232 / 310
 
-// Which drawing shows: story beats first, then the fear loop with its
-// squeezed-shut blinks and flinches, and relief while the way home is hovered.
 function facePose(t: number, perk: number, gust: number, live: boolean) {
   if (perk > 0.5) return 6
   if (gust > 0.25) return 4
@@ -424,7 +388,6 @@ function facePose(t: number, perk: number, gust: number, live: boolean) {
   return 2
 }
 
-// Digit stroke windows: [digit, stroke, start, end].
 const STROKES: [number, number, number, number][] = [
   [0, 0, 6.35, 6.8],
   [0, 1, 6.76, 7.04],
@@ -432,7 +395,6 @@ const STROKES: [number, number, number, number][] = [
   [2, 0, 7.72, 8.12],
   [2, 1, 8.08, 8.34],
 ]
-// #endregion
 
 const FONT_FAMILY = "'S4 Hand', 'Segoe Print', 'Comic Sans MS', cursive"
 const INK = "#252a37"
@@ -454,17 +416,11 @@ const CSS =
   "@media (prefers-reduced-motion: reduce){.s4-link .s4-arrow,.s4-link .s4-ul{transition:none}}"
 
 export type ScribbleStorm404Props = {
-  /** Where "take me home" goes. */
   homeHref?: string
-  /** Called on click; call e.preventDefault() for client-side routing. */
   onHome?: (e: ReactMouseEvent<HTMLAnchorElement>) => void
-  /** Note heading. */
   title?: string
-  /** Note body. */
   message?: string
-  /** Link text. */
   linkLabel?: string
-  /** A definite length; the scene never inherits its height. */
   height?: number | string
   className?: string
   style?: CSSProperties
@@ -472,7 +428,6 @@ export type ScribbleStorm404Props = {
 
 type Live = { px: number; py: number; tx: number; ty: number; pin: number; on: number; perk: number; perkT: number; focus: boolean; face: number; faceAt: number }
 
-// Paper fibre, drawn once into a small tile instead of a live SVG filter.
 function paperGrain() {
   const c = document.createElement("canvas")
   c.width = c.height = 180
@@ -532,7 +487,6 @@ export default function ScribbleStorm404({
     return () => ro.disconnect()
   }, [])
 
-  // Static geometry for the current size.
   const geo = useMemo(() => {
     if (!L) return null
     const { cx, cy, TW, DH, W: w, H: h } = L
@@ -549,8 +503,6 @@ export default function ScribbleStorm404({
       return { a, r0, r1 }
     })
 
-    // Splats at uneven angles and lengths: some solid flicks with a blob and a
-    // spray of drops off the end, some broken into a trail of droplets.
     let ang = R() * Math.PI * 2
     const streaks = Array.from({ length: 13 }, (_, i) => {
       ang += ((Math.PI * 2) / 13) * (0.45 + R() * 1.1)
@@ -592,7 +544,6 @@ export default function ScribbleStorm404({
       return { x: b.x + b.w * (0.05 + R() * 0.9), y: b.y + b.h * (0.05 + R() * 0.95), r: L.sw * (0.06 + R() * 0.12), di }
     })
 
-    // Ink droplets that run in from the sheets just before each stroke starts.
     const drops = STROKES.flatMap(([di, si, t0], k) =>
       [0, 1].map((j) => {
         const src = L.sums[(k + j) % L.sums.length]
@@ -601,7 +552,6 @@ export default function ScribbleStorm404({
     )
     void cy
 
-    // Speed lines: dozens of flicks at every distance, heavier toward the viewer.
     const speed = Array.from({ length: L.portrait ? 22 : 40 }, () => {
       const a = R() * Math.PI * 2
       const edgeD = Math.min(w / 2 / Math.abs(Math.cos(a) || 1e-6), h / 2 / Math.abs(Math.sin(a) || 1e-6))
@@ -620,8 +570,6 @@ export default function ScribbleStorm404({
     return { streaks, digitPaths, brush, bw, speck, drops, cx, speed }
   }, [L])
 
-  // The frame: every moving part is a pure function of story time t, plus the
-  // eased pointer and hover values in `live`.
   useLayoutEffect(() => {
     drawRef.current = () => {
       if (!L || !geo) return
@@ -641,15 +589,9 @@ export default function ScribbleStorm404({
       const idle = t > STORY.end ? t - STORY.end : 0
       const m = Math.min(w, h)
 
-      // The paper storm swirls into place: the painted plate turns and settles
-      // around the face. It is laid out at its on-screen size each frame, never
-      // scaled up with a transform.
       const jolt = bump(t, STORY.cross + 0.1, STORY.cross + 0.9)
-      // After the bulb fizzles out the face is lost and scared, and stays that way
-      // (a loop, like a preloader) until someone offers it the way home.
       const fearBase = smooth(seg(t, STORY.reveal + 1.25, STORY.reveal + 1.85))
       const live1 = !reduced.current
-      // Every 3.8 s a gust shoves the storm and the face flinches.
       const fph = (t - STORY.reveal - 2.6 + 38) % 3.8
       const gust = live1 && t > STORY.reveal + 2.6 ? bump(fph, 0, 0.55) * fearBase : 0
       const settle = easeOut(seg(t, 0, 2.0))
@@ -689,7 +631,6 @@ export default function ScribbleStorm404({
         })
       })
 
-      // Big 404
       STROKES.forEach(([di, si, t0, t1]) => {
         const p = seg(t, t0, t1)
         const pe = p < 1 ? 1 - Math.pow(1 - p, 1.6) : 1
@@ -720,7 +661,6 @@ export default function ScribbleStorm404({
         node.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")")
       })
 
-      // Loose sheets in the foreground whirl in, drift, and lean away from the pointer
       L.fly.forEach((s, i) => {
         const d0 = 0.12 + i * 0.13
         const p = easeOut(seg(t, d0, d0 + 1.45))
@@ -749,7 +689,6 @@ export default function ScribbleStorm404({
         css("fly" + i, "opacity", smooth(p * 4).toFixed(3))
       })
 
-      // The pencil twitches while the sums are tried, and now and again after
       {
         const ph = (idle + 3) % 4.3
         const tw =
@@ -760,7 +699,6 @@ export default function ScribbleStorm404({
         css("pencil", "opacity", smooth(seg(t, 0.2, 0.7)).toFixed(3))
       }
 
-      // The sums: written on, two crossed out in red, then their ink runs off
       const write = (k: string, t0: number, t1: number, wd: number) => set(k, "width", (wd * smooth(seg(t, t0, t1)) + 0.01).toFixed(1))
       const dash = (k: string, t0: number, t1: number) => set(k, "stroke-dashoffset", (1 - easeOut(seg(t, t0, t1))).toFixed(3))
       L.sums.forEach((sm, i) => {
@@ -770,7 +708,6 @@ export default function ScribbleStorm404({
         set("sg" + i, "opacity", (1 - smooth(seg(t, STORY.converge - 0.2 + i * 0.25, STORY.converge + 0.6 + i * 0.25))).toFixed(3))
       })
 
-      // The face
       lv.perk = lerp(lv.perk, lv.perkT, reduced.current ? 1 : 0.14)
       let P = poseAt(t)
       const perk = lv.perk
@@ -778,7 +715,6 @@ export default function ScribbleStorm404({
       const ch = L.ch
       const note = L.note
       const fear = fearBase * (1 - perk)
-      // Idle: blink, sigh
       let blink = 0
       let sigh = 0
       if (idle > 0 && !reduced.current) {
@@ -788,7 +724,6 @@ export default function ScribbleStorm404({
         sigh = ph2 < 1.8 ? Math.sin((ph2 / 1.8) * Math.PI) : 0
         sigh *= (1 - perk) * (1 - fearBase)
       }
-      // Blinks during the story too, so the face never stares
       const sb = [1.3, 3.6, 6.9, 10.4].reduce((acc, b) => Math.max(acc, bump(t, b, b + 0.16)), 0)
       blink = Math.max(blink, sb * (1 - perk))
 
@@ -807,7 +742,6 @@ export default function ScribbleStorm404({
       set("blot-body", "transform", "translate(0 " + hop.toFixed(1) + ") rotate(" + lean.toFixed(2) + ") scale(" + (1 + sq * 0.6).toFixed(4) + " " + (1 - sq).toFixed(4) + ")")
       set("shadow", "transform", "scale(" + (1 + hop / 220).toFixed(3) + " 1)")
 
-      // swap the drawing; every swap lands on a quick squash, like hand-drawn animation
       const fi = reduced.current ? 2 : facePose(t, perk, gust * (1 - perk), live1)
       if (fi !== lv.face || t < lv.faceAt) {
         lv.face = fi
@@ -834,7 +768,6 @@ export default function ScribbleStorm404({
         const p = easeOutBack(seg(t, q0, q0 + 0.3))
         const out = seg(t, q0 + 0.85, q0 + 1.1)
         const pop = Math.min(1, p) * (1 - out)
-        // orbit: three ? circling above the head, nearer ones bigger
         const th = (live1 ? t * 1.9 : 0.6) + (i * Math.PI * 2) / 3
         const ox = Math.cos(th) * 128
         const oy = -262 + Math.sin(th) * 30
@@ -848,7 +781,6 @@ export default function ScribbleStorm404({
         set("q" + i, "transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + rot.toFixed(1) + ") scale(" + sc.toFixed(3) + ")")
       })
 
-      // a tangle of confusion drawn and rubbed out over and over beside the head
       {
         const cyc = live1 ? (t * 0.7) % 1 : 0.5
         const drawn = cyc < 0.5 ? easeOut(cyc / 0.5) : 1
@@ -857,7 +789,6 @@ export default function ScribbleStorm404({
         set("tangleG", "opacity", (fear * 0.95).toFixed(3))
         set("tangleG", "transform", "translate(-118 -262) rotate(" + (live1 ? t * 40 : 0).toFixed(1) + ") scale(1.5)")
       }
-      // the flinch "!"
       set("bang", "opacity", Math.min(1, gust * 2.2 * (1 - perk)).toFixed(3))
       set("bang", "transform", "translate(104 -250) rotate(12) scale(" + (0.6 + 0.6 * easeOutBack(Math.min(1, gust * 2))).toFixed(3) + ")")
 
@@ -871,9 +802,7 @@ export default function ScribbleStorm404({
       set("puff", "opacity", (bump(puff, 0, 1) * 0.9).toFixed(3))
       set("puff", "transform", "translate(" + (26 + puff * 40).toFixed(1) + " " + (-66 - puff * 36).toFixed(1) + ") scale(" + (0.5 + puff * 0.6).toFixed(3) + ")")
 
-      // The note drops in and the copy is written on
       const np = lv.focus ? 1 : easeOutBack(seg(t, STORY.note, STORY.note + 0.45))
-      // opaque within two frames, so nothing shows through it while it lands
       const nIn = lv.focus ? 1 : seg(t, STORY.note, STORY.note + 0.035)
       css("note", "transform", "translateY(" + ((1 - np) * -26).toFixed(1) + "px) rotate(" + (note.r + (1 - np) * -6).toFixed(2) + "deg)")
       css("note", "opacity", nIn.toFixed(3))
@@ -889,7 +818,6 @@ export default function ScribbleStorm404({
     }
   })
 
-  // Clock, visibility, reduced motion, pointer easing
   useEffect(() => {
     const el = rootRef.current
     if (!el || !L) return
@@ -1083,7 +1011,6 @@ export default function ScribbleStorm404({
               <stop offset="1" stopColor="#ffffff" stopOpacity="0.9" />
             </linearGradient>
           </defs>
-          {/* ink streaks and splats thrown out when the sums are crossed out */}
           <g fill={INK}>
             {geo.streaks.map((s, i) => (
               <g key={i} data-part="streak" transform={"translate(" + (L.cx + Math.cos(s.a) * s.r0).toFixed(1) + " " + (L.cy + Math.sin(s.a) * s.r0).toFixed(1) + ") rotate(" + ((s.a * 180) / Math.PI).toFixed(2) + ")"}>
@@ -1096,7 +1023,6 @@ export default function ScribbleStorm404({
             ))}
           </g>
 
-          {/* speed lines: ink flung outward when the face loses it */}
           <g fill={INK} style={{ pointerEvents: "none" }}>
             {geo.speed.map((s, i) => (
               <g key={i} transform={"translate(" + (L.cx + Math.cos(s.a) * s.r0).toFixed(1) + " " + (L.cy + Math.sin(s.a) * s.r0).toFixed(1) + ") rotate(" + ((s.a * 180) / Math.PI).toFixed(2) + ")"}>
@@ -1105,7 +1031,6 @@ export default function ScribbleStorm404({
             ))}
           </g>
 
-          {/* the sums the face tries, written on the floor */}
           <g data-part="sums" fontFamily={FONT_FAMILY} fontWeight={600} fill={PEN}>
             {L.sums.map((sm, i) => {
               const wd = sumWidth(sm)
@@ -1150,14 +1075,12 @@ export default function ScribbleStorm404({
             })}
           </g>
 
-          {/* the 404, brushed in charcoal ink */}
           <g data-part="digits" fill="none" strokeLinecap="round" strokeLinejoin="round">
             {geo.digitPaths.map((ps, di) =>
               ps.map((d, si) => {
                 const mid = uid + "bm" + di + "_" + si
                 return (
                   <g key={di + "_" + si}>
-                    {/* centreline: the pen's path, read for timing and gaze; the brush is revealed along it */}
                     <path
                       ref={(n) => {
                         reg("d" + di + "_" + si)(n)
@@ -1194,12 +1117,10 @@ export default function ScribbleStorm404({
             ))}
           </g>
 
-          {/* droplets */}
           {geo.drops.map((_, i) => (
             <circle key={i} ref={reg("dr" + i)} r={L.sw * 0.32} fill={INK} opacity={0} />
           ))}
 
-          {/* the face */}
           <g ref={reg("blot")} data-part="blot" transform={"translate(" + L.ch.x + " " + L.ch.y + ") scale(" + L.ch.s + ")"}>
             <ellipse ref={reg("shadow")} cx={16} cy={4} rx={112} ry={20} fill={"url(#" + uid + "cast)"} />
             <ellipse cx={10} cy={1} rx={70} ry={9} fill="#20190f" opacity={0.32} />
@@ -1386,7 +1307,6 @@ export default function ScribbleStorm404({
                 </svg>
               </a>
             </div>
-            {/* masking tape */}
             <span
               aria-hidden="true"
               className="absolute"

@@ -1,4 +1,3 @@
-// Hand-drawn red-pen ring around a short label, like "Exhibit B" on the project cards.
 export default function HandCircle({ children, className = "" }) {
   return (
     <span className={`relative inline-block ${className}`}>

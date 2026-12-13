@@ -1,40 +1,73 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuChevronLeft } from "react-icons/lu";
 import { IllosBookingCard, type BookingContact } from "./BookingCard";
 
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "2bfd616f-a72b-43ee-aa32-ff8f1b5f2f2f";
+const CAL_USER = "rahul-goswami-wqevmv";
+const CAL_EVENT = "30min";
+const CAL_PAGE = `https://cal.com/${CAL_USER}/${CAL_EVENT}`;
+const CAL_API = "https://api.cal.com/v2";
 const DURATION = 30;
-const SLOTS = ["09:00", "09:30", "10:00", "10:30", "11:30", "13:00", "14:30", "15:30", "16:00", "16:30", "17:00", "17:30"];
+const DAYS_AHEAD = 60;
 
-const when = new Intl.DateTimeFormat("en-GB", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  timeZoneName: "short",
-});
+const pad = (n: number) => String(n).padStart(2, "0");
+const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const visitorZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-// Throws on failure so the card switches to its "failed" state.
-async function sendBooking(start: Date, contact: BookingContact) {
-  const end = new Date(start.getTime() + DURATION * 60_000);
-  const data = new FormData();
-  data.append("access_key", ACCESS_KEY);
-  data.append("subject", `New call request: ${when.format(start)} (${contact.name})`);
-  data.append("from_name", "Portfolio website");
-  data.append("name", contact.name);
-  data.append("email", contact.email);
-  data.append("call_start", when.format(start));
-  data.append("call_end", when.format(end));
-  data.append("message", `Call requested for ${when.format(start)} (${DURATION} min).`);
-  const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: data });
-  const result = (await res.json()) as { success?: boolean };
-  if (!result.success) throw new Error("Web3Forms rejected the booking");
+type Slots = Map<string, string[]>;
+
+async function loadSlots(): Promise<Slots> {
+  const start = new Date();
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + DAYS_AHEAD);
+  const params = new URLSearchParams({
+    username: CAL_USER,
+    eventTypeSlug: CAL_EVENT,
+    start: dayKey(start),
+    end: dayKey(end),
+    timeZone: visitorZone(),
+  });
+  const res = await fetch(`${CAL_API}/slots?${params}`, { headers: { "cal-api-version": "2024-09-04" } });
+  if (!res.ok) throw new Error(`Cal.com slots: ${res.status}`);
+  const { data } = (await res.json()) as { data?: Record<string, { start: string }[]> };
+  const slots: Slots = new Map();
+  for (const list of Object.values(data ?? {})) {
+    for (const { start: iso } of list) {
+      const at = new Date(iso);
+      const key = dayKey(at);
+      slots.set(key, [...(slots.get(key) ?? []), `${pad(at.getHours())}:${pad(at.getMinutes())}`]);
+    }
+  }
+  return slots;
+}
+
+async function book(start: Date, contact: BookingContact) {
+  const res = await fetch(`${CAL_API}/bookings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "cal-api-version": "2024-08-13" },
+    body: JSON.stringify({
+      start: start.toISOString(),
+      eventTypeSlug: CAL_EVENT,
+      username: CAL_USER,
+      attendee: { name: contact.name, email: contact.email, timeZone: visitorZone(), language: "en" },
+    }),
+  });
+  const result = (await res.json().catch(() => ({}))) as { status?: string };
+  if (!res.ok || result.status !== "success") throw new Error(`Cal.com booking: ${res.status}`);
 }
 
 export default function BookCall() {
+  const [slots, setSlots] = useState<Slots | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    loadSlots()
+      .then((s) => alive && setSlots(s))
+      .catch(() => alive && setFailed(true));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div className="navoryn-theme min-h-screen bg-[var(--background)]">
       <header className="flex items-center px-5 py-3">
@@ -50,18 +83,37 @@ export default function BookCall() {
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Let&apos;s Talk About What We Can Build Together.</h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Book a 30-minute intro call. Tell me about the role or the product, and we&apos;ll walk through the problem,
-            the stack and how I can help. I&apos;ll confirm the time by email with the meeting link.
+            the stack and how I can help. You&apos;ll get a calendar invite with the meeting link.
           </p>
         </div>
-        <IllosBookingCard
-          title="Intro call with Rahul"
-          description="A short call to understand what you're building and where I fit in. I'll confirm the time by email with the meeting link."
-          duration={DURATION}
-          startDate={new Date()}
-          getTimes={() => SLOTS}
-          onConfirm={sendBooking}
-          className="mx-auto max-w-none"
-        />
+        {slots ? (
+          <IllosBookingCard
+            title="Intro call with Rahul"
+            description="Let's have a quick introductory conversation to understand what you're building, the challenges you're looking to solve, and the goals you want to achieve. I'll walk you through how I can contribute, share relevant experience, and explore how we can work together to bring your ideas to life. Once the call is scheduled, you'll receive a confirmation email with the meeting invitation and joining details."
+            duration={DURATION}
+            startDate={new Date()}
+            getTimes={(day) => slots.get(dayKey(day)) ?? []}
+            onConfirm={book}
+            className="mx-auto max-w-none"
+          />
+        ) : (
+          <div
+            role="status"
+            className="mx-auto grid min-h-[420px] w-full max-w-[920px] place-items-center rounded-[22px] bg-card p-8 text-center text-sm text-muted-foreground shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+          >
+            {failed ? (
+              <p>
+                Couldn&apos;t load open times.{" "}
+                <a href={CAL_PAGE} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4">
+                  Book on Cal.com instead
+                </a>
+                .
+              </p>
+            ) : (
+              <p>Loading open times…</p>
+            )}
+          </div>
+        )}
       </main>
     </div>
   );

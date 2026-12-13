@@ -1,6 +1,8 @@
 "use client";
 
 import Counter from "@/components/ui/counter";
+import { Signature } from "@/components/ui/signature";
+import { emailError as checkEmail, nameError as checkName } from "./validate";
 import { memo, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
@@ -90,7 +92,6 @@ const zone = () =>
     .formatToParts(new Date())
     .find((p) => p.type === "timeZoneName")?.value;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const FIELD =
   "h-10 w-full rounded-[10px] bg-transparent px-3 text-sm text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_14%,transparent)] outline-none placeholder:text-muted-foreground aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_var(--destructive)]";
@@ -111,13 +112,13 @@ function Countdown({ target }: { target: Date }) {
   ];
 
   return (
-    <div className="flex w-full flex-col gap-2 border-t border-border pt-5">
-      <p className="text-xs font-medium text-muted-foreground">Your call starts in</p>
-      <div role="timer" className="flex items-end gap-5 text-foreground">
+    <div className="flex w-full flex-col items-center gap-3 border-t border-border pt-6 text-center">
+      <p className="text-sm font-medium text-muted-foreground">Your call starts in</p>
+      <div role="timer" className="flex items-end justify-center gap-8 text-foreground sm:gap-10">
         {parts.map((part) => (
-          <div key={part.label} className="flex flex-col gap-0.5">
-            <Counter value={part.value} minDigits={2} fontSize={32} fontWeight={600} />
-            <span className="text-xs text-muted-foreground">{part.label}</span>
+          <div key={part.label} className="flex flex-col items-center gap-1">
+            <Counter value={part.value} minDigits={2} fontSize={56} fontWeight={600} />
+            <span className="text-sm text-muted-foreground">{part.label}</span>
           </div>
         ))}
       </div>
@@ -127,7 +128,7 @@ function Countdown({ target }: { target: Date }) {
 
 export function IllosBookingCard({
   title = "Intro call",
-  description = "A short call to walk through your setup and answer questions. We’ll confirm by email with the link.",
+  description = "Let's have a quick introductory conversation to understand what you're building, the challenges you're looking to solve, and the goals you want to achieve. I'll walk you through how I can contribute, share relevant experience, and explore how we can work together to bring your ideas to life. Once the call is scheduled, you'll receive a confirmation email with the meeting invitation and joining details.",
   duration = 30,
   startDate,
   getTimes = sampleTimes,
@@ -172,7 +173,6 @@ export function IllosBookingCard({
   const emailRef = useRef<HTMLInputElement>(null);
 
   const times = timesOn(day);
-  // Every slot of a bookable day, so past ones can show greyed out instead of vanishing.
   const slots = day < earliest ? [] : getTimes(day);
   const days = Array.from({ length: 7 }, (_, i) => addDays(week, i));
   const canGoBack = week.getTime() > mondayOf(earliest).getTime();
@@ -205,12 +205,8 @@ export function IllosBookingCard({
     setCalOpen(false);
   };
 
-  const nameError = !name.trim() ? "Please enter your name." : name.trim().length < 2 ? "That name looks too short." : "";
-  const emailError = !email.trim()
-    ? "Please enter your email address."
-    : !EMAIL.test(email.trim())
-      ? "Please enter a valid email address."
-      : "";
+  const nameError = checkName(name);
+  const emailError = checkEmail(email);
 
   const showNameError = (attempted || touched.name) && !!nameError;
   const showEmailError = (attempted || touched.email) && !!emailError;
@@ -266,15 +262,15 @@ export function IllosBookingCard({
             </h2>
             <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2">
+          <ul className="flex flex-wrap gap-2 text-sm text-muted-foreground">
+            <li className="flex items-center gap-2 rounded-full border border-border px-3 py-1">
               <Icon>
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 8V12L14 14" />
               </Icon>
               {duration} min
             </li>
-            <li className="flex items-center gap-2">
+            <li className="flex items-center gap-2 rounded-full border border-border px-3 py-1">
               <Icon>
                 <path d="M2 11C2 7.70017 2 6.05025 3.02513 5.02513C4.05025 4 5.70017 4 9 4H10C13.2998 4 14.9497 4 15.9749 5.02513C17 6.05025 17 7.70017 17 11V13C17 16.2998 17 17.9497 15.9749 18.9749C14.9497 20 13.2998 20 10 20H9C5.70017 20 4.05025 20 3.02513 18.9749C2 17.9497 2 16.2998 2 13V11Z" />
                 <path d="M17 8.90585L17.1259 8.80196C19.2417 7.05623 20.2996 6.18336 21.1498 6.60482C22 7.02628 22 8.42355 22 11.2181V12.7819C22 15.5765 22 16.9737 21.1498 17.3952C20.2996 17.8166 19.2417 16.9438 17.1259 15.198L17 15.0941" />
@@ -282,6 +278,10 @@ export function IllosBookingCard({
               Video call
             </li>
           </ul>
+          <div className="mt-2 flex items-center justify-end gap-3 text-foreground">
+            <span aria-hidden="true" className="text-2xl leading-none">-</span>
+            <Signature className="h-auto w-[240px] max-w-[80%]" />
+          </div>
         </div>
       </div>
 
@@ -568,12 +568,12 @@ export function IllosBookingCard({
           </span>
           <div className="flex flex-col gap-1.5">
             <h3 ref={doneRef} tabIndex={-1} className="text-lg font-medium tracking-tight text-foreground outline-none">
-              Request received
+              Call booked
             </h3>
             {time && end && (
               <p className="text-sm leading-relaxed text-muted-foreground">
                 <span className="text-foreground">{long.format(day)}</span>, {clock.format(at(day, time))} to{" "}
-                {clock.format(end)}. We’ll confirm this time by email.
+                {clock.format(end)}. The calendar invite with the meeting link is in your inbox.
               </p>
             )}
           </div>

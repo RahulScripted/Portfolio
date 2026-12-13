@@ -1,5 +1,3 @@
-// v2: the v1 worker served every cached GET first, including pages and third-party responses,
-// so visitors could be stuck on an old deploy. Bumping the name clears v1 caches on activate.
 const CACHE_NAME = "portfolio-v2";
 const STATIC_ASSETS = ["/favicon.svg", "/manifest.json"];
 
@@ -18,10 +16,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
-  // Same-origin GETs only: never cache form posts, API data or other sites' responses.
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
-  // Pages: network first so a new deploy shows up at once; the cache is only an offline fallback.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -37,7 +33,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Hashed build assets never change, so cache first is safe for them.
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       caches.match(request).then(

@@ -38,7 +38,7 @@
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
   }
-  /* Lenis drives the scroll every frame; native smooth scrolling would fight it. */
+
   html.lenis {
     scroll-behavior: auto;
   }
@@ -121,7 +121,6 @@
     hyphens: auto;
   }
 }
-
 
 .fm-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -903,8 +902,6 @@
   }
 }
 
-
-/* Navoryn's light-theme tokens, scoped so the paper palette stays everywhere else. */
 .navoryn-theme {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -923,7 +920,6 @@
   font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Reveal-on-scroll footer layout (Navoryn). */
 .footer-parallax-root {
   position: relative;
   overflow: hidden;
@@ -982,15 +978,10 @@
   transition: none;
 }
 
-
-
-/* Preloader: it ships in the prerendered HTML so the page never flashes before it.
-   boot.js adds .intro-seen for repeat visits in the same session. */
 .intro-seen [data-boot-loader] {
   display: none !important;
 }
-/* Safety net if the app script never loads: React removes the loader at ~4s, so this never
-   fires normally, but a failed bundle must not leave the page covered forever. */
+
 [data-boot-loader] {
   animation: boot-loader-out 0.4s ease-out 8s forwards;
 }
