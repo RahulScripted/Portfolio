@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuChevronLeft } from "react-icons/lu";
-import { IllosBookingCard, type BookingContact } from "./BookingCard";
+import { IllosBookingCard, SLOT_GRID, type BookingContact } from "./BookingCard";
+
+const SK = "bg-[color-mix(in_oklab,var(--foreground)_7%,transparent)]";
 
 const CAL_USER = "rahul-goswami-wqevmv";
 const CAL_EVENT = "30min";
@@ -99,7 +101,7 @@ export default function BookCall() {
         ) : (
           <div
             role="status"
-            className="mx-auto grid min-h-[420px] w-full max-w-[920px] place-items-center rounded-[22px] bg-card p-8 text-center text-sm text-muted-foreground shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+            className="mx-auto grid min-h-[420px] w-full place-items-center rounded-[22px] bg-card p-2 text-center text-sm text-muted-foreground shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_8%,transparent)]"
           >
             {failed ? (
               <p>
@@ -110,7 +112,55 @@ export default function BookCall() {
                 .
               </p>
             ) : (
-              <p>Loading open times…</p>
+              <div aria-label="Loading open times" className="grid w-full animate-pulse gap-2 self-stretch text-left md:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
+                <div className="flex flex-col">
+                  <div className={`aspect-[11/8] rounded-[14px] ${SK}`} />
+                  <div className="flex flex-col gap-4 px-3 pt-5 pb-3 md:px-4">
+                    <div className={`h-6 w-1/2 rounded ${SK}`} />
+                    <div className="flex flex-col gap-2">
+                      {["w-full", "w-full", "w-11/12", "w-full", "w-5/6", "w-2/3"].map((w, i) => (
+                        <div key={i} className={`h-3.5 rounded ${w} ${SK}`} />
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <div className={`h-8 w-20 rounded-full ${SK}`} />
+                      <div className={`h-8 w-28 rounded-full ${SK}`} />
+                    </div>
+                    <div className={`mt-2 h-12 w-[240px] max-w-[80%] self-end rounded ${SK}`} />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-5 px-3 pt-4 pb-1 md:px-4 md:pt-5">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center justify-between">
+                      <div className={`h-5 w-28 rounded ${SK}`} />
+                      <div className="flex gap-1">
+                        {[0, 1, 2].map((i) => <div key={i} className={`size-10 rounded-[10px] ${SK}`} />)}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-7 gap-1">
+                      {Array.from({ length: 7 }, (_, i) => <div key={i} className={`h-14 rounded-[10px] ${SK}`} />)}
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <div className={`h-5 w-40 rounded ${SK}`} />
+                    <div className={SLOT_GRID}>
+                      {Array.from({ length: 16 }, (_, i) => <div key={i} className={`h-10 rounded-[10px] ${SK}`} />)}
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {[0, 1].map((i) => (
+                      <div key={i} className="flex flex-col gap-1.5">
+                        <div className={`h-4 w-24 rounded ${SK}`} />
+                        <div className={`h-10 rounded-[10px] ${SK}`} />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-auto flex flex-col items-center gap-2.5 pb-2">
+                    <div className={`h-10 w-full rounded-[10px] ${SK}`} />
+                    <div className={`h-4 w-48 rounded ${SK}`} />
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         )}
