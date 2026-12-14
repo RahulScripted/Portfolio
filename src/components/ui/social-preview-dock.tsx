@@ -60,6 +60,7 @@ interface ContributionsResponse {
 interface GithubLive {
   total?: number;
   days?: ContributionDay[];
+  failed?: boolean;
 }
 const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4";
 
@@ -72,7 +73,7 @@ function useGithubLive(username: string, enabled: boolean): GithubLive {
       .then((r) => (r.ok ? (r.json() as Promise<ContributionsResponse>) : Promise.reject(r.status)))
       .then((graph) => alive && setLive({ total: graph?.total?.lastYear, days: graph?.contributions }))
 
-      .catch(() => {});
+      .catch(() => alive && setLive({ failed: true }));
     return () => {
       alive = false;
     };
@@ -159,7 +160,7 @@ function ContributionHeatmap({ days, label }: { days: ContributionDay[]; label: 
   );
 }
 
-function GithubCard({ profile, live }: { profile: SocialProfile; live: GithubLive }) {
+function GithubCard({ profile, live, pending }: { profile: SocialProfile; live: GithubLive; pending: boolean }) {
   const days = React.useMemo<ContributionDay[]>(
     () =>
       live.days?.length
@@ -178,10 +179,18 @@ function GithubCard({ profile, live }: { profile: SocialProfile; live: GithubLiv
         {profile.avatar && <img src={profile.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover" />}
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{profile.username}</p>
-          <p className="truncate text-xs text-muted-foreground">{caption}</p>
+          {pending ? (
+            <div aria-hidden="true" className="mt-1 h-3 w-48 animate-pulse rounded bg-white/10" />
+          ) : (
+            <p className="truncate text-xs text-muted-foreground">{caption}</p>
+          )}
         </div>
       </div>
-      <ContributionHeatmap days={days} label={caption} />
+      {pending ? (
+        <div role="status" aria-label="Loading contributions" className="mt-3 h-[92px] animate-pulse rounded-md bg-white/10" />
+      ) : (
+        <ContributionHeatmap days={days} label={caption} />
+      )}
     </div>
   );
 }
@@ -424,7 +433,7 @@ export function SocialPreviewDock({
   const links = React.useMemo<SocialPreviewItem[]>(() => {
     const { github: gh, linkedin } = profile.links ?? {};
     return [
-      gh && { id: "github", label: "GitHub", href: gh, icon: <GithubMark />, card: <GithubCard profile={profile} live={github} /> },
+      gh && { id: "github", label: "GitHub", href: gh, icon: <GithubMark />, card: <GithubCard profile={profile} live={github} pending={live && !!profile.username && !github.days && !github.failed} /> },
       linkedin && {
         id: "linkedin",
         label: "LinkedIn",

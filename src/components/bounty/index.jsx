@@ -8,17 +8,17 @@ import ContributionSkyline, { buildGrid, computeStats, dayMs } from "./graphs/Co
 import RadarChart from "./graphs/RadarChart";
 import EmptyState from "@components/shared/EmptyState";
 import FluidDropdown from "@components/shared/FluidDropdown";
-import PyramidLoader from "@components/shared/PyramidLoader";
+import Skeleton from "@components/shared/Skeleton";
 import { RADAR_DATA, RADAR_OVERALL, LANG_ICONS } from "@types/bounty";
 
 import leetcodeSvg  from "@assets/svgs/leetcode.svg";
 import githubSvg    from "@assets/svgs/tech-stack/devops/github-light.svg";
 import codechefSvg  from "@assets/svgs/codechef-light.svg";
 
-function Skeleton() {
+function OverviewSkeleton() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 animate-pulse" aria-label="Loading stats">
-      {[...Array(4)].map((_, i) => <div key={i} className="h-20 bg-rule" />)}
+    <div role="status" aria-label="Loading stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-20" />)}
     </div>
   );
 }
@@ -52,7 +52,7 @@ export default function Bounty() {
           A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
         </p>
 
-        {loading ? <Skeleton /> : (
+        {loading ? <OverviewSkeleton /> : (
           <OverviewGrid leetcode={leetcode} github={github} codechef={codechef} />
         )}
 
@@ -66,6 +66,7 @@ export default function Bounty() {
 
           <PlatformCard
             icon={codechefSvg} name="CodeChef" code="CC-001"
+            loading={loading}
             empty={!loading && !codechef}
             link="https://www.codechef.com/users/explosion_king"
             easy={codechef?.solved ? Math.round(codechef.solved * 0.45) : undefined}
@@ -81,6 +82,7 @@ export default function Bounty() {
 
           <PlatformCard
             icon={leetcodeSvg} name="LeetCode" code="LC-002"
+            loading={loading}
             empty={!loading && !leetcode}
             link="https://leetcode.com/RahulScripted"
             easy={leetcode?.easy} medium={leetcode?.medium} hard={leetcode?.hard}
@@ -131,7 +133,13 @@ export default function Bounty() {
             </div>
             <div className="mt-4">
               {loading || githubLoading ? (
-                <PyramidLoader className="min-h-[340px]" />
+                <div role="status" aria-label="Loading contributions" className="flex min-h-[340px] flex-col gap-3">
+                  <Skeleton className="h-4 w-48" />
+                  <Skeleton className="flex-1" />
+                  <div className="grid grid-cols-4 gap-2">
+                    {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-12" />)}
+                  </div>
+                </div>
               ) : days.length > 0 ? (
                 <ContributionSkyline
                   data={days}
@@ -175,7 +183,7 @@ export default function Bounty() {
                 ].map(({ label, value }) => (
                   <div key={label} className="p-2">
                     <div className="font-gothic text-[8px] uppercase tracking-[0.1em] text-ink-soft">{label}</div>
-                    <div className="font-display text-xl font-bold text-ink">{value ?? "—"}</div>
+                    {loading ? <Skeleton className="mt-1 h-6 w-12" /> : <div className="font-display text-xl font-bold text-ink">{value ?? "—"}</div>}
                   </div>
                 ))}
                 <div className="p-2">

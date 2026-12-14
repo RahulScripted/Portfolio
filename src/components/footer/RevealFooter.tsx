@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { SectionSkeleton } from "@components/shared/Skeleton";
 const Footer = lazy(() => import("./index"));
 
 export default function RevealFooter({ children }: { children: ReactNode }) {
@@ -74,7 +75,7 @@ export default function RevealFooter({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div ref={footerRef} className="footer-parallax-footer">
-        <Suspense fallback={null}>
+        <Suspense fallback={<SectionSkeleton className="min-h-[420px]" />}>
           <Footer />
         </Suspense>
       </div>

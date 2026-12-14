@@ -1,8 +1,9 @@
 import { useState } from "react";
 import DonutChart from "../graphs/DonutChart";
 import EmptyState from "@components/shared/EmptyState";
+import Skeleton from "@components/shared/Skeleton";
 
-export default function PlatformCard({ icon, name, code, stats = [], easy, medium, hard, link, empty = false }) {
+export default function PlatformCard({ icon, name, code, stats = [], easy, medium, hard, link, empty = false, loading = false }) {
   const hasDonut = easy !== undefined && medium !== undefined && hard !== undefined;
   const [activeSegment, setActiveSegment] = useState(null);
 
@@ -36,7 +37,19 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         )}
       </div>
 
-      {empty ? (
+      {loading ? (
+        <div role="status" aria-label={`Loading ${name} stats`} className="flex flex-1 flex-col">
+          <div className="flex flex-1 items-center justify-center py-3">
+            <Skeleton className="size-[156px] rounded-full" />
+          </div>
+          <div className="mb-3 flex justify-center gap-4">
+            {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-3 w-14" />)}
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-[52px]" />)}
+          </div>
+        </div>
+      ) : empty ? (
         <div className="flex-1 flex items-center justify-center">
           <EmptyState
             compact

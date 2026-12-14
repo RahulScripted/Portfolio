@@ -25,9 +25,10 @@ const Privacy = lazy(() => import("@components/legal/Privacy"));
 const Terms = lazy(() => import("@components/legal/Terms"));
 
 import CookieConsent from "@components/cookie-consent";
+import { SectionSkeleton } from "@components/shared/Skeleton";
 import BlockTransition from "@components/block-transition";
 
-const SectionFallback = () => <div className="min-h-[200px]" />;
+const SectionFallback = () => <SectionSkeleton />;
 
 function DeferMount({ children, anchorId, minHeight = 300, rootMargin = "400px" }) {
   const [node, setNode] = useState(null);
