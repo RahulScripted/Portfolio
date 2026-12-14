@@ -3,7 +3,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Sector } from "recharts";
 
 const COLORS = { Easy: "#6B8F5E", Medium: "#C4922A", Hard: "#8B0000" };
 const INNER = 56;
-const POP = 7;
+const GROW = 1.08;
 const OUTER = 78;
 
 export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegment: controlledActive, onActiveChange }) {
@@ -69,12 +69,12 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
             tabIndex={-1}
             shape={(props) => {
               const lifted = activeSegment?.name === props.payload?.name;
-              const rad = (props.midAngle * Math.PI) / 180;
               return (
                 <g
                   style={{
-                    transform: lifted ? `translate(${(Math.cos(rad) * POP).toFixed(2)}px, ${(-Math.sin(rad) * POP).toFixed(2)}px)` : "none",
-                    transition: "transform 200ms ease-out",
+                    transform: lifted ? `scale(${GROW})` : "none",
+                    transformOrigin: `${props.cx}px ${props.cy}px`,
+                    transition: "transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)",
                   }}
                 >
                   <Sector {...props} />
@@ -86,9 +86,9 @@ export default function DonutChart({ easy = 0, medium = 0, hard = 0, activeSegme
               <Cell
                 key={entry.name}
                 fill={COLORS[entry.name]}
-                style={{ outline: "none", cursor: "pointer", transition: "opacity 200ms" }}
+                style={{ outline: "none", cursor: "pointer", transition: "opacity 150ms" }}
                 tabIndex={-1}
-                opacity={activeSegment && activeSegment.name !== entry.name ? 0.4 : 1}
+                opacity={activeSegment && activeSegment.name !== entry.name ? 0.35 : 1}
               />
             ))}
           </Pie>
