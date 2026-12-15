@@ -823,6 +823,30 @@
   color: #fff;
 }
 
+@keyframes donut-readout {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+.donut-chart .donut-seg {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.donut-chart[data-active] .donut-seg {
+  opacity: 0.35;
+}
+.donut-chart[data-active="Easy"] .donut-seg[data-seg="Easy"],
+.donut-chart[data-active="Medium"] .donut-seg[data-seg="Medium"],
+.donut-chart[data-active="Hard"] .donut-seg[data-seg="Hard"] {
+  opacity: 1;
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .donut-chart .donut-seg {
+    transition: none;
+  }
+}
 @keyframes fadeIn {
   from {
     opacity: 0;
