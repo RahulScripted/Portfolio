@@ -78,12 +78,6 @@ export default function Hero() {
                 </ScrollLink>
               </motion.div>
               <div className="flex flex-row gap-3 w-full sm:w-auto sm:contents">
-                <ScrollLink
-                  to="contact"
-                  className="flex w-full items-center justify-center gap-2 whitespace-nowrap border-2 border-ink font-gothic font-bold uppercase tracking-[0.1em] text-[12px] sm:text-[14px] px-4 sm:px-7 py-[14px] bg-transparent text-ink hover:bg-ink hover:text-paper transition-colors duration-150 sm:inline-flex sm:flex-none sm:w-auto"
-                >
-                  Get in touch
-                </ScrollLink>
                 <motion.a
                   href={cv}
                   download="Rahul_Goswami_cv"

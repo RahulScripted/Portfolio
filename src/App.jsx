@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import "./index.css";
 
 import Loader from "@components/loader";
@@ -185,9 +186,9 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnimatedRoutes />
       <CookieConsent />
-    </>
+    </MotionConfig>
   );
 }

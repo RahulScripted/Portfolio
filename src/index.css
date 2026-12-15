@@ -87,6 +87,13 @@
   .section-rule {
     @apply h-[3px] bg-ink w-full;
   }
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+    padding: 0.12em 0.14em 0.22em;
+    margin: -0.12em -0.14em -0.22em;
+  }
   .section-h2 {
     @apply font-display font-normal text-ink leading-[1.02] tracking-[-0.015em];
     font-size: clamp(28px, 4vw, 46px);
