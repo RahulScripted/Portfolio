@@ -1,8 +1,9 @@
 import { useState } from "react";
 import DonutChart from "../graphs/DonutChart";
 import EmptyState from "@components/shared/EmptyState";
+import Skeleton from "@components/shared/Skeleton";
 
-export default function PlatformCard({ icon, name, code, stats = [], easy, medium, hard, link, empty = false }) {
+export default function PlatformCard({ icon, name, code, stats = [], easy, medium, hard, link, empty = false, loading = false }) {
   const hasDonut = easy !== undefined && medium !== undefined && hard !== undefined;
   const [activeSegment, setActiveSegment] = useState(null);
 
@@ -14,10 +15,8 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
 
   return (
     <div className="relative bg-paper-warm p-4 flex flex-col h-full">
-      {/* Center tape */}
       <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
 
-      {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <img src={icon} alt={name} className="w-6 h-6 object-contain" />
@@ -38,8 +37,19 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         )}
       </div>
 
-      {/* Empty state — shown when the platform data couldn't load */}
-      {empty ? (
+      {loading ? (
+        <div role="status" aria-label={`Loading ${name} stats`} className="flex flex-1 flex-col">
+          <div className="flex flex-1 items-center justify-center py-3">
+            <Skeleton className="size-[156px] rounded-full" />
+          </div>
+          <div className="mb-3 flex justify-center gap-4">
+            {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-3 w-14" />)}
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-[52px]" />)}
+          </div>
+        </div>
+      ) : empty ? (
         <div className="flex-1 flex items-center justify-center">
           <EmptyState
             compact
@@ -49,7 +59,6 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         </div>
       ) : (
        <>
-      {/* Donut — grows to fill */}
       {hasDonut && (
         <div className="flex-1 flex flex-col">
           <DonutChart
@@ -69,7 +78,9 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
                   onClick={() =>
                     setActiveSegment(isActive ? null : { name: segName, value })
                   }
-                  className={`flex items-center gap-1 font-gothic text-[9px] transition-opacity ${
+                  onMouseEnter={() => setActiveSegment({ name: segName, value })}
+                  onMouseLeave={() => setActiveSegment(null)}
+                  className={`flex cursor-pointer items-center gap-1 font-gothic text-[9px] transition-opacity ${
                     activeSegment && !isActive ? "opacity-40" : "opacity-100"
                   } text-ink-soft`}
                 >
@@ -82,7 +93,6 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
         </div>
       )}
 
-      {/* Stats grid */}
       <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
         {stats.map(({ label, value }) => (
           <div key={label} className="border border-rule p-1.5 sm:p-2">

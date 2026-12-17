@@ -1,7 +1,6 @@
 import * as React from "react";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 
-// Close the menu when clicking/tapping outside of it.
 function useClickAway(ref, handler) {
   React.useEffect(() => {
     const listener = (event) => {
@@ -17,7 +16,7 @@ function useClickAway(ref, handler) {
   }, [ref, handler]);
 }
 
-const ROW_H = 34; // px per option row
+const ROW_H = 34;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,15 +31,6 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: [0.25, 0.1, 0.25, 1] } },
 };
 
-/**
- * Fluid animated dropdown, themed to the portfolio's paper/ink palette.
- *
- * @param {Array<{value:string,label:string}>} options
- * @param {string} value           currently selected value
- * @param {(v:string)=>void} onChange
- * @param {boolean} [disabled]
- * @param {string} [ariaLabel]
- */
 export default function FluidDropdown({
   options = [],
   value,
@@ -124,7 +114,6 @@ export default function FluidDropdown({
                   initial="hidden"
                   animate="visible"
                 >
-                  {/* Sliding highlight */}
                   <motion.div
                     layoutId="fluid-dropdown-highlight"
                     className="absolute inset-x-1 rounded-[5px] bg-paper-deep/70"

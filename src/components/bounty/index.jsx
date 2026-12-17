@@ -8,17 +8,17 @@ import ContributionSkyline, { buildGrid, computeStats, dayMs } from "./graphs/Co
 import RadarChart from "./graphs/RadarChart";
 import EmptyState from "@components/shared/EmptyState";
 import FluidDropdown from "@components/shared/FluidDropdown";
-import PyramidLoader from "@components/shared/PyramidLoader";
+import Skeleton from "@components/shared/Skeleton";
 import { RADAR_DATA, RADAR_OVERALL, LANG_ICONS } from "@types/bounty";
 
 import leetcodeSvg  from "@assets/svgs/leetcode.svg";
-import githubSvg    from "@assets/svgs/github.svg";
+import githubSvg    from "@assets/svgs/tech-stack/devops/github-light.svg";
 import codechefSvg  from "@assets/svgs/codechef-light.svg";
 
-function Skeleton() {
+function OverviewSkeleton() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 animate-pulse" aria-label="Loading stats">
-      {[...Array(4)].map((_, i) => <div key={i} className="h-20 bg-rule" />)}
+    <div role="status" aria-label="Loading stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-20" />)}
     </div>
   );
 }
@@ -42,35 +42,31 @@ export default function Bounty() {
     <section className="py-14 sm:py-[76px] px-3 sm:px-5" aria-label="Coding stats dashboard">
       <div className="max-w-[1380px] mx-auto" aria-live="polite" aria-atomic="false">
 
-        {/* Header */}
         <SectionHeader
           eyebrow="Bounty Board"
           title="The Bounty Board"
           aside="Live stats — refreshed every hour"
         />
 
-        <p className="mb-8 font-mono text-[13px] text-ink-soft max-w-[480px]">
+        <p className="mb-8 font-mono text-[13px] text-ink-soft">
           A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
         </p>
 
-        {/* Overview */}
-        {loading ? <Skeleton /> : (
+        {loading ? <OverviewSkeleton /> : (
           <OverviewGrid leetcode={leetcode} github={github} codechef={codechef} />
         )}
 
-        {/* 3-column: Radar | CodeChef | LeetCode — stacks on mobile */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 items-stretch">
 
-          {/* Skill Radar */}
           <div className="relative bg-paper-warm p-4 flex flex-col">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
             <div className="font-gothic text-[9px] uppercase tracking-[0.14em] text-ink-soft mb-2">Skill Radar</div>
             <RadarChart data={RADAR_DATA} overallLabel={RADAR_OVERALL} />
           </div>
 
-          {/* CodeChef */}
           <PlatformCard
             icon={codechefSvg} name="CodeChef" code="CC-001"
+            loading={loading}
             empty={!loading && !codechef}
             link="https://www.codechef.com/users/explosion_king"
             easy={codechef?.solved ? Math.round(codechef.solved * 0.45) : undefined}
@@ -84,9 +80,9 @@ export default function Bounty() {
             ]}
           />
 
-          {/* LeetCode */}
           <PlatformCard
             icon={leetcodeSvg} name="LeetCode" code="LC-002"
+            loading={loading}
             empty={!loading && !leetcode}
             link="https://leetcode.com/RahulScripted"
             easy={leetcode?.easy} medium={leetcode?.medium} hard={leetcode?.hard}
@@ -99,10 +95,8 @@ export default function Bounty() {
           />
         </div>
 
-        {/* GitHub row — stacks on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
 
-          {/* Contribution grid */}
           <div className="relative lg:col-span-2 bg-paper-warm p-2.5 sm:p-4">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
             <div className="flex items-center justify-between gap-2 mb-3">
@@ -139,7 +133,13 @@ export default function Bounty() {
             </div>
             <div className="mt-4">
               {loading || githubLoading ? (
-                <PyramidLoader className="min-h-[340px]" />
+                <div role="status" aria-label="Loading contributions" className="flex min-h-[340px] flex-col gap-3">
+                  <Skeleton className="h-4 w-48" />
+                  <Skeleton className="flex-1" />
+                  <div className="grid grid-cols-4 gap-2">
+                    {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-12" />)}
+                  </div>
+                </div>
               ) : days.length > 0 ? (
                 <ContributionSkyline
                   data={days}
@@ -171,7 +171,6 @@ export default function Bounty() {
             </div>
           </div>
 
-          {/* GitHub stats + TechMastery */}
           <div className="flex flex-col gap-4">
             <div className="relative bg-paper-warm p-4">
               <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
@@ -184,7 +183,7 @@ export default function Bounty() {
                 ].map(({ label, value }) => (
                   <div key={label} className="p-2">
                     <div className="font-gothic text-[8px] uppercase tracking-[0.1em] text-ink-soft">{label}</div>
-                    <div className="font-display text-xl font-bold text-ink">{value ?? "—"}</div>
+                    {loading ? <Skeleton className="mt-1 h-6 w-12" /> : <div className="font-display text-xl font-bold text-ink">{value ?? "—"}</div>}
                   </div>
                 ))}
                 <div className="p-2">

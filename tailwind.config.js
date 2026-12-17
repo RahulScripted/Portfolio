@@ -1,10 +1,8 @@
-/** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Primary palette
         paper:          "#FBFAF5",
         "paper-warm":   "#F5F0E8",
         "paper-bright": "#FDFCF8",
@@ -15,13 +13,22 @@ export default {
         stamp:          "#A6382C",
         "stamp-bright": "#C0392B",
         rule:           "#D4C9BC",
+        app:            "var(--color-app)",
+        foreground:     "var(--foreground)",
+        card:           { DEFAULT: "var(--card)", foreground: "var(--card-foreground)" },
+        muted:          { DEFAULT: "var(--muted)", foreground: "var(--muted-foreground)" },
+        primary:        { DEFAULT: "var(--primary)", foreground: "var(--primary-foreground)" },
+        accent:         "var(--accent)",
+        destructive:    "var(--destructive)",
+        border:         "var(--border)",
+        ring:           "var(--ring)",
+        line:           "var(--color-line)",
       },
       fontFamily: {
         display: ['"Playfair Display"', '"Playfair Fallback"', "Georgia", "serif"],
         text:    ['"Playfair Display"', '"Playfair Fallback"', "Georgia", "serif"],
         gothic:  ['"Space Mono"', '"Mono Fallback"', "monospace"],
         mono:    ['"Space Mono"', '"Mono Fallback"', "monospace"],
-        // legacy alias
         serif:   ['"Playfair Display"', '"Playfair Fallback"', "Georgia", "serif"],
       },
       fontSize: {

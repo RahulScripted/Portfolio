@@ -22,7 +22,6 @@ export default function HeroSection({ study }) {
     <header className="pt-10 pb-10 sm:pt-14 sm:pb-16 px-4 sm:px-6">
       <div className="max-w-[1100px] mx-auto">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-          {/* Left side — title area */}
           <div className="flex-1">
             <motion.span {...settle(0)} className="section-eyebrow">
               Case Studies
@@ -40,7 +39,6 @@ export default function HeroSection({ study }) {
             </motion.p>
           </div>
 
-          {/* Right side — project summary card */}
           <motion.div
             {...settle(0.15)}
             className="w-full lg:max-w-[420px] bg-paper-warm border border-rule rounded-lg p-5 sm:p-6"
@@ -56,7 +54,6 @@ export default function HeroSection({ study }) {
               {study.description}
             </p>
 
-            {/* Metrics row */}
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 pt-4 border-t border-rule">
               {study.sections.result.metrics.map((metric, idx) => (
                 <div key={metric.label} className="flex items-center gap-2">
@@ -75,7 +72,6 @@ export default function HeroSection({ study }) {
           </motion.div>
         </div>
 
-        {/* Divider */}
         <motion.div {...settle(0.2)} className="mt-10 section-rule" />
       </div>
     </header>

@@ -6,7 +6,6 @@ import { DesktopDiagram as AIDesktop, MobileDiagram as AIMobile } from "../diagr
 import { DesktopDiagram as FTDesktop, MobileDiagram as FTMobile } from "../diagrams/FintechDiagram";
 import { DesktopDiagram as FTMDesktop, MobileDiagram as FTMMobile } from "../diagrams/FintechModernizationDiagram";
 
-// ─── Diagram selector by project ID ─────────────────────────────────────────
 
 const diagramMap = {
   "template-management": { desktop: TMDesktop, mobile: TMMobile },
@@ -37,7 +36,6 @@ const ArchitectureDiagram = ({ studyId }) => {
   );
 };
 
-// ─── Engineering Decisions ───────────────────────────────────────────────────
 
 const EngineeringDecisions = ({ decisions }) => (
   <motion.div {...settle(0.25)} className="bg-paper border border-rule rounded-lg p-4 sm:p-5">
@@ -68,7 +66,6 @@ const EngineeringDecisions = ({ decisions }) => (
   </motion.div>
 );
 
-// ─── Build Section ───────────────────────────────────────────────────────────
 
 export default function BuildSection({ data, stack, studyId }) {
   return (

@@ -1,7 +1,3 @@
-// Case Study 4: Fintech Modernization — Webex-style diagram
-// Restyled to match the icon-card + colored curved arrow language of the
-// Webex xAPI reference graphic. Background is fully transparent (no base
-// fill rect) so it drops onto any page background cleanly.
 
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -12,21 +8,19 @@ const COLORS = {
   cardBorder: "#E7E2D8",
   cardFill: "#FFFFFF",
 
-  legacy: "#C97B4A",     // terracotta — legacy origin
+  legacy: "#C97B4A",
   legacyBg: "#F3E6DE",
-  modern: "#2F9E85",     // teal — modernized core
-  ui: "#C23E7A",         // magenta — UI modules
-  state: "#6C5CD1",      // violet — app state
-  server: "#D98A2B",     // amber — server state
-  data: "#3572B0",       // blue — API / transaction
-  finance: "#4A7A5E",    // deep sage — financial data
+  modern: "#2F9E85",
+  ui: "#C23E7A",
+  state: "#6C5CD1",
+  server: "#D98A2B",
+  data: "#3572B0",
+  finance: "#4A7A5E",
   dashed: "#B9B2A2",
 };
 
 const mono = { fontFamily: "Space Mono, monospace" };
 
-// A rounded "icon card": colored icon square on top, label + sublabel below,
-// small status dot bottom-right — matching the Webex node treatment.
 const IconCard = ({ x, y, w, h, color, icon, label, sublabel }) => {
   const cx = x + w / 2;
   const iconSize = 40;
@@ -55,8 +49,6 @@ const IconCard = ({ x, y, w, h, color, icon, label, sublabel }) => {
   );
 };
 
-// Curved connector with a pill-shaped label riding on the path, matching
-// the Webex xCommand / xStatus / xEvent / xConfig arrows.
 const CurvedArrow = ({ d, color, label, markerId, labelPos, len = 120 }) => {
   const reduce = useReducedMotion();
   const dash = Math.min(12, Math.max(6, len / 6));
@@ -93,7 +85,6 @@ const DashedLine = ({ d }) => (
   <path d={d} stroke={COLORS.dashed} strokeWidth="1.4" strokeDasharray="4 4" fill="none" markerEnd="url(#arr-dashed)" />
 );
 
-/* ---------- simple icon glyphs (white strokes on the colored square) ---------- */
 
 const iconLegacy = (x, y, s) => (
   <g transform={`translate(${x + s / 2}, ${y + s / 2})`} stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -165,7 +156,6 @@ const iconAlert = (x, y, s) => (
   </g>
 );
 
-/* ---------- Desktop diagram ---------- */
 
 export const DesktopDiagram = () => (
   <svg
@@ -202,19 +192,15 @@ export const DesktopDiagram = () => (
       </marker>
     </defs>
 
-    {/* Legacy React 15 */}
     <IconCard x={260} y={10} w={180} h={85} color={COLORS.legacy}
       icon={iconLegacy} label="Legacy React 15" />
 
-    {/* trunk arrow: legacy -> Next.js core */}
     <CurvedArrow d="M350,94 C350,112 350,120 350,140" color={COLORS.legacy}
       markerId="arr-legacy" label="migrate" labelPos={[478, 117]} />
 
-    {/* Next.js Architecture (hub) */}
     <IconCard x={245} y={142} w={210} h={116} color={COLORS.modern}
       icon={iconLayers} label="Next.js Architecture" sublabel="Modernized foundation" />
 
-    {/* fan-out arrows: hub -> UI Modules / App State / Server State */}
     <CurvedArrow d="M290,258 C260,278 190,290 128,314" color={COLORS.ui}
       markerId="arr-ui" label="components" labelPos={[188, 282]} />
     <CurvedArrow d="M350,258 C350,278 350,292 350,314" color={COLORS.state}
@@ -222,7 +208,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M410,258 C440,278 510,290 572,314" color={COLORS.server}
       markerId="arr-server" label="queries" labelPos={[512, 282]} />
 
-    {/* mid row */}
     <IconCard x={40} y={316} w={176} h={92} color={COLORS.ui}
       icon={iconGrid} label="UI Modules" sublabel="Reusable + feature" />
     <IconCard x={262} y={316} w={176} h={92} color={COLORS.state}
@@ -230,7 +215,6 @@ export const DesktopDiagram = () => (
     <IconCard x={484} y={316} w={176} h={92} color={COLORS.server}
       icon={iconRefresh} label="Server State" sublabel="TanStack Query" />
 
-    {/* converge arrows: mid row -> API & Transaction */}
     <CurvedArrow d="M128,408 C160,432 220,448 300,474" color={COLORS.ui}
       markerId="arr-ui" labelPos={[0, 0]} />
     <CurvedArrow d="M350,408 C350,432 350,448 350,474" color={COLORS.state}
@@ -238,22 +222,17 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M572,408 C540,432 480,448 400,474" color={COLORS.server}
       markerId="arr-server" labelPos={[0, 0]} />
 
-    {/* API & Transaction Services */}
     <IconCard x={250} y={476} w={200} h={92} color={COLORS.data}
       icon={iconServer} label="API & Transaction" sublabel="REST services" />
 
-    {/* API -> Financial Data */}
     <CurvedArrow d="M350,568 C350,584 350,588 350,606" color={COLORS.data}
       markerId="arr-data" label="settles" labelPos={[398, 588]} />
 
-    {/* Financial Data */}
     <IconCard x={270} y={608} w={160} h={92} color={COLORS.finance}
       icon={iconFinance} label="Financial Data" />
 
-    {/* dashed connector: API -> UX States cluster */}
     <DashedLine d="M450,510 C470,510 468,510 486,510" />
 
-    {/* UX States dashed cluster */}
     <rect x={488} y={430} width={184} height={148} rx="16" fill="#FDFCF9"
       stroke={COLORS.dashed} strokeWidth="1.3" strokeDasharray="5 4" />
     <text x={502} y={452} fill={COLORS.textMuted}
@@ -275,7 +254,6 @@ export const DesktopDiagram = () => (
   </svg>
 );
 
-/* ---------- Mobile diagram (single column) ---------- */
 
 export const MobileDiagram = () => (
   <svg

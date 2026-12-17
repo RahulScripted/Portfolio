@@ -23,14 +23,11 @@ const DOTGRID = () => (
 export default function StatCard({ num, label, value, icon, iconAlt, sub, subIcon, subIcon2, icon2Alt, stars, accent = false }) {
   return (
     <div className="relative border border-rule bg-paper-warm flex flex-col p-3 sm:p-4 min-h-[130px] sm:min-h-[150px]">
-      {/* Center tape */}
       <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
 
-      {/* Top corners + dot grid */}
       <div className="absolute top-0 left-0"><CORNER /></div>
       <div className="absolute top-0 right-0 flex items-start pt-1 pr-1"><DOTGRID /></div>
 
-      {/* Number + label row */}
       <div className="flex items-start justify-between mb-1">
         <span className="font-gothic text-[9px] uppercase tracking-[0.14em] text-stamp font-bold leading-none">
           {num}
@@ -40,7 +37,6 @@ export default function StatCard({ num, label, value, icon, iconAlt, sub, subIco
         {label}
       </span>
 
-      {/* Value */}
       <span
         className={`font-display font-normal leading-none tracking-[-0.01em] ${accent ? "text-stamp" : "text-ink"}`}
         style={{ fontSize: "clamp(28px, 4.5vw, 44px)" }}
@@ -48,12 +44,10 @@ export default function StatCard({ num, label, value, icon, iconAlt, sub, subIco
         {value ?? "—"}
       </span>
 
-      {/* Divider with dot */}
       <div className="relative my-2.5 sm:my-3 flex items-center">
         <div className="flex-1 border-t border-dashed border-rule" />
       </div>
 
-      {/* Sub row */}
       <div className="flex items-center gap-2 flex-wrap">
         {subIcon && (
           <img src={subIcon} alt={iconAlt ?? ""} className="w-5 h-5 object-contain opacity-80" />
@@ -78,7 +72,6 @@ export default function StatCard({ num, label, value, icon, iconAlt, sub, subIco
         )}
       </div>
 
-      {/* Bottom-right corner */}
       <div className="absolute bottom-0 right-0"><CORNER_BR /></div>
     </div>
   );

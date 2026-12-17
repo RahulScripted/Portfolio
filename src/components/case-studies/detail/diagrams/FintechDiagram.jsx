@@ -1,10 +1,3 @@
-// Case Study 3: Fintech Customer Platform — Webex-style diagram
-// Flow: React Native → fans out to Navigation / TypeScript / Reusable UI
-//       → converges into Redux Toolkit → REST APIs → JWT Auth Flows
-// Side cluster: UX States (Loading, Error/Retry)
-// Restyled to match the icon-card + colored curved arrow language of the
-// Webex xAPI reference graphic. Background is fully transparent (no base
-// fill rect) so it drops onto any page background cleanly.
 
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -16,16 +9,15 @@ const COLORS = {
   cardFill: "#FFFFFF",
   dashed: "#B9B2A2",
 
-  app: "#2F9E85",      // teal — React Native app core
-  client: "#3F8F6E",   // sage — client-side modules
-  state: "#6C5CD1",    // violet — Redux Toolkit
-  api: "#C97B4A",      // terracotta — REST APIs
-  auth: "#B0553F",      // deep clay — JWT auth / session
+  app: "#2F9E85",
+  client: "#3F8F6E",
+  state: "#6C5CD1",
+  api: "#C97B4A",
+  auth: "#B0553F",
 };
 
 const mono = { fontFamily: "Space Mono, monospace" };
 
-/* ---------- reusable pieces ---------- */
 
 const IconCard = ({ x, y, w, h, color, icon, label, sublabel, iconSize = 40 }) => {
   const cx = x + w / 2;
@@ -90,7 +82,6 @@ const DashedLine = ({ d, markerId = "arr-dashed" }) => (
   <path d={d} stroke={COLORS.dashed} strokeWidth="1.4" strokeDasharray="4 4" fill="none" markerEnd={`url(#${markerId})`} />
 );
 
-/* ---------- icon glyphs ---------- */
 
 const iconPhone = (x, y, s) => (
   <g transform={`translate(${x + s / 2}, ${y + s / 2})`} stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round">
@@ -162,7 +153,6 @@ const iconAlert = (x, y, s) => (
   </g>
 );
 
-/* ---------- Desktop diagram ---------- */
 
 export const DesktopDiagram = () => (
   <svg
@@ -199,11 +189,9 @@ export const DesktopDiagram = () => (
       </marker>
     </defs>
 
-    {/* React Native App */}
     <IconCard x={240} y={16} w={180} h={92} color={COLORS.app}
       icon={iconPhone} label="React Native App" />
 
-    {/* fan-out arrows: app -> Navigation / TypeScript / Reusable UI */}
     <CurvedArrow d="M280,110 C250,128 200,138 155,158" color="#3F8F6E"
       markerId="arr-nav" label="routes" labelPos={[210, 132]} />
     <CurvedArrow d="M330,110 C330,128 330,140 330,158" color="#3F8F6E"
@@ -211,7 +199,6 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M380,110 C410,128 460,138 505,158" color="#3F8F6E"
       markerId="arr-ui" label="props" labelPos={[440, 132]} />
 
-    {/* second row: modules */}
     <IconCard x={70} y={160} w={170} h={92} color={COLORS.client}
       icon={iconCompass} label="Navigation" sublabel="Screen routing" />
     <IconCard x={245} y={160} w={170} h={92} color={COLORS.client}
@@ -219,7 +206,6 @@ export const DesktopDiagram = () => (
     <IconCard x={420} y={160} w={170} h={92} color={COLORS.client}
       icon={iconGrid} label="Reusable UI" sublabel="Shared UI kit" />
 
-    {/* converge arrows: modules -> Redux */}
     <CurvedArrow d="M155,252 C185,272 240,286 300,306" color={COLORS.client}
       markerId="arr-nav" labelPos={[0, 0]} />
     <CurvedArrow d="M330,252 C330,272 330,286 330,306" color={COLORS.client}
@@ -227,28 +213,23 @@ export const DesktopDiagram = () => (
     <CurvedArrow d="M505,252 C475,272 420,286 360,306" color={COLORS.client}
       markerId="arr-ui" labelPos={[0, 0]} />
 
-    {/* Redux Toolkit */}
     <IconCard x={240} y={308} w={180} h={90} color={COLORS.state}
       icon={iconDatabase} label="Redux Toolkit" sublabel="Global state" />
 
     <CurvedArrow d="M330,398 C330,410 330,414 330,428" color={COLORS.state}
       markerId="arr-state" label="sync" labelPos={[378, 412]} />
 
-    {/* REST APIs */}
     <IconCard x={240} y={430} w={180} h={90} color={COLORS.api}
       icon={iconServer} label="REST APIs" sublabel="Backend communication" />
 
     <CurvedArrow d="M330,520 C330,532 330,536 330,550" color={COLORS.api}
       markerId="arr-api" label="token" labelPos={[378, 534]} />
 
-    {/* JWT Auth Flows */}
     <IconCard x={240} y={552} w={180} h={64} color={COLORS.auth}
       icon={iconLock} label="JWT Auth Flows" iconSize={32} />
 
-    {/* dashed connector: Redux -> UX States cluster */}
     <DashedLine d="M420,352 C445,352 448,352 470,352" />
 
-    {/* UX States dashed cluster */}
     <rect x={472} y={272} width={168} height={148} rx="16" fill="#FDFCF9"
       stroke={COLORS.dashed} strokeWidth="1.3" strokeDasharray="5 4" />
     <text x={486} y={294} fill={COLORS.textMuted}
@@ -270,7 +251,6 @@ export const DesktopDiagram = () => (
   </svg>
 );
 
-/* ---------- Mobile diagram (single column) ---------- */
 
 export const MobileDiagram = () => (
   <svg

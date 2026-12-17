@@ -69,15 +69,14 @@ Portfolio/
 │   │   └── index.jsx              ← shared animated icon components
 │   │
 │   ├── assets/
-│   │   ├── gif/                   ← Luffy gif (404 page & loader reveal)
 │   │   ├── icons/                 ← shared reusable SVG icon components
 │   │   ├── projects/              ← project screenshots
-│   │   ├── svgs/                  ← brand & tech icons
-│   │   ├── webps/                 ← profile, doodle & 404 images
-│   │   └── cv.pdf
+│   │   ├── svgs/                  ← brand icons; tech-stack/ holds the Navoryn tech icons
+│   │   ├── webps/                 ← profile & empty-state images
+│   │   └── Rahul_Goswami_1.7yoe_resume.pdf
 │   │
 │   ├── components/
-│   │   ├── book-call/             ← booking form page
+│   │   ├── book-call/             ← Navoryn booking card page
 │   │   ├── bounty/                ← live stats dashboard (LeetCode · GitHub · CodeChef)
 │   │   │   ├── components/        ← StatCard, PlatformCard, OverviewGrid, TechMastery
 │   │   │   ├── graphs/            ← DonutChart, RadarChart, ContributionSkyline (2D heat map ⇄ 3D skyline)
@@ -89,9 +88,9 @@ Portfolio/
 │   │   ├── career/                ← career ledger section
 │   │   ├── contact/               ← contact form section
 │   │   ├── education/             ← education section
-│   │   ├── footer/                ← footer with social links & copyright
+│   │   ├── footer/                ← Navoryn reveal footer (links, subscribe, socials)
 │   │   ├── hero/                  ← hero masthead
-│   │   ├── lab-report/            ← tech stack section
+│   │   ├── technology/            ← tech stack folders (from Navoryn)
 │   │   ├── loader/                ← intro loader (desktop + mobile) with Luffy reveal
 │   │   │   ├── desktop/           ← magnifying-glass "hunt" intro
 │   │   │   ├── mobile/            ← searching skeleton + Luffy reveal
@@ -100,7 +99,7 @@ Portfolio/
 │   │   ├── nav/                   ← navigation
 │   │   │   ├── CurvedMenu.jsx     ← mobile curved slide-in menu
 │   │   │   └── MenuToggle.jsx     ← animated morphing hamburger/close icon
-│   │   ├── not-found/             ← editorial 404 page (Luffy postcard)
+│   │   ├── not-found/             ← animated scribble-storm 404 page
 │   │   ├── projects/              ← project showcase
 │   │   └── scroll-link/           ← smooth scroll utility
 │   │

@@ -59,7 +59,6 @@ const TemplateCards = () => {
             </div>
           </div>
 
-          {/* Center tape */}
           <span aria-hidden="true" className="absolute -top-2 left-1/2 z-20 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80" />
 
           <div className="p-5 relative overflow-hidden flex flex-col flex-1">

@@ -6,7 +6,7 @@ import SectionHeader from "@components/shared/SectionHeader";
 export default function Projects() {
   const [featured, ...rest] = projects;
   return (
-    <section id="work" className="py-14 sm:py-[76px] px-3 sm:px-5">
+    <section id="work" className="scroll-mt-20 py-14 sm:py-[76px] px-3 sm:px-5">
       <div className="max-w-[1380px] mx-auto">
         <SectionHeader
           eyebrow="The Evidence"

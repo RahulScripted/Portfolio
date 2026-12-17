@@ -2,10 +2,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeftIcon } from "@animations";
 
-/**
- * Shared editorial layout for legal pages (Privacy, Terms).
- * Matches "The Rahul Goswami Times" theme.
- */
 export default function LegalLayout({ eyebrow, title, updated, children }) {
   return (
     <div className="bg-paper min-h-screen text-ink">
@@ -22,7 +18,7 @@ export default function LegalLayout({ eyebrow, title, updated, children }) {
       </header>
 
       <motion.main
-        className="max-w-[760px] mx-auto px-5 pt-12 pb-20"
+        className="w-full px-5 pt-12 pb-20 sm:px-10 lg:px-16"
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}

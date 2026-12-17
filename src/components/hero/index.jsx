@@ -2,17 +2,24 @@ import { motion } from "framer-motion";
 import { profile, cv } from "@types/hero";
 import { ChevronUpIcon, DownloadIcon, fadeIn as settle } from "@animations";
 import ScrollLink from "@components/scroll-link";
+import PendulumHero from "@components/pendulum-hero";
 
 const statCards = [
-  { value: "50K+", label: "Customers Served" },
-  { value: "30%", label: "Faster Dashboard" },
+  { value: "25K+", label: "Customers Served" },
+  { value: "~30%", label: "Faster Dashboard" },
   { value: "10+", label: "Reusable Components" },
   { value: "Open", label: "To Opportunities" },
 ];
 
 export default function Hero() {
   return (
-    <section id="top" className="pb-4 pt-[30px] px-3 sm:px-5">
+    <>
+    <div id="top" data-parallax-layers className="w-full overflow-hidden">
+      <div data-parallax-layer="3">
+        <PendulumHero height="max(560px, 100svh)" />
+      </div>
+    </div>
+    <section className="pb-4 pt-[30px] px-3 sm:px-5">
       <div className="max-w-[1380px] mx-auto">
         <div className="mb-[18px] flex items-center justify-between gap-4 border-b border-ink/20 pb-[9px] font-gothic text-[11px] font-bold uppercase tracking-[0.16em] text-ink-soft">
           <span>Front Page</span>
@@ -20,7 +27,6 @@ export default function Hero() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 min-[940px]:grid-cols-[1.55fr_1fr]">
-          {/* LEFT */}
           <div>
             <motion.span
               {...settle(0)}
@@ -42,7 +48,7 @@ export default function Hero() {
               className="mt-5 max-w-[70ch] border-l-4 border-ink pl-[18px] font-text text-[clamp(17px,2vw,22px)] italic leading-[1.45] text-ink-soft"
             >
               Software Engineer at Mintifi building production fintech products
-              used by 50K+ active customers — with a focus on frontend
+              used by 25K+ active customers — with a focus on frontend
               architecture, performance, secure workflows and product-driven
               engineering.
             </motion.p>
@@ -72,12 +78,6 @@ export default function Hero() {
                 </ScrollLink>
               </motion.div>
               <div className="flex flex-row gap-3 w-full sm:w-auto sm:contents">
-                <ScrollLink
-                  to="contact"
-                  className="flex w-full items-center justify-center gap-2 whitespace-nowrap border-2 border-ink font-gothic font-bold uppercase tracking-[0.1em] text-[12px] sm:text-[14px] px-4 sm:px-7 py-[14px] bg-transparent text-ink hover:bg-ink hover:text-paper transition-colors duration-150 sm:inline-flex sm:flex-none sm:w-auto"
-                >
-                  Get in touch
-                </ScrollLink>
                 <motion.a
                   href={cv}
                   download="Rahul_Goswami_cv"
@@ -115,12 +115,10 @@ export default function Hero() {
               ))}
             </motion.div>
 
-            {/* Focus & Current Case */}
             <motion.div
               {...settle(0.38)}
               className="mt-6 border-2 border-ink bg-paper"
             >
-              {/* Top label bar */}
               <div className="flex items-center justify-between px-4 py-2 bg-ink text-paper">
                 <div className="flex items-center gap-3">
                   <svg
@@ -156,7 +154,6 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* RIGHT */}
           <div className="border-t-2 border-ink pt-[22px] min-[940px]:border-l min-[940px]:border-t-0 min-[940px]:border-ink/20 min-[940px]:pl-[34px] min-[940px]:pt-0">
             <div className="relative aspect-square w-full overflow-hidden border-2 border-ink bg-paper">
               <img
@@ -201,5 +198,6 @@ export default function Hero() {
         </div>
       </div>
     </section>
+    </>
   );
 }

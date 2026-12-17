@@ -2,15 +2,12 @@ import { motion } from "framer-motion";
 import { settle } from "@animations";
 import { LuX, LuCheck } from "react-icons/lu";
 
-// Split a reason string into multiple points for display
 const splitReason = (reason) => {
-  // Split on sentences, "and" conjunctions, or commas with dependent clauses
   const parts = reason
     .split(/(?:\.\s+)|(?:\s+and\s+)|(?:,\s+(?=\w+ing\s))|(?:,\s+(?=which\s))|(?:,\s+(?=making\s))/)
     .map((s) => s.trim().replace(/\.$/, ""))
     .filter((s) => s.length > 3);
 
-  // If we only got one part, try splitting on commas
   if (parts.length === 1) {
     const commaSplit = reason
       .split(/,\s+/)
@@ -50,7 +47,6 @@ export default function DecideSection({ data }) {
                     : "border-rule bg-paper"
                 }`}
               >
-                {/* Selected badge */}
                 {isSelected && (
                   <span className="absolute -top-2.5 right-3 px-2 py-0.5 bg-stamp text-paper text-[9px] font-mono font-bold uppercase tracking-wider rounded">
                     Selected

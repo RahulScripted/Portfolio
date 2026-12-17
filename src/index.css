@@ -18,13 +18,16 @@
 
 @layer base {
   :root {
-    /* ─── Design Tokens ─────────────────────────────────────── */
     --color-paper: #fbfaf5;
     --color-ink: #16140f;
     --color-stamp: #a6382c;
     --color-pipe: #d8cdb2;
+    --color-app: #f6f7f4;
+    --color-line: #e3dcc8;
+    --color-accent: #c8f24e;
+    --color-accent-ink: #16200c;
+    --radius-card: 12px;
 
-    /* Fluid type scale */
     --text-hero: clamp(38px, 6.6vw, 84px);
     --text-section: clamp(28px, 4vw, 46px);
     --text-featured: clamp(22px, 3.2vw, 34px);
@@ -33,11 +36,13 @@
 
   html {
     scroll-behavior: smooth;
-    /* Reserve scrollbar space so toggling overflow (loader lock) doesn't reflow */
     scrollbar-gutter: stable;
   }
 
-  /* Remove focus outline on recharts elements and all SVG */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
   .recharts-wrapper,
   .recharts-surface,
   .recharts-sector,
@@ -57,7 +62,6 @@
     overflow-x: hidden;
   }
 
-  /* Paper grain */
   body::after {
     content: "";
     position: fixed;
@@ -69,7 +73,6 @@
     background-size: 256px 256px;
   }
 
-  /* SVG rough filter for stamp effects */
   #rg-filter {
     position: absolute;
     width: 0;
@@ -78,29 +81,32 @@
 }
 
 @layer components {
-  /* Section heading pattern */
   .section-eyebrow {
     @apply font-gothic text-2xs font-bold uppercase tracking-[0.18em] text-stamp;
   }
   .section-rule {
     @apply h-[3px] bg-ink w-full;
   }
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+    padding: 0.12em 0.14em 0.22em;
+    margin: -0.12em -0.14em -0.22em;
+  }
   .section-h2 {
     @apply font-display font-normal text-ink leading-[1.02] tracking-[-0.015em];
     font-size: clamp(28px, 4vw, 46px);
   }
 
-  /* Tech tag */
   .tech-tag {
     @apply inline-flex items-center border border-ink px-2.5 py-[3px] font-mono text-[11px] font-medium text-ink;
   }
 
-  /* Editorial link underline */
   .link-editorial {
     @apply border-b border-stamp text-stamp font-gothic text-xs font-bold uppercase tracking-[0.08em] hover:text-ink hover:border-ink transition-colors duration-150;
   }
 
-  /* Dropcap for first paragraph */
   .dropcap::first-letter {
     float: left;
     font-family: "Playfair Display", Georgia, serif;
@@ -123,17 +129,6 @@
   }
 }
 
-/* 404 curved-text spinner */
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Loader grain overlay */
 .fm-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 256px 256px;
@@ -142,7 +137,6 @@
   z-index: 6;
 }
 
-/* ── Loader scene ── */
 .fm-intro {
   position: fixed;
   inset: 0;
@@ -156,8 +150,6 @@
   overflow: hidden;
   cursor: none;
   user-select: none;
-  /* Promote to its own composite layer so the zoom/scale transform is handled
-     by the compositor and never registers as page-level layout shift. */
   will-change: transform;
   transform: translateZ(0);
   contain: layout paint;
@@ -281,7 +273,6 @@
   background: #2a2520;
 }
 
-/* Lens — exact from source */
 .fm-lens {
   z-index: 6;
   pointer-events: none;
@@ -440,7 +431,7 @@
   }
   .fm-col:nth-child(n + 4) {
     display: none;
-  } /* show only 3 cols on small screens */
+  }
   .fm-col-h {
     font-size: 5.5px;
   }
@@ -479,7 +470,6 @@
   }
 }
 
-/* ── Mobile Loader ── */
 .mobile-loader {
   position: fixed;
   inset: 0;
@@ -499,7 +489,6 @@
   opacity: 0;
 }
 
-/* Ghost Animation */
 #ghost {
   position: relative;
   scale: 0.8;
@@ -793,7 +782,6 @@
   }
 }
 
-/* Countdown */
 .mobile-loader__countdown {
   position: absolute;
   bottom: 40px;
@@ -823,7 +811,6 @@
   opacity: 0.6;
 }
 
-/* Skip button */
 .mobile-loader__skip {
   position: absolute;
   bottom: 40px;
@@ -843,77 +830,30 @@
   color: #fff;
 }
 
-.pyramid-loader {
-  position: relative;
-  width: 300px;
-  height: 300px;
-  display: block;
-  transform-style: preserve-3d;
-  transform: rotateX(-20deg);
-}
-
-.pyramid-loader .wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  animation: spin 4s linear infinite;
-}
-
-@keyframes spin {
-  100% {
-    transform: rotateY(360deg);
+@keyframes donut-readout {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
   }
 }
-
-.pyramid-loader .wrapper .side {
-  width: 70px;
-  height: 70px;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  transform-origin: center top;
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+.donut-chart .donut-seg {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
-
-.pyramid-loader .wrapper .side1 {
-  transform: rotateZ(-30deg) rotateY(90deg);
-  background: conic-gradient(#2bdeac, #f028fd, #d8cce6, #2f2585);
+.donut-chart[data-active] .donut-seg {
+  opacity: 0.35;
 }
-
-.pyramid-loader .wrapper .side2 {
-  transform: rotateZ(30deg) rotateY(90deg);
-  background: conic-gradient(#2f2585, #d8cce6, #f028fd, #2bdeac);
+.donut-chart[data-active="Easy"] .donut-seg[data-seg="Easy"],
+.donut-chart[data-active="Medium"] .donut-seg[data-seg="Medium"],
+.donut-chart[data-active="Hard"] .donut-seg[data-seg="Hard"] {
+  opacity: 1;
+  transform: scale(1.08);
 }
-
-.pyramid-loader .wrapper .side3 {
-  transform: rotateX(30deg);
-  background: conic-gradient(#2f2585, #d8cce6, #f028fd, #2bdeac);
+@media (prefers-reduced-motion: reduce) {
+  .donut-chart .donut-seg {
+    transition: none;
+  }
 }
-
-.pyramid-loader .wrapper .side4 {
-  transform: rotateX(-30deg);
-  background: conic-gradient(#2bdeac, #f028fd, #d8cce6, #2f2585);
-}
-
-.pyramid-loader .wrapper .shadow {
-  width: 60px;
-  height: 60px;
-  background: #8b5ad5;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  transform: rotateX(90deg) translateZ(-40px);
-  filter: blur(12px);
-}
-
-/* Composited fade-in (no layout shift) */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -923,3 +863,93 @@
   }
 }
 
+.navoryn-theme {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.97 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  color: var(--foreground);
+  font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.footer-parallax-root {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-parallax-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.footer-parallax-content {
+  position: relative;
+  z-index: 2;
+  background: #fbfaf5;
+  pointer-events: auto;
+}
+
+.footer-parallax-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -400px;
+  width: 100%;
+  z-index: 1;
+}
+
+.footer-parallax-footer > footer {
+  width: 100%;
+}
+
+.footer-parallax-main,
+.footer-parallax-footer {
+  transition-property: all;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0, 0, 0, 1);
+}
+
+.footer-parallax-root--static {
+  overflow: visible;
+  height: auto !important;
+}
+
+.footer-parallax-root--static .footer-parallax-main {
+  position: static;
+  top: auto !important;
+}
+
+.footer-parallax-root--static .footer-parallax-footer {
+  position: static;
+  bottom: auto !important;
+  z-index: auto;
+  transition: none;
+}
+
+.intro-seen [data-boot-loader] {
+  display: none !important;
+}
+
+[data-boot-loader] {
+  animation: boot-loader-out 0.4s ease-out 8s forwards;
+}
+@keyframes boot-loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
