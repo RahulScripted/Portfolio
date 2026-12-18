@@ -1,10 +1,18 @@
-export default function Skeleton({ className = "" }) {
-  return <div aria-hidden="true" className={"animate-pulse bg-rule/60 " + className} />;
+import { Skeleton as Block, SkeletonGroup } from "@/components/ui/gooseui-skeleton";
+import { cn } from "@/lib/utils";
+
+export { SkeletonGroup };
+
+export default function Skeleton({ className = "", ...props }) {
+  return <Block aria-hidden="true" className={cn("rounded-none", className)} {...props} />;
 }
 
 export function SectionSkeleton({ className = "" }) {
   return (
-    <div role="status" aria-label="Loading" className={"mx-auto flex w-full max-w-[1380px] flex-col gap-4 px-3 py-14 sm:px-5 " + className}>
+    <SkeletonGroup
+      label="Loading"
+      className={cn("mx-auto flex w-full max-w-[1380px] flex-col gap-4 px-3 py-14 sm:px-5", className)}
+    >
       <Skeleton className="h-3 w-24" />
       <Skeleton className="h-9 w-2/3 max-w-[520px]" />
       <Skeleton className="h-3 w-full max-w-[640px]" />
@@ -13,6 +21,6 @@ export function SectionSkeleton({ className = "" }) {
         <Skeleton className="h-48" />
         <Skeleton className="h-48" />
       </div>
-    </div>
+    </SkeletonGroup>
   );
 }

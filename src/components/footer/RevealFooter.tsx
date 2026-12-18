@@ -75,7 +75,7 @@ export default function RevealFooter({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div ref={footerRef} className="footer-parallax-footer">
-        <Suspense fallback={<SectionSkeleton className="min-h-[420px]" />}>
+        <Suspense fallback={<SectionSkeleton className="skeleton-on-dark min-h-[420px]" />}>
           <Footer />
         </Suspense>
       </div>

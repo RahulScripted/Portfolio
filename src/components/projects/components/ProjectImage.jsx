@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Skeleton from "@components/shared/Skeleton";
 import HandCircle from "@components/shared/HandCircle";
 export default function ProjectImage({
   img,
@@ -15,8 +16,9 @@ export default function ProjectImage({
         className="absolute -top-2 left-1/2 z-[1] h-4 w-16 -translate-x-1/2 -rotate-2 border border-ink/10 bg-paper-deep/80"
       />
       <div
-        className={`relative overflow-hidden border border-ink/30 bg-paper ${height} ${loaded ? "" : "animate-pulse bg-rule/60"}`}
+        className={`relative overflow-hidden border border-ink/30 bg-paper ${height}`}
       >
+        {!loaded && <Skeleton className="absolute inset-0" />}
         <img
           src={img}
           alt={alt}

@@ -953,3 +953,10 @@
     pointer-events: none;
   }
 }
+
+.skeleton-on-dark [data-slot="skeleton"],
+.skeleton-on-dark[data-slot="skeleton-group"],
+.skeleton-on-dark [data-slot="skeleton-group"] {
+  --skeleton-base: rgb(255 255 255 / 0.1);
+  --skeleton-shine: rgb(255 255 255 / 0.16);
+}
