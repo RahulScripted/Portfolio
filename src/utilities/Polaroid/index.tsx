@@ -1,0 +1,28 @@
+import Image, { type StaticImageData } from "next/image";
+import { cn } from "@/lib/utils";
+import Tape from "@/utilities/Tape";
+type Props = {
+  src: StaticImageData;
+  alt: string;
+  rotate?: number;
+  className?: string;
+  tapes?: [string, string];
+  caption?: string;
+  wide?: boolean;
+  sizes?: string;
+  priority?: boolean;
+};
+export default function Polaroid({ src, alt, rotate = 0, className, tapes = ["var(--ca-cyan)", "var(--ca-yellow-soft)"], caption, wide, sizes = "270px", priority }: Props) {
+  return (
+    <figure className={cn("relative", className)} style={{ transform: `rotate(${rotate}deg)` }}>
+      <Tape color={tapes[0]} className="absolute -left-4 -top-3 z-10 -rotate-[38deg]" />
+      <Tape color={tapes[1]} className="absolute -right-4 -top-3 z-10 rotate-[38deg]" />
+      <div className={cn("w-full bg-[#f4f4f2] p-[6%] shadow-[0_10px_22px_rgba(25,21,16,0.22)]", caption && "pb-2")}>
+        <div className={cn("relative w-full overflow-hidden", wide ? "aspect-[16/10]" : "aspect-[4/5]")}>
+          <Image src={src} alt={alt} fill sizes={sizes} placeholder="blur" priority={priority} className={wide ? "object-cover object-left-top" : "object-cover object-top"} draggable={false} />
+        </div>
+        {caption && <figcaption className="ca-hand pt-2 text-center text-2xl leading-none text-ca-ink">{caption}</figcaption>}
+      </div>
+    </figure>
+  );
+}

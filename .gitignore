@@ -24,3 +24,8 @@ dist-ssr
 *.sln
 *.sw?
 dist-server
+
+.next
+out
+next-env.d.ts
+*.tsbuildinfo

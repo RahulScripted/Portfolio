@@ -1,61 +1,11 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { LuChevronLeft } from "react-icons/lu";
-import { Skeleton, SkeletonGroup } from "@/components/ui/gooseui-skeleton";
-import { IllosBookingCard, SLOT_GRID, type BookingContact } from "./BookingCard";
+import { Skeleton, SkeletonGroup } from "@/utilities/Skeleton";
+import { BookingCard } from "./components/booking-card";
+import { SLOT_GRID } from "./components/booking-card/lib/styles";
+import { book, CAL_PAGE, DURATION, dayKey, loadSlots, type Slots } from "./lib/cal";
 
-
-const CAL_USER = "rahul-goswami-wqevmv";
-const CAL_EVENT = "30min";
-const CAL_PAGE = `https://cal.com/${CAL_USER}/${CAL_EVENT}`;
-const CAL_API = "https://api.cal.com/v2";
-const DURATION = 30;
-const DAYS_AHEAD = 60;
-
-const pad = (n: number) => String(n).padStart(2, "0");
-const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const visitorZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-type Slots = Map<string, string[]>;
-
-async function loadSlots(): Promise<Slots> {
-  const start = new Date();
-  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + DAYS_AHEAD);
-  const params = new URLSearchParams({
-    username: CAL_USER,
-    eventTypeSlug: CAL_EVENT,
-    start: dayKey(start),
-    end: dayKey(end),
-    timeZone: visitorZone(),
-  });
-  const res = await fetch(`${CAL_API}/slots?${params}`, { headers: { "cal-api-version": "2024-09-04" } });
-  if (!res.ok) throw new Error(`Cal.com slots: ${res.status}`);
-  const { data } = (await res.json()) as { data?: Record<string, { start: string }[]> };
-  const slots: Slots = new Map();
-  for (const list of Object.values(data ?? {})) {
-    for (const { start: iso } of list) {
-      const at = new Date(iso);
-      const key = dayKey(at);
-      slots.set(key, [...(slots.get(key) ?? []), `${pad(at.getHours())}:${pad(at.getMinutes())}`]);
-    }
-  }
-  return slots;
-}
-
-async function book(start: Date, contact: BookingContact) {
-  const res = await fetch(`${CAL_API}/bookings`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "cal-api-version": "2024-08-13" },
-    body: JSON.stringify({
-      start: start.toISOString(),
-      eventTypeSlug: CAL_EVENT,
-      username: CAL_USER,
-      attendee: { name: contact.name, email: contact.email, timeZone: visitorZone(), language: "en" },
-    }),
-  });
-  const result = (await res.json().catch(() => ({}))) as { status?: string };
-  if (!res.ok || result.status !== "success") throw new Error(`Cal.com booking: ${res.status}`);
-}
 
 export default function BookCall() {
   const [slots, setSlots] = useState<Slots | null>(null);
@@ -71,25 +21,18 @@ export default function BookCall() {
   }, []);
 
   return (
-    <div className="navoryn-theme min-h-screen bg-[var(--background)]">
-      <header className="flex items-center px-5 py-3">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <LuChevronLeft className="size-4" /> Back to home
-        </Link>
-      </header>
-      <main className="w-full overflow-x-clip px-5 pb-14 pt-16 sm:px-10 sm:pt-20 lg:px-16">
+    <div className="book-call-theme ca-grid">
+      <div className="w-full overflow-x-clip px-5 pb-24 pt-16 sm:px-10 sm:pt-20 lg:px-16">
         <div className="mx-auto mb-16 max-w-3xl text-center sm:mb-20">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Let&apos;s Talk About What We Can Build Together.</h1>
+          <p className="ca-hand text-2xl text-ca-ink">book a call</p>
+          <h1 className="ca-display mt-3 text-[clamp(48px,7vw,96px)] leading-[0.95] text-ca-ink">Let&apos;s build together</h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             Book a 30-minute intro call. Tell me about the role or the product, and we&apos;ll walk through the problem,
             the stack and how I can help. You&apos;ll get a calendar invite with the meeting link.
           </p>
         </div>
         {slots ? (
-          <IllosBookingCard
+          <BookingCard
             title="Intro call with Rahul"
             description="Let's have a quick introductory conversation to understand what you're building, the challenges you're looking to solve, and the goals you want to achieve. I'll walk you through how I can contribute, share relevant experience, and explore how we can work together to bring your ideas to life. Once the call is scheduled, you'll receive a confirmation email with the meeting invitation and joining details."
             duration={DURATION}
@@ -164,7 +107,7 @@ export default function BookCall() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

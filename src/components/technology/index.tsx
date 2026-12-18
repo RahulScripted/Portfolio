@@ -1,6 +1,6 @@
-import { IconFolder } from "./IconFolder";
-import { TECH_CATEGORIES, folderIcons } from "@/types/stack";
-import SectionHeader from "@components/shared/SectionHeader";
+import { TECH_CATEGORIES, folderIcons } from "@/lib/stack";
+import SectionHeader from "@/utilities/SectionHeader";
+import { IconFolder } from "./components/IconFolder";
 
 export default function Technology() {
   return (
@@ -8,7 +8,7 @@ export default function Technology() {
       id="stack"
       className="scroll-mt-20 overflow-x-hidden py-14 sm:py-[76px] px-3 sm:px-5"
       style={{
-        backgroundImage: "radial-gradient(circle, color-mix(in oklab, #16140f 4%, transparent) 0 1px, transparent 1.4px)",
+        backgroundImage: "radial-gradient(circle, color-mix(in oklab, #191510 4%, transparent) 0 1px, transparent 1.4px)",
         backgroundSize: "20px 13px",
         backgroundPosition: "-6px -1px",
       }}
@@ -19,7 +19,7 @@ export default function Technology() {
           title="The Engineering Stack"
           aside="Tools used to design, build, debug and ship production software."
         />
-        <p className="font-mono text-[13px] leading-relaxed text-ink-soft">
+        <p className="font-mono text-[13px] leading-relaxed text-ca-gray">
           Frontend engineer working across React.js, Next.js, React Native and TypeScript, with Redux Toolkit and
           TanStack Query for state, REST API integration, Jest and Playwright testing, Node.js and MongoDB on the
           backend, and AI-assisted development with OpenAI Codex, Claude, Kiro and Amazon Q.
@@ -31,7 +31,7 @@ export default function Technology() {
               <IconFolder
                 key={cat.no}
                 title={`${cat.no}. ${cat.title}`}
-                tags={icons.map((icon: { label: string }) => icon.label)}
+                tags={icons.map((icon) => icon.label)}
                 icons={icons}
                 spread={70}
               />

@@ -1,268 +1,29 @@
-<div align="center">
-
-# 📰 The Rahul Goswami Times
-
-### A vintage editorial newspaper / detective dossier themed personal portfolio
-
-Cream paper background · Serif headlines · Monospace metadata · Red rubber-stamp accents
-
-<br/>
-
-![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![React](https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-13.x-0055FF?style=for-the-badge&logo=framer&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)
-
-![Recharts](https://img.shields.io/badge/Recharts-3.x-22b5bf?style=flat-square)
-![GSAP](https://img.shields.io/badge/GSAP-3.x-88CE02?style=flat-square&logo=greensock&logoColor=white)
-![ESLint](https://img.shields.io/badge/ESLint-9.x-4B32C3?style=flat-square&logo=eslint&logoColor=white)
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=vite,react,tailwindcss,framer,vercel&theme=dark" alt="tech stack icons" />
-
-</div>
-
-<br/>
-
----
-
-## 🧱 Tech Stack
-
-<div align="center">
-
-| Layer | Technology |
-|---|---|
-| **Build Tool** | Vite 7.x |
-| **Framework** | React 19.x |
-| **Styling** | Tailwind CSS 3.4 |
-| **Animations** | Framer Motion 13.x · GSAP 3.x · Lottie |
-| **Charts** | Recharts 3.x |
-| **Routing** | React Router DOM 7.x |
-| **Icons** | React Icons |
-| **Forms** | Web3Forms (no-server contact form) |
-| **APIs** | Vercel Serverless Functions (LeetCode · GitHub · CodeChef · Lighthouse) |
-| **Fonts** | Playfair Display · Space Mono · Oswald |
-| **Deployment** | Vercel |
-
-</div>
-
----
-
-## 📁 Project Structure
-
-<details open>
-<summary><b>Click to expand / collapse</b></summary>
-
-```
-Portfolio/
-├── public/
-│   ├── favicon.svg
-│   ├── logo.svg
-│   ├── manifest.json
-│   ├── robots.txt
-│   └── sitemap.xml
-│
-├── src/
-│   ├── animations/
-│   │   └── index.jsx              ← shared animated icon components
-│   │
-│   ├── assets/
-│   │   ├── icons/                 ← shared reusable SVG icon components
-│   │   ├── projects/              ← project screenshots
-│   │   ├── svgs/                  ← brand icons; tech-stack/ holds the Navoryn tech icons
-│   │   ├── webps/                 ← profile & empty-state images
-│   │   └── Rahul_Goswami_1.7yoe_resume.pdf
-│   │
-│   ├── components/
-│   │   ├── book-call/             ← Navoryn booking card page
-│   │   ├── bounty/                ← live stats dashboard (LeetCode · GitHub · CodeChef)
-│   │   │   ├── components/        ← StatCard, PlatformCard, OverviewGrid, TechMastery
-│   │   │   ├── graphs/            ← DonutChart, RadarChart, ContributionSkyline (2D heat map ⇄ 3D skyline)
-│   │   │   └── hooks/             ← useStatsData (API fetching)
-│   │   ├── case-studies/          ← case study section
-│   │   │   ├── cards/             ← interactive cards with group hover effects & react-icons
-│   │   │   └── maintenance/       ← under-maintenance page with Lottie animation
-│   │   ├── lighthouse/            ← live PageSpeed Insights scores (recharts pie)
-│   │   ├── career/                ← career ledger section
-│   │   ├── contact/               ← contact form section
-│   │   ├── education/             ← education section
-│   │   ├── footer/                ← Navoryn reveal footer (links, subscribe, socials)
-│   │   ├── hero/                  ← hero masthead
-│   │   ├── technology/            ← tech stack folders (from Navoryn)
-│   │   ├── loader/                ← intro loader (desktop + mobile) with Luffy reveal
-│   │   │   ├── desktop/           ← magnifying-glass "hunt" intro
-│   │   │   ├── mobile/            ← searching skeleton + Luffy reveal
-│   │   │   └── messages.js        ← random Luffy quotes (JP + EN)
-│   │   ├── masthead/              ← newspaper masthead bar
-│   │   ├── nav/                   ← navigation
-│   │   │   ├── CurvedMenu.jsx     ← mobile curved slide-in menu
-│   │   │   └── MenuToggle.jsx     ← animated morphing hamburger/close icon
-│   │   ├── not-found/             ← animated scribble-storm 404 page
-│   │   ├── projects/              ← project showcase
-│   │   └── scroll-link/           ← smooth scroll utility
-│   │
-│   ├── hooks/                     ← global custom hooks
-│   │
-│   ├── types/                     ← data constants & type definitions
-│   │   ├── bounty/
-│   │   ├── carrers/
-│   │   ├── contact/
-│   │   ├── education/
-│   │   ├── hero/
-│   │   ├── lighthouse/
-│   │   ├── projects/
-│   │   ├── shared/
-│   │   └── stack/
-│   │
-│   ├── App.jsx
-│   ├── index.css                  ← Tailwind base + global styles
-│   └── main.jsx
-│
-├── api/
-│   ├── codechef.js                ← Vercel serverless: CodeChef stats
-│   ├── github.js                  ← Vercel serverless: GitHub stats
-│   ├── leetcode.js                ← Vercel serverless: LeetCode stats
-│   └── lighthouse.js              ← Vercel serverless: PageSpeed Insights scores
-│
-├── .env                           ← API keys (never committed)
-├── eslint.config.js
-├── index.html
-├── package.json
-├── postcss.config.js
-├── tailwind.config.js
-├── vercel.json                    ← SPA rewrite (serves index.html for client routing)
-└── vite.config.js
-```
-
-</details>
-
----
-
-## 📰 Sections
-
-| Anchor | Section | Description |
-|--------|---------|-------------|
-| `#top` | Hero Masthead | Newspaper-style landing with animated intro |
-| `#about` | The Full Story | Bio and skills overview |
-| `#work` | The Evidence | Project showcase with case-file styling |
-| `#work` | Case Studies | Interactive case study cards with hover effects & maintenance page |
-| `#stack` | Lab Report | Technology stack display (nav: "Tech Stack") |
-| `#lighthouse` | Lighthouse Report | Live PageSpeed Insights scores as a recharts pie |
-| `#ledger` | Career Ledger | Work experience timeline |
-| `#bounty` | Bounty Board | Live coding stats dashboard |
-| `#contact` | Letters & Commissions | Contact form via Web3Forms |
-
----
-
-## ✨ Interactions & Easter Eggs
-
-- **Contribution skyline** — the Bounty Board renders a year of GitHub activity as a GitHub-style heat map that folds up into an interactive 3D isometric skyline. Toggle 2D/3D, hover or arrow-key through days, drag to orbit in 3D (double-click to reset), and hover the legend to isolate activity levels. Driven by live `/api/github` data and themed to the paper/ink/stamp palette (`src/components/bounty/graphs/ContributionSkyline.jsx`).
-- **Intro loader** — a magnifying-glass "hunt" on desktop and a searching skeleton on mobile. Right before it clears, Luffy pops in with a random quote shown in Japanese + English (`src/components/loader/messages.js`).
-- **Mobile menu** — a curved slide-in panel with a bezier-morphing edge, numbered items, and a per-letter hover shift. The hamburger morphs into a close icon that pins to the top-right while open (`src/components/nav/CurvedMenu.jsx`, `MenuToggle.jsx`).
-- **404 page** — Luffy takes over the postcard frame with the tape strip, rotated stamp, and postal cancellation marks.
-
----
-
-## 🗺️ App Flow
-
-```mermaid
-flowchart TD
-    A([🚀 Landing]) --> B["📰 Hero Masthead"]
-    B --> C{Explore}
-    C -->|About| D["📋 The Full Story"]
-    C -->|Work| E["🔍 The Evidence"]
-    C -->|Case Studies| E2["📂 Case Study Cards → Maintenance Page"]
-    C -->|Tech Stack| F["🧪 Lab Report"]
-    C -->|Lighthouse| F2["🚦 Lighthouse Report"]
-    C -->|Experience| G["📒 Career Ledger"]
-    C -->|Stats| H["🏆 Bounty Board"]
-    C -->|Contact| I["✉️ Letters & Commissions"]
-    D & E & E2 & F & F2 & G & H & I --> J[Footer]
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js ≥ 22
-- npm 10.x
-
-### Install & run
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173).
-
-### Build
-
-```bash
-npm run build
-npm run preview
-```
-
----
-
-## 🏗️ Commands
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint |
-
----
-
-## 🌐 Serverless APIs
-
-The `/api` folder contains Vercel serverless functions that fetch and cache live data:
-
-| Endpoint | Source | Data |
-|----------|--------|------|
-| `/api/leetcode` | LeetCode GraphQL | Rating, solved counts, rank |
-| `/api/github` | GitHub REST API + Contributions API | Repos, stars, followers, daily contributions (powers the skyline) |
-| `/api/codechef` | CodeChef scrape | Rating, stars, contests |
-| `/api/lighthouse` | Google PageSpeed Insights | Live Performance, Accessibility, Best Practices & SEO scores (powers the Lighthouse pie) |
-
-Set the following environment variables (in `.env` locally, and in the Vercel project settings for production):
-
-```env
-GITHUB_TOKEN=your_github_pat          # optional — raises GitHub API rate limits
-
-# Lighthouse / PageSpeed Insights
-SITE_URL=https://rahul-goswami-1002.vercel.app   # site to audit
-PAGESPEED_API_KEY=your_pagespeed_key             # optional — avoids PSI rate limits
-```
-
-> **Note:** The `api/` functions only run on Vercel (or via `vercel dev`); `npm run dev` does not serve them. The Lighthouse endpoint runs a full PageSpeed audit per request, so its response is cached for 6 hours.
-
----
-
-## 🎨 Customisation
-
-- **Colors** — `tailwind.config.js` → `theme.extend.colors`
-- **Content** — data arrays in `src/types/` folders
-- **Icons** — shared icon components in `src/assets/icons/index.jsx`
-- **Contact form** — `access_key` in `src/components/contact/index.jsx` (Web3Forms)
-- **Lighthouse** — audited site & links in `src/types/lighthouse/index.js`; fetch logic in `api/lighthouse.js`
-
----
-
-## 📜 License
-
-Personal portfolio — open source for reference.
-
----
-
-<div align="center">
-
-Made by Rahul Goswami 📰
-
-</div>
+# Rahul Goswami — Portfolio
+Next.js 16 (App Router) · TypeScript 7 · Tailwind CSS · Framer Motion.
+## Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on http://localhost:3000 |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm test` | Vitest unit + component tests |
+| `SITE_URL=http://localhost:3000 npm test` | Also smoke-tests every route on a running server |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript 7 (`tsc`) |
+## Structure (`src/`)
+| Folder | Holds |
+| --- | --- |
+| `app/` | Routes. Each `page.tsx` only arranges sections. `(site)/` pages share the header and footer. `api/` holds the stats endpoints. |
+| `components/<section>/` | One kebab-case folder per page section: `index.tsx` plus its own `components/ data/ hooks/ lib/ types/`. |
+| `ui/` | Site-wide pieces: header, footer, preloader, 404, smooth scroll. |
+| `utilities/<Name>/` | Small building blocks used by many sections (Polaroid, Sticky, Reveal, Skeleton, Icons…). |
+| `lib/` | Plain TypeScript: content data, SEO, site constants, helpers. |
+| `types/` | Types shared across the app. |
+| `asset/` | Images imported by components. |
+| `tests/` | Vitest tests. |
+| `index.css` | The only stylesheet: Tailwind, theme tokens and the few hand-written blocks. |
+## Env
+- `NEXT_PUBLIC_WEB3FORMS_KEY`: contact form key (falls back to the current public key)
+- `GITHUB_TOKEN`: optional, raises the GitHub API rate limit for `/api/github`
+## Notes
+- **TypeScript 7** runs `tsc` (installed as `@typescript/native`). The `typescript` package is Microsoft's TS 6 compatibility build, because ESLint's TypeScript parser and Next's build still need the TS 6 API. Swap it for plain `typescript@7` once typescript-eslint supports 7.
+- **CSP:** `src/proxy.ts` sends a strict policy with a fresh nonce on every request, so no inline script runs without it. This makes pages render per request rather than at build time.
+- **Images:** photos live in `src/asset/photos`, project screenshots in `src/asset/projects`, served through `next/image`. A case study with no `image` gets a lettered cover. The share image is generated by `src/app/opengraph-image.tsx`.
