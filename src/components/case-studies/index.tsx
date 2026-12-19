@@ -4,8 +4,8 @@ import Underline from "@/utilities/Underline";
 import StudyCard from "./components/StudyCard";
 export default function CaseStudies() {
   return (
-    <div className="ca-grid relative min-h-[80vh] px-4 pb-32 pt-24 sm:px-[80px]">
-      <div className="mx-auto max-w-[1265px]">
+    <div className="ca-grid relative min-h-[80vh] pb-32 pt-24">
+      <div className="site-container">
         <Reveal>
           <p className="ca-hand text-xl">explore my work!</p>
           <Underline className="mt-1 h-2.5 w-20" />

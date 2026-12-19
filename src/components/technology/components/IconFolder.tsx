@@ -72,7 +72,7 @@ function Tile({ icon, ring, shadow }: { icon: FolderIcon; ring: string; shadow: 
       className="grid h-full w-full place-items-center overflow-hidden rounded-[inherit] p-6"
       style={{ background: TILE_BG, boxShadow: `0 18px 40px ${shadow}, 0 0 0 1px ${ring}` }}
     >
-      <Image src={icon.src} alt={icon.label} draggable={false} className="h-full w-full object-contain" />
+      <Image src={icon.src} alt="" draggable={false} className="h-full w-full object-contain" />
     </div>
   )
 }
@@ -89,9 +89,10 @@ export function IconFolder(props: IconFolderProps) {
 
   const [shown, setShown] = React.useState(false)
   const [containerWidth, setContainerWidth] = React.useState(420)
-  const [open, setOpen] = React.useState(false)
   const [hover, setHover] = React.useState(false)
-  const [hi, setHi] = React.useState<number | null>(null)
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null)
+  const [focusedIndex, setFocusedIndex] = React.useState<number | null>(null)
+  const [selected, setSelected] = React.useState<number | null>(null)
   const [reduced] = React.useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 
   React.useEffect(() => {
@@ -118,37 +119,31 @@ export function IconFolder(props: IconFolderProps) {
   const n = icons.length
   const rs = n > 1 ? 25 / (n - 1) : 0
   const fanSpread = n > 1 ? Math.min(spread, Math.max(0, (containerWidth - 101) / ((n - 1) * 1.15))) : 0
-  const wide = open || hover
+  const wide = hover || focusedIndex !== null || selected !== null
   const lift = wide
+  const activeIndex = hoveredIndex ?? focusedIndex ?? selected
+  const activeK = activeIndex === null ? 0 : activeIndex - (n - 1) / 2
+  const activeY = activeIndex === null ? 0 : activeK * activeK * 9 - (wide ? 4 : 0)
+  const activeGap = wide ? fanSpread * 1.15 : fanSpread
+  const activeX = activeIndex === null ? 0 : activeK * activeGap
   const ease = "cubic-bezier(.2,.8,.2,1)"
-  const toggle = () => setOpen((o) => !o)
 
   return (
     <div
       ref={rootRef}
-      role="button"
-      tabIndex={0}
-      aria-expanded={open}
-      aria-label={`${title}: ${tags.join(", ")}`}
-      onClick={toggle}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault()
-          toggle()
-        }
-      }}
+      role="group"
+      aria-label={`${title} technologies`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => {
         setHover(false)
-        setHi(null)
+        setHoveredIndex(null)
       }}
-      className={`relative isolate h-[320px] w-full max-w-[420px] cursor-pointer select-none [outline:none] [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 ${className}`}
+      className={`relative isolate h-[320px] w-full max-w-[420px] select-none [-webkit-tap-highlight-color:transparent] ${className}`}
       style={{
         ...TOKENS,
         color: t.ink,
         fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
         letterSpacing: "-0.02em",
-        outlineColor: t.focus,
         zIndex: lift ? 2 : undefined,
         opacity: shown || reduced ? 1 : 0,
         transform: shown || reduced ? (lift ? "translateY(-6px) scale(1.02)" : "none") : "translateY(34px) scale(.92)",
@@ -170,7 +165,7 @@ export function IconFolder(props: IconFolderProps) {
         </svg>
       </div>
 
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0">
         {icons.map((icon, i) => {
           const k = i - (n - 1) / 2
           const gap = wide ? fanSpread * 1.15 : fanSpread
@@ -181,7 +176,7 @@ export function IconFolder(props: IconFolderProps) {
               key={i}
               className="absolute left-1/2 top-[54px] -ml-[50.5px] h-[101px] w-[101px] rounded-[26px] [backface-visibility:hidden]"
               style={{
-                zIndex: hi === i ? 5 : undefined,
+                zIndex: activeIndex === i ? 5 : undefined,
                 opacity: shown || reduced ? 1 : 0,
                 transform:
                   shown || reduced
@@ -191,38 +186,67 @@ export function IconFolder(props: IconFolderProps) {
                 transitionDelay: reduced ? "0s" : wide ? `${i * 0.04}s` : `${0.35 + i * 0.08}s`,
               }}
             >
-              <div
-                className="pointer-events-auto relative h-full w-full rounded-[inherit]"
-                onPointerEnter={(e) => e.pointerType === "mouse" && setHi(i)}
-                onPointerLeave={() => setHi((h) => (h === i ? null : h))}
+              <button
+                type="button"
+                aria-label={icon.label}
+                aria-pressed={selected === i}
+                className="pointer-events-auto relative h-full w-full rounded-[inherit] border-0 bg-transparent p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ca-blue"
+                onPointerEnter={(e) => e.pointerType === "mouse" && setHoveredIndex(i)}
+                onPointerLeave={() =>
+                  setHoveredIndex((current) => (current === i ? null : current))
+                }
+                onFocus={() => {
+                  setFocusedIndex(i)
+                }}
+                onBlur={() =>
+                  setFocusedIndex((current) => (current === i ? null : current))
+                }
+                onClick={() => {
+                  if (selected === i) {
+                    setSelected(null)
+                  } else {
+                    setSelected(i)
+                  }
+                }}
                 style={{
                   transform:
-                    hi === i
+                    activeIndex === i
                       ? `translateY(-26px) rotate(${-rot}deg) scale(1.1)`
-                      : hi !== null
+                      : activeIndex !== null
                       ? "scale(.96)"
                       : "none",
                   transition: reduced ? "none" : `transform .45s ${ease}`,
                 }}
               >
                 <Tile icon={icon} ring={t.tileRing} shadow={t.tileShadow} />
-                <span
-                    className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium leading-4 backdrop-blur-[8px]"
-                    style={{
-                      background: t.pillBg,
-                      borderColor: t.pillBorder,
-                      color: t.ink,
-                      opacity: hi === i ? 1 : 0,
-                      transform: `translateX(-50%) translateY(${hi === i ? 0 : 6}px)`,
-                      transition: reduced ? "none" : `opacity .25s ease, transform .35s ${ease}`,
-                    }}
-                  >
-                    {icon.label}
-                  </span>
-              </div>
+              </button>
             </div>
           )
         })}
+        {activeIndex !== null && (
+          <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            className="pointer-events-none absolute left-1/2 top-0 z-30 whitespace-nowrap"
+            style={{
+              transform: `translate3d(calc(-50% + ${activeX}px), ${activeY - 8}px, 0)`,
+              transition: reduced ? "none" : `transform .45s ${ease}`,
+            }}
+          >
+            <span
+              key={activeIndex}
+              className="tech-folder-status-label inline-flex rounded-full border px-2.5 py-1 text-xs font-medium leading-4 backdrop-blur-[8px]"
+              style={{
+                background: t.pillBg,
+                borderColor: t.pillBorder,
+                color: t.ink,
+              }}
+            >
+              {icons[activeIndex].label}
+            </span>
+          </div>
+        )}
       </div>
 
       <div
@@ -249,21 +273,31 @@ export function IconFolder(props: IconFolderProps) {
 
         <h3 className="m-0 px-[18px] pt-[34px] text-xl font-medium leading-[26px]">{title}</h3>
 
-        <ul className="m-0 mx-[18px] mt-3.5 flex list-none flex-wrap gap-1.5 p-0">
-          {tags.map((tag) => (
-            <li
-              key={tag}
-              className="h-6 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs leading-5 backdrop-blur-[7px]"
-              style={{
-                background: t.chipBg,
-                borderColor: t.chipBorder,
-                color: t.chipInk,
-                transition: "border-color .25s ease, color .25s ease",
-              }}
-            >
-              {tag}
-            </li>
-          ))}
+        <ul className="m-0 mx-[18px] mt-2 flex list-none flex-wrap gap-1 p-0">
+          {tags.map((tag) => {
+            const iconIndex = icons.findIndex((icon) => icon.label === tag)
+            const highlighted = activeIndex === iconIndex
+            return (
+              <li
+                key={tag}
+                className="h-[22px] whitespace-nowrap rounded-full border px-2 py-0 text-[11px] leading-5 backdrop-blur-[7px]"
+                onPointerEnter={() => iconIndex >= 0 && setHoveredIndex(iconIndex)}
+                onPointerLeave={() =>
+                  iconIndex >= 0 && setHoveredIndex((current) => (current === iconIndex ? null : current))
+                }
+                style={{
+                  background: highlighted ? t.pillBg : t.chipBg,
+                  borderColor: highlighted ? t.pillBorder : t.chipBorder,
+                  color: highlighted ? t.ink : t.chipInk,
+                  transform: highlighted ? "translateY(-1px)" : "none",
+                  transition:
+                    "background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease",
+                }}
+              >
+                {tag}
+              </li>
+            )
+          })}
         </ul>
 
         <span

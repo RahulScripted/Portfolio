@@ -57,14 +57,12 @@ export const TOOL_ICONS: Record<string, StaticImageData> = {
 };
 
 export const TECH_CATEGORIES: { no: string; title: string; tools: string[] }[] = [
-  { no: "01", title: "Design & Animation", tools: ["Figma", "GSAP", "Framer Motion", "Responsive Design", "Accessibility"] },
-  { no: "02", title: "Frontend Development", tools: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"] },
-  { no: "03", title: "Mobile Development", tools: ["React Native", "Expo", "React Navigation", "TypeScript"] },
-  { no: "04", title: "State Management", tools: ["Redux Toolkit", "TanStack Query", "React Hooks", "Context API"] },
-  { no: "05", title: "Testing", tools: ["Jest", "React Testing Library", "Playwright", "Unit Testing", "Integration Testing"] },
-  { no: "06", title: "AI-Assisted Development", tools: ["OpenAI Codex", "Claude", "Kiro", "Amazon Q"] },
-  { no: "07", title: "Backend & Database", tools: ["Node.js", "Express.js", "MongoDB", "MySQL", "JWT", "TOTP", "RBAC"] },
-  { no: "08", title: "Tools & Practices", tools: ["Git", "GitHub", "Pull Requests", "Code Reviews", "Postman", "Figma", "Agile/Scrum"] },
+  { no: "01", title: "Frontend Engineering", tools: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design", "Accessibility"] },
+  { no: "02", title: "Mobile Development", tools: ["React Native", "Expo", "React Navigation"] },
+  { no: "03", title: "State Management & Data", tools: ["Redux Toolkit", "TanStack Query", "REST APIs", "GraphQL", "React Hooks", "Context API"] },
+  { no: "04", title: "Motion & Visual Design", tools: ["Figma", "GSAP", "Framer Motion", "Responsive Design", "Accessibility"] },
+  { no: "05", title: "Testing & Quality", tools: ["Jest", "React Testing Library", "Playwright", "Unit Testing", "Integration Testing"] },
+  { no: "06", title: "Engineering Practices", tools: ["Reusable Component Architecture", "Performance Optimization", "Semantic HTML", "Cross-browser Compatibility", "Authentication & RBAC", "Git", "GitHub"] },
 ];
 
 export const folderIcons = (tools: string[]) =>

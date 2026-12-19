@@ -15,16 +15,13 @@ export default function MainBio() {
         <Reveal className="pr-0 sm:pr-48">
           <p className="ca-hand text-[clamp(26px,3vw,38px)] leading-[1.3]">{BIO_LEAD}</p>
         </Reveal>
-        <div className="mt-6 max-w-[600px] space-y-4 text-[16px] leading-relaxed text-ca-ink/80">
+        <div className="mt-6 w-full max-w-[760px] space-y-4 text-[16px] leading-relaxed text-ca-ink/80 sm:max-w-[calc(100%_-_230px)] xl:max-w-[760px]">
           {BIO_BODY.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
-        <Sticky rotate={-2} tape className="mt-8 max-w-[580px] px-5 py-5 font-sans text-[16px] leading-relaxed">
+        <Sticky rotate={-2} tape className="mt-8 w-full max-w-[760px] px-5 py-5 font-sans text-[16px] leading-relaxed sm:max-w-[calc(100%_-_230px)] xl:max-w-[760px]">
           {BIO_NOTES[0]}
-        </Sticky>
-        <Sticky rotate={-2.5} className="ml-14 mt-6 max-w-[450px] px-5 py-5 font-sans text-[16px] leading-relaxed">
-          {BIO_NOTES[1]}
         </Sticky>
         <div className="absolute -top-4 right-8 hidden w-[190px] sm:block">
           <Polaroid {...PHOTOS.portrait} rotate={5} sizes="190px" priority />

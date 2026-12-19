@@ -11,10 +11,39 @@ describe("header", () => {
     const current = screen.getByRole("navigation", { name: "Primary" }).querySelectorAll('[aria-current="page"]');
     expect([...current].map((a) => a.textContent)).toEqual(["Case Study"]);
   });
+  it("uses a house icon and active indicator for Home", () => {
+    vi.mocked(usePathname).mockReturnValue("/");
+    const { container } = render(<Header />);
+    const home = screen.getByRole("link", { name: "Home" });
+
+    expect(home.querySelector("svg path")?.getAttribute("d")).toContain("M3 10.5");
+    expect(home.querySelector("[data-nav-indicator]")).not.toBeNull();
+    expect(container.querySelectorAll("[data-nav-indicator]")).toHaveLength(1);
+  });
+  it("moves the active indicator with the current route", () => {
+    vi.mocked(usePathname).mockReturnValue("/");
+    const { rerender } = render(<Header />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    const home = screen.getByRole("link", { name: "Home" });
+
+    expect(nav.querySelector("[data-nav-indicator]")?.parentElement).toBe(home);
+
+    vi.mocked(usePathname).mockReturnValue("/about");
+    rerender(<Header />);
+
+    expect(nav.querySelectorAll("[data-nav-indicator]")).toHaveLength(1);
+    expect(nav.querySelector("[data-nav-indicator]")?.parentElement).toBe(
+      screen.getByRole("link", { name: "About" }),
+    );
+  });
   it("shows the RG mark in the home link", () => {
     render(<Header />);
     const homeLink = screen.getByRole("link", { name: "Rahul Goswami" });
-    expect(homeLink.querySelector("svg text")?.textContent).toBe("RG");
+    const logo = homeLink.querySelector("svg");
+    expect(logo?.querySelector("text")?.textContent).toBe("RG");
+    expect(logo?.querySelector("rect")).not.toBeNull();
+    expect(logo?.querySelector("circle")).toBeNull();
+    expect(logo?.getAttribute("class")).toContain("w-9");
   });
   it("opens the mobile menu", async () => {
     vi.mocked(usePathname).mockReturnValue("/");

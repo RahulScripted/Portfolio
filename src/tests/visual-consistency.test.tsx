@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { IconFolder } from "@/components/technology/components/IconFolder";
 import ProjectFolders from "@/components/featured-works/components/project-folders";
-import { caseStudies } from "@/lib/caseStudies";
+import { featuredProjects } from "@/components/featured-works/components/project-folders/data/projects";
 import Polaroid from "@/utilities/Polaroid";
 import Smiley from "@/utilities/Smiley";
 import Sticky from "@/utilities/Sticky";
@@ -43,13 +43,34 @@ describe("visual consistency", () => {
 
   it("keeps the taped project folders in a window-sticky stack", () => {
     const { container } = render(<ProjectFolders />);
+    const slots = container.querySelectorAll<HTMLElement>(".stacking-card__slot");
+    const tabs = container.querySelectorAll<HTMLElement>(".project-folder-tab");
+    const projectLinks = container.querySelectorAll<HTMLAnchorElement>(".project-folder-card a");
 
-    expect(container.querySelector(".scroll-stack--window")).not.toBeNull();
-    expect(container.querySelectorAll(".scroll-stack__slot")).toHaveLength(caseStudies.length);
-    expect(container.querySelectorAll(".ca-tape-strip")).toHaveLength(caseStudies.length * 2);
+    expect(slots).toHaveLength(featuredProjects.length);
+    expect(slots[0].className).toContain("sticky");
+    expect(slots[0].style.zIndex).toBe("1");
+    expect(slots[1].style.zIndex).toBe("2");
+    expect(slots[2].style.zIndex).toBe("3");
+    expect(slots[3].style.zIndex).toBe("4");
+    expect(tabs[0].style.marginLeft).toBe("0%");
+    expect(tabs[1].style.marginLeft).toBe("21%");
+    expect(container.querySelectorAll(".ca-tape-strip")).toHaveLength(featuredProjects.length * 2);
+    expect(container.querySelector(".ca-tape-strip")?.classList.contains("h-10")).toBe(true);
+    expect(container.querySelector(".ca-tape-strip")?.classList.contains("w-24")).toBe(true);
+    expect(container.querySelector(".ca-tape-strip")?.classList.contains("-left-3")).toBe(true);
+    expect(container.querySelectorAll(".ca-tape-strip")[1].classList.contains("-right-3")).toBe(true);
+    expect(container.textContent).toContain("Imagify");
+    expect(container.textContent).toContain("SortLab");
+    expect(container.textContent).toContain("Hearthly");
+    expect(container.textContent).toContain("Kinara & Leher");
+    expect(container.textContent).not.toContain("Template Manager");
+    expect(Array.from(projectLinks, (link) => link.getAttribute("href"))).toEqual(featuredProjects.map(({ href }) => href));
+    expect(projectLinks[2].target).toBe("_blank");
+    expect(projectLinks[2].rel).toBe("noopener noreferrer");
   });
 
-  it("keeps technology chips and neighboring icons untinted on hover", () => {
+  it("highlights the hovered technology without tinting neighboring icons", () => {
     const { container } = render(
       <IconFolder
         title="Frontend"
@@ -60,9 +81,8 @@ describe("visual consistency", () => {
         ]}
       />,
     );
-    const [hoveredIcon, neighboringIcon] = container.querySelectorAll<HTMLDivElement>(".pointer-events-auto");
+    const [hoveredIcon, neighboringIcon] = container.querySelectorAll<HTMLButtonElement>(".pointer-events-auto");
     const [reactTag] = container.querySelectorAll<HTMLLIElement>("li");
-    const originalBorder = reactTag.style.borderColor;
     const originalColor = reactTag.style.color;
 
     fireEvent.pointerEnter(hoveredIcon, { pointerType: "mouse" });
@@ -70,8 +90,73 @@ describe("visual consistency", () => {
     expect(hoveredIcon.style.transform).toContain("translateY(-26px)");
     expect(neighboringIcon.style.transform).toBe("scale(0.96)");
     expect(neighboringIcon.getAttribute("style")).not.toContain("saturate");
-    expect(reactTag.style.borderColor).toBe(originalBorder);
-    expect(reactTag.style.color).toBe(originalColor);
+    expect(container.querySelector('button[aria-label*="icons"]')).toBeNull();
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("React");
+    expect(reactTag.style.color).not.toBe(originalColor);
+    expect(reactTag.style.transform).toBe("translateY(-1px)");
+
+    fireEvent.pointerEnter(neighboringIcon, { pointerType: "mouse" });
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("TypeScript");
+    fireEvent.pointerLeave(neighboringIcon, { pointerType: "mouse" });
+    expect(container.querySelector('[role="status"]')).toBeNull();
+
+    fireEvent.focus(hoveredIcon);
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("React");
+    fireEvent.blur(hoveredIcon);
+    expect(container.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("highlights an icon when its technology chip is hovered", () => {
+    const { container } = render(
+      <IconFolder
+        title="Frontend"
+        tags={["React", "TypeScript"]}
+        icons={[
+          { src: image, label: "React" },
+          { src: image, label: "TypeScript" },
+        ]}
+      />,
+    );
+    const [reactIcon, typescriptIcon] = container.querySelectorAll<HTMLButtonElement>(".pointer-events-auto");
+    const [, typescriptTag] = container.querySelectorAll<HTMLLIElement>("li");
+
+    fireEvent.pointerEnter(typescriptTag, { pointerType: "mouse" });
+
+    expect(typescriptIcon.style.transform).toContain("translateY(-26px)");
+    expect(reactIcon.style.transform).toBe("scale(0.96)");
+    expect(typescriptTag.style.transform).toBe("translateY(-1px)");
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("TypeScript");
+
+    fireEvent.pointerLeave(typescriptTag, { pointerType: "mouse" });
+    expect(container.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("selects a technology on click and shows one matching status pill", () => {
+    const { container, getByRole } = render(
+      <IconFolder
+        title="Frontend"
+        tags={["React", "TypeScript"]}
+        icons={[
+          { src: image, label: "React" },
+          { src: image, label: "TypeScript" },
+        ]}
+      />,
+    );
+    const reactButton = getByRole("button", { name: "React" });
+    const typescriptButton = getByRole("button", { name: "TypeScript" });
+
+    fireEvent.click(reactButton);
+    expect(reactButton.getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelectorAll('[role="status"]')).toHaveLength(1);
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("React");
+
+    fireEvent.click(typescriptButton);
+    expect(reactButton.getAttribute("aria-pressed")).toBe("false");
+    expect(typescriptButton.getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelector('[role="status"]')?.textContent).toBe("TypeScript");
+
+    fireEvent.click(typescriptButton);
+    expect(container.querySelector('[role="status"]')).toBeNull();
   });
 
   it("moves and blinks the smiley's eyes as the pointer moves", async () => {

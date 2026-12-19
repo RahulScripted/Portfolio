@@ -10,14 +10,30 @@ export default function Story() {
   const edu = educationEntries[0];
   const job = careerEntries[0];
   const cards = [
-    { color: "var(--ca-pink-soft)", rotate: -1.5, title: "Where it started", body: `${edu.degree} at ${edu.institution} (${edu.dateRange}), finishing with a ${edu.highlights[0]} CGPA. Gold medals in long jump and volleyball along the way.` },
-    { color: "var(--ca-yellow-soft)", rotate: 1.2, title: "Where I am now", body: `${job.role} at ${job.company} since June 2025, building fintech products used by 25K+ active customers across web and mobile.` },
-    { color: "var(--ca-cyan)", rotate: -1, title: "What's next", body: `${contact.availability}, open to relocation, and looking for a team that cares about the details.` },
+    {
+      color: "var(--ca-pink-soft)",
+      rotate: -1.5,
+      title: "Where it started",
+      body: `Completed ${edu.degree} at ${edu.institution} (${edu.dateRange}) with ${edu.highlights[0]}. I also earned gold medals in long jump and volleyball.`,
+    },
+    {
+      color: "var(--ca-yellow-soft)",
+      rotate: 1.2,
+      title: "Where I am now",
+      body: `${job.role} at ${job.company}, building web and mobile fintech products used by 25K+ customers.`,
+    },
+    {
+      color: "var(--ca-cyan)",
+      rotate: -1,
+      title: "What's next",
+      body: `${contact.availability} and relocation across India. I'm looking for a team where I can take ownership and keep growing.`,
+    },
   ];
   return (
     <section id="story" className="pt-24">
       <Label color="var(--ca-pink)">Story</Label>
       <div className={cn(BOX, "mt-5 border-ca-pink")}>
+        <p className="ca-hand mb-6 text-2xl">Every good build starts somewhere.</p>
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>

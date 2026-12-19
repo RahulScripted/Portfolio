@@ -7,8 +7,8 @@ import { ASSISTANTS } from "./data/assistants";
 
 export default function AskAI() {
   return (
-    <section className="py-14 sm:py-[76px] px-3 sm:px-5">
-      <div className="max-w-[1380px] mx-auto">
+    <section className="py-14 sm:py-[76px]">
+      <div className="site-container">
         <SectionHeader
           eyebrow="Second Opinion"
           title="Still Have Doubts? Ask AI"
