@@ -19,21 +19,21 @@ const mix = (pct: number) =>
   `color-mix(in oklab, var(--foreground) ${pct}%, transparent)`
 
 const TOKENS = {
-  "--foreground": "oklch(0.145 0 0)",
-  "--card": "oklch(1 0 0)",
-  "--secondary": "oklch(0.97 0 0)",
-  "--border": "oklch(0.922 0 0)",
-  "--muted-foreground": "oklch(0.48 0 0)",
-  "--ring": "oklch(0.708 0 0)",
+  "--foreground": "var(--ca-ink)",
+  "--card": "var(--ca-surface)",
+  "--secondary": "color-mix(in oklab, var(--ca-yellow-soft) 40%, var(--ca-surface))",
+  "--border": "var(--ca-chrome)",
+  "--muted-foreground": "var(--ca-gray)",
+  "--ring": "var(--ca-blue)",
 } as React.CSSProperties
 const THEME = {
   ink: "var(--foreground)",
   chipBg: "var(--secondary)",
   chipBorder: "var(--border)",
   chipInk: "var(--muted-foreground)",
-  back: `linear-gradient(180deg, ${mix(4)}, ${mix(1)} 60%)`,
-  backEdge: mix(8),
-  front: `linear-gradient(160deg, ${mix(6)}, ${mix(2)} 55%), var(--card)`,
+  back: "linear-gradient(180deg, var(--ca-mint), color-mix(in oklab, var(--ca-mint) 35%, var(--ca-surface)) 65%)",
+  backEdge: mix(22),
+  front: "linear-gradient(160deg, color-mix(in oklab, var(--ca-yellow-soft) 26%, var(--card)), var(--card) 62%)",
   frontEdge: [mix(30), mix(10), mix(0)],
   glow: mix(10),
   pillBg: "var(--card)",
@@ -59,7 +59,7 @@ function useShape(ref: React.RefObject<HTMLDivElement | null>, make: (w: number,
   })
   React.useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || typeof ResizeObserver === "undefined") return
     const ro = new ResizeObserver(() => setD(makeRef.current(el.offsetWidth, el.offsetHeight)))
     ro.observe(el)
     return () => ro.disconnect()
@@ -88,6 +88,7 @@ export function IconFolder(props: IconFolderProps) {
   const backRef = React.useRef<HTMLDivElement>(null)
 
   const [shown, setShown] = React.useState(false)
+  const [containerWidth, setContainerWidth] = React.useState(420)
   const [open, setOpen] = React.useState(false)
   const [hover, setHover] = React.useState(false)
   const [hi, setHi] = React.useState<number | null>(null)
@@ -96,9 +97,19 @@ export function IconFolder(props: IconFolderProps) {
   React.useEffect(() => {
     const el = rootRef.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.3 })
+    const measure = () => setContainerWidth(el.getBoundingClientRect().width)
+    measure()
+    window.addEventListener("resize", measure, { passive: true })
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure)
+    resizeObserver?.observe(el)
+
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.15 })
     io.observe(el)
-    return () => io.disconnect()
+    return () => {
+      window.removeEventListener("resize", measure)
+      resizeObserver?.disconnect()
+      io.disconnect()
+    }
   }, [])
 
   const frontD = useShape(frontRef, (w, h) => pathL(w, h, 24, 24, Math.round(w * 0.42), 46))
@@ -106,6 +117,7 @@ export function IconFolder(props: IconFolderProps) {
 
   const n = icons.length
   const rs = n > 1 ? 25 / (n - 1) : 0
+  const fanSpread = n > 1 ? Math.min(spread, Math.max(0, (containerWidth - 101) / ((n - 1) * 1.15))) : 0
   const wide = open || hover
   const lift = wide
   const ease = "cubic-bezier(.2,.8,.2,1)"
@@ -134,8 +146,8 @@ export function IconFolder(props: IconFolderProps) {
       style={{
         ...TOKENS,
         color: t.ink,
-        fontFamily: "'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-        letterSpacing: "-0.05em",
+        fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+        letterSpacing: "-0.02em",
         outlineColor: t.focus,
         zIndex: lift ? 2 : undefined,
         opacity: shown || reduced ? 1 : 0,
@@ -161,7 +173,7 @@ export function IconFolder(props: IconFolderProps) {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {icons.map((icon, i) => {
           const k = i - (n - 1) / 2
-          const gap = wide ? spread * 1.15 : spread
+          const gap = wide ? fanSpread * 1.15 : fanSpread
           const y = k * k * 9 - (wide ? 4 : 0)
           const rot = k * rs * (wide ? 1.2 : 1)
           return (
@@ -174,7 +186,7 @@ export function IconFolder(props: IconFolderProps) {
                 transform:
                   shown || reduced
                     ? `translate3d(${k * gap}px, ${y}px, 0) rotate(${rot}deg)`
-                    : `translate3d(${k * spread * 0.6}px, 80px, 0)`,
+                    : `translate3d(${k * fanSpread * 0.6}px, 80px, 0)`,
                 transition: reduced ? "none" : `transform ${wide ? 0.6 : 0.9}s ${ease}, opacity .5s`,
                 transitionDelay: reduced ? "0s" : wide ? `${i * 0.04}s` : `${0.35 + i * 0.08}s`,
               }}
@@ -190,8 +202,7 @@ export function IconFolder(props: IconFolderProps) {
                       : hi !== null
                       ? "scale(.96)"
                       : "none",
-                  filter: hi !== null && hi !== i ? "saturate(.75) brightness(.85)" : "none",
-                  transition: reduced ? "none" : `transform .45s ${ease}, filter .3s ease`,
+                  transition: reduced ? "none" : `transform .45s ${ease}`,
                 }}
               >
                 <Tile icon={icon} ring={t.tileRing} shadow={t.tileShadow} />
@@ -245,8 +256,8 @@ export function IconFolder(props: IconFolderProps) {
               className="h-6 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs leading-5 backdrop-blur-[7px]"
               style={{
                 background: t.chipBg,
-                borderColor: hi !== null && icons[hi]?.label === tag ? t.focus : t.chipBorder,
-                color: hi !== null && icons[hi]?.label === tag ? t.ink : t.chipInk,
+                borderColor: t.chipBorder,
+                color: t.chipInk,
                 transition: "border-color .25s ease, color .25s ease",
               }}
             >

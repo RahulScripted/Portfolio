@@ -26,20 +26,22 @@ export default function Polaroid({
   priority,
 }: Props) {
   return (
-    // overflow-visible so the tapes can poke above the top edge.
+    // overflow-visible so the tapes can poke above the top edge without clipping.
     <figure
       className={cn("relative overflow-visible", className)}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
-      {/* Left tape: centred on top-left corner, tilted left */}
+      {/* Left tape: inline style positions it on the top-left corner */}
       <Tape
         color={tapes[0]}
-        className="absolute left-[20%] top-0 z-10 w-14 -translate-y-1/2 -rotate-[35deg]"
+        className="absolute z-10 -rotate-[38deg]"
+        style={{ left: "-16px", top: "-12px" }}
       />
-      {/* Right tape: centred on top-right corner, tilted right */}
+      {/* Right tape: inline style positions it on the top-right corner */}
       <Tape
         color={tapes[1]}
-        className="absolute right-[20%] top-0 z-10 w-14 -translate-y-1/2 rotate-[35deg]"
+        className="absolute z-10 rotate-[38deg]"
+        style={{ right: "-16px", top: "-12px" }}
       />
       <div
         className={cn(

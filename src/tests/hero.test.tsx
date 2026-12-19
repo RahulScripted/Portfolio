@@ -25,4 +25,15 @@ describe("hero", () => {
     expect(lens).not.toBeNull();
     expect(lens?.parentElement?.querySelector("h2")).not.toBeNull();
   });
+  it("animates the eye accent and flower without transforming their inline icons", () => {
+    const { container } = render(<Hero />);
+    const icons = container.querySelectorAll("h1 svg");
+    const animatedGroups = container.querySelectorAll("h1 svg > .ca-spin-slow");
+    expect(icons).toHaveLength(2);
+    expect(animatedGroups).toHaveLength(2);
+    expect(icons[0].classList.contains("ca-spin-slow")).toBe(false);
+    expect(icons[1].classList.contains("ca-spin-slow")).toBe(false);
+    expect(animatedGroups[0].querySelector("circle")).not.toBeNull();
+    expect(animatedGroups[1].querySelectorAll("ellipse")).toHaveLength(6);
+  });
 });

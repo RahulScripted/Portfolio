@@ -39,7 +39,7 @@ type Props = {
 
 export default function StatCard({ num, label, value, icon, iconAlt, sub, subIcon, subIcon2, icon2Alt, stars, accent = false }: Props) {
   return (
-    <div className="relative border border-ca-chrome bg-ca-chrome/40 flex flex-col p-3 sm:p-4 min-h-[130px] sm:min-h-[150px]">
+    <div className="ca-paper-card relative flex min-h-[130px] flex-col p-3 sm:min-h-[150px] sm:p-4">
       <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 -rotate-2 border border-ca-ink/10 bg-ca-chrome/80" />
 
       <div className="absolute top-0 left-0"><CORNER /></div>

@@ -33,7 +33,7 @@ export default function PlatformCard({ icon, name, code, stats = [], easy, mediu
   ];
 
   return (
-    <div className="relative bg-ca-chrome/40 p-4 flex flex-col h-full">
+    <div className="ca-paper-card relative flex h-full flex-col p-4">
       <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ca-ink/10 bg-ca-chrome/80" />
 
       <div className="flex items-center justify-between mb-3">

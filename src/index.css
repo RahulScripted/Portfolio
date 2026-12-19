@@ -61,6 +61,11 @@
   .section-rule {
     @apply h-[3px] w-full bg-ca-ink;
   }
+  .ca-paper-card {
+    border: 1px solid color-mix(in oklab, var(--ca-ink) 16%, var(--ca-chrome));
+    background-color: var(--ca-surface);
+    box-shadow: 4px 4px 0 color-mix(in oklab, var(--ca-ink) 12%, transparent);
+  }
   .section-h2 {
     font-family: var(--font-handjet), "Arial Black", sans-serif;
     @apply font-extrabold uppercase leading-[0.95] text-ca-ink;
@@ -98,7 +103,6 @@
   border-radius: 255px 15px 225px / 15px 225px 15px 255px;
 }
 .ca-tape-strip {
-  position: relative;
   opacity: 0.8;
   filter: drop-shadow(0 1.5px 1px #19151038);
 }
@@ -116,6 +120,8 @@
   animation: ca-blink 4.4s ease-in-out infinite;
 }
 .ca-spin-slow {
+  transform-box: view-box;
+  transform-origin: center;
   animation: ca-spin 9s linear infinite;
 }
 @keyframes ca-blink {
