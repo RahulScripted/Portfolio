@@ -15,7 +15,7 @@ export default function OverviewGrid({ leetcode, github, codechef }: Props) {
   const totalSolved = (leetcode?.total ?? 0) + (codechef?.solved ?? 0);
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5 sm:gap-3 mb-8">
+    <div className="mb-8 grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-4 md:gap-3">
       <StatCard
         num="01"
         label="Problems Solved"

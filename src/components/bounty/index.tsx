@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import useStatsData from "./hooks/useStatsData";
 import SectionHeader from "@/utilities/SectionHeader";
+import Reveal from "@/utilities/Reveal";
 import OverviewGrid from "./components/OverviewGrid";
 import PlatformCard from "./components/PlatformCard";
 import TechMastery from "./components/TechMastery";
@@ -24,7 +25,7 @@ const NO_DAYS: GithubDay[] = [];
 
 function OverviewSkeleton() {
   return (
-    <SkeletonGroup label="Loading stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+    <SkeletonGroup label="Loading stats" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
       {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-20 rounded-none" />)}
     </SkeletonGroup>
   );
@@ -49,8 +50,8 @@ export default function Bounty() {
   const currentStreak = live ?? kept;
 
   return (
-    <section className="py-14 sm:py-[76px] px-3 sm:px-5" aria-label="Coding stats dashboard">
-      <div className="max-w-[1380px] mx-auto" aria-live="polite" aria-atomic="false">
+    <section className="ca-grid px-3 py-14 sm:px-5 sm:py-[76px]" aria-label="Coding stats dashboard">
+      <div className="mx-auto max-w-[1380px]" aria-live="polite" aria-atomic="false">
 
         <SectionHeader
           eyebrow="Bounty Board"
@@ -58,17 +59,19 @@ export default function Bounty() {
           aside="Live stats — refreshed every hour"
         />
 
-        <p className="mb-8 font-mono text-[13px] text-ca-gray">
-          A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
-        </p>
+        <Reveal>
+          <p className="mb-8 font-mono text-[13px] leading-relaxed text-ca-gray">
+            A live dashboard of coding activity across LeetCode, GitHub and CodeChef.
+          </p>
 
-        {loading ? <OverviewSkeleton /> : (
-          <OverviewGrid leetcode={leetcode} github={github} codechef={codechef} />
-        )}
+          {loading ? <OverviewSkeleton /> : (
+            <OverviewGrid leetcode={leetcode} github={github} codechef={codechef} />
+          )}
+        </Reveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 items-stretch">
+        <Reveal delay={0.08} className="mb-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
 
-          <div className="relative bg-ca-chrome/40 p-4 flex flex-col">
+          <div className="ca-paper-card relative flex flex-col p-4">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ca-ink/10 bg-ca-chrome/80" />
             <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-ca-gray mb-2">Skill Radar</div>
             <RadarChart data={RADAR_DATA} overallLabel={RADAR_OVERALL} />
@@ -103,11 +106,11 @@ export default function Bounty() {
               { label: "Total",    value: leetcode?.total },
             ]}
           />
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
+        <Reveal delay={0.12} className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
 
-          <div className="relative lg:col-span-2 bg-ca-chrome/40 p-2.5 sm:p-4">
+          <div className="ca-paper-card relative p-2.5 sm:p-4 lg:col-span-2">
             <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ca-ink/10 bg-ca-chrome/80" />
             <div className="flex items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
@@ -182,7 +185,7 @@ export default function Bounty() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <div className="relative bg-ca-chrome/40 p-4">
+            <div className="ca-paper-card relative p-4">
               <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 -rotate-2 border border-ca-ink/10 bg-ca-chrome/80" />
               <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-ca-gray mb-3">GitHub Stats</div>
               <div className="grid grid-cols-2 gap-2">
@@ -208,7 +211,7 @@ export default function Bounty() {
             </div>
             <TechMastery />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

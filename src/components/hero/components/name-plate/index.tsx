@@ -24,6 +24,13 @@ export default function NamePlate() {
         <SideNotes />
         <DragLens bounds={box} />
       </div>
+      <motion.p
+        {...rise(0.6, 8, 0.6)}
+        className="ca-mono mt-5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-ca-ink/70 sm:text-xs"
+      >
+        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ca-blue" />
+        Open to new opportunities
+      </motion.p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:hidden">
         <motion.span {...drop(0.7, -5)} className={`${MOBILE_NOTE} bg-ca-yellow`}>{ROLE}</motion.span>
         <motion.span {...drop(0.85, 4)} className={`${MOBILE_NOTE} bg-ca-mint`}>{CITY}</motion.span>

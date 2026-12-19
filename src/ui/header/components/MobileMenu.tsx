@@ -5,7 +5,7 @@ import { NAV, isActive } from "../data/nav";
 const ITEMS = [...NAV, { href: "/contact", label: "Contact" }];
 export default function MobileMenu({ pathname }: { pathname: string }) {
   return (
-    <nav id="mobile-menu" aria-label="Mobile" className="border-b border-ca-ink/10 bg-ca-surface px-4 pb-5 pt-2 md:hidden">
+    <nav id="mobile-menu" aria-label="Mobile" className="border-b border-ca-ink/10 bg-ca-surface px-4 pb-5 pt-2 xl:hidden">
       {ITEMS.map(({ href, label }) => (
         <Link
           key={href}
