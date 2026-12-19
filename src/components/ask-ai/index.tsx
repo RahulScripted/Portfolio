@@ -7,8 +7,8 @@ import { ASSISTANTS } from "./data/assistants";
 
 export default function AskAI() {
   return (
-    <section className="py-14 sm:py-[76px] px-3 sm:px-5">
-      <div className="max-w-[1380px] mx-auto">
+    <section className="py-14 sm:py-[76px]">
+      <div className="site-container">
         <SectionHeader
           eyebrow="Second Opinion"
           title="Still Have Doubts? Ask AI"
@@ -33,6 +33,7 @@ export default function AskAI() {
               <Image
                 src={art}
                 alt=""
+                priority
                 sizes="(min-width: 600px) 260px, 200px"
                 className="mx-auto h-[300px] w-auto object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03] sm:h-[380px]"
               />

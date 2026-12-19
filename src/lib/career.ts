@@ -1,7 +1,7 @@
 import type { CareerEntry } from "@/types/content";
 export const careerEntries: CareerEntry[] = [
   {
-    dateRange: "Jun 2025 — Present",
+    dateRange: "June 2025 — Present",
     role: "Junior Software Engineer",
     company: "Mintifi",
     companyUrl: "https://mintifi.com/",
@@ -9,12 +9,12 @@ export const careerEntries: CareerEntry[] = [
     type: "Full-time",
     description: "",
     contributions: [
-      "Developed responsive, accessible interfaces for customer-facing fintech applications serving 25K+ active customers, collaborating with product, design, backend, and finance teams to deliver scalable customer and loan-management workflows.",
-      "Improved dashboard performance by approximately 30% through React rendering optimization, code splitting, and lazy loading. Increased Lighthouse Performance score from 70 to 91, with Best Practices and SEO scores reaching 100.",
-      "Built the React Native application frontend from scratch using Expo and React Navigation, implementing onboarding, loan management, and repayment workflows. Integrated Redux Toolkit and TanStack Query for state management and launched the application on Android and iOS in March 2026.",
-      "Developed 4 configurable loan-offer modules enabling finance teams to modify eligibility rules without code deployments. Integrated Paytm and PayU payment gateways to support loan repayment workflows across web and mobile applications.",
-      "Modernized a legacy React 15 transaction portal by migrating frontend workflows to Next.js and TypeScript. Implemented reusable UI states, QR-based invoice scanning, TOTP authentication, and RBAC-protected workflows. Executed VAPT remediation and reduced manual data-entry errors by approximately 40%.",
+      "Built responsive, accessible fintech interfaces used by 25K+ customers, collaborating across product, design, backend, and finance.",
+      "Improved dashboard performance by about 30% with React rendering optimization, code splitting, and lazy loading; Lighthouse Performance rose from 70 to 91, with Best Practices and SEO at 100.",
+      "Built a React Native app with Expo and React Navigation from scratch, delivering onboarding, loan, and repayment flows for its March 2026 iOS and Android launch.",
+      "Created four configurable loan-offer modules and integrated Paytm and PayU repayments across web and mobile.",
+      "Modernized a React 15 transaction portal with Next.js and TypeScript, adding reusable UI states, QR invoice scanning, TOTP, and RBAC. Contributed to VAPT remediation and reduced manual data-entry errors by about 40%.",
     ],
-    stack: ["React", "React Native", "Expo", "TypeScript", "Tailwind CSS", "Ant Design", "TanStack Query", "Redux Toolkit", "Jest", "Forgejo", "Jira"],
+    stack: ["React", "Next.js", "TypeScript", "React Native", "Expo", "React Navigation", "Redux Toolkit", "TanStack Query", "Jest", "Playwright"],
   },
 ];

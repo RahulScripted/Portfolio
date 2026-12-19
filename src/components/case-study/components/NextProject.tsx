@@ -5,7 +5,7 @@ import { IconArrowUR } from "@/utilities/Icons";
 import Reveal from "@/utilities/Reveal";
 export default function NextProject({ study, index }: { study: CaseStudy; index: number }) {
   return (
-    <Reveal className="mx-auto mt-24 max-w-[1265px] px-4 text-center sm:px-[80px]">
+    <Reveal className="site-container mt-24 text-center">
       <p className="ca-hand text-2xl">more projects</p>
       <Link href={`/case-studies/${study.id}`} className="group mt-4 inline-block">
         <span className="ca-mono text-xs font-bold uppercase tracking-[0.2em] text-ca-ink/60">Project {pad(index + 1)}</span>

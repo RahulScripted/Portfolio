@@ -1,14 +1,14 @@
-import { caseStudies } from "@/lib/caseStudies";
-import Reveal from "@/utilities/Reveal";
+import { featuredProjects } from "./data/projects";
 import Folder from "./components/Folder";
+import StackingCard from "@/components/ui/stacking-card";
 export default function ProjectFolders() {
   return (
-    <div className="mx-auto w-full max-w-[1265px] px-4 sm:px-0">
-      {caseStudies.map((study, i) => (
-        <Reveal key={study.id} y={40} className="relative">
-          <Folder study={study} index={i} />
-        </Reveal>
-      ))}
+    <div className="site-container overflow-x-clip">
+      <StackingCard className="project-stacking-card">
+        {featuredProjects.map((project, index) => (
+          <Folder key={project.id} project={project} index={index} />
+        ))}
+      </StackingCard>
     </div>
   );
 }

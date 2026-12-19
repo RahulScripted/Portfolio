@@ -53,6 +53,17 @@
   }
 }
 @layer components {
+  .site-container {
+    width: 100%;
+    max-width: 1380px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+  }
+  @media (min-width: 1280px) {
+    .site-container--about {
+      padding-left: calc(clamp(1rem, 2vw, 2rem) + 118px + 24px);
+    }
+  }
   /* Used by SectionHeader (Technology, Ask AI, Bounty): same hand eyebrow + display title as the rest of the site. */
   .section-eyebrow {
     font-family: var(--font-hand), "Segoe Print", cursive;
@@ -106,7 +117,7 @@
   opacity: 0.8;
   filter: drop-shadow(0 1.5px 1px #19151038);
 }
-.ca-tape-strip::before {
+.ca-tape-strip__surface::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -114,6 +125,29 @@
 }
 .ca-torn {
   clip-path: polygon(0 8%, 3% 0, 7% 9%, 12% 1%, 17% 8%, 23% 0, 29% 7%, 35% 1%, 42% 9%, 49% 0, 56% 8%, 63% 1%, 70% 9%, 77% 0, 84% 8%, 91% 1%, 96% 7%, 100% 0, 99% 40%, 100% 62%, 98% 100%, 93% 91%, 87% 100%, 80% 92%, 73% 100%, 66% 91%, 59% 100%, 52% 92%, 45% 100%, 38% 91%, 31% 100%, 24% 92%, 17% 100%, 10% 91%, 4% 100%, 0 92%, 1% 62%, 0 40%);
+}
+.project-stacking-card .project-folder-card {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.tech-folder-status-label {
+  animation: tech-folder-status-in 180ms ease-out both;
+}
+@keyframes tech-folder-status-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 639px) {
+  .project-stacking-card .project-folder-tab {
+    width: min(80%, 300px) !important;
+    margin-inline: auto !important;
+  }
 }
 .ca-blink {
   transform-origin: 50%;
@@ -154,6 +188,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ca-splash { display: none; }
   .ca-blink, .ca-spin-slow { animation: none; }
+  .tech-folder-status-label { animation: none; }
 }
 /* Book-call card: its theme variables mapped onto the site palette. */
 .book-call-theme {

@@ -19,7 +19,7 @@ export function SkeletonGroup({ className, label = "Loading…", children, ...pr
 }
 export function SectionSkeleton({ className }: { className?: string }) {
   return (
-    <SkeletonGroup label="Loading" className={cn("mx-auto flex w-full max-w-[1380px] flex-col gap-4 px-3 py-14 sm:px-5", className)}>
+    <SkeletonGroup label="Loading" className={cn("site-container flex w-full flex-col gap-4 py-14", className)}>
       <Skeleton className="h-3 w-24 rounded-none" />
       <Skeleton className="h-9 w-2/3 max-w-[520px] rounded-none" />
       <Skeleton className="h-3 w-full max-w-[640px] rounded-none" />

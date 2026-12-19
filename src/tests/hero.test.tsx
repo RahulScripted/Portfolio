@@ -19,11 +19,13 @@ describe("hero", () => {
     );
     expect(container.textContent?.toLowerCase()).toContain("open to new opportunities");
   });
-  it("has a draggable lens beside the name box", () => {
+  it("renders the drag lens hidden over the name box until hovered", () => {
     const { container } = render(<Hero />);
-    const lens = container.querySelector(".cursor-grab");
+    const lens = container.querySelector<HTMLElement>(".drag-lens");
     expect(lens).not.toBeNull();
+    expect(lens?.style.opacity).toBe("0");
     expect(lens?.parentElement?.querySelector("h2")).not.toBeNull();
+    expect(lens?.querySelectorAll(".bg-ca-ink")).toHaveLength(4);
   });
   it("animates the eye accent and flower without transforming their inline icons", () => {
     const { container } = render(<Hero />);

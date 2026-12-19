@@ -50,8 +50,8 @@ export default function Bounty() {
   const currentStreak = live ?? kept;
 
   return (
-    <section className="ca-grid px-3 py-14 sm:px-5 sm:py-[76px]" aria-label="Coding stats dashboard">
-      <div className="mx-auto max-w-[1380px]" aria-live="polite" aria-atomic="false">
+    <section className="ca-grid py-14 sm:py-[76px]" aria-label="Coding stats dashboard">
+      <div className="site-container" aria-live="polite" aria-atomic="false">
 
         <SectionHeader
           eyebrow="Bounty Board"

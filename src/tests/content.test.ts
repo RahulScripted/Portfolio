@@ -24,4 +24,14 @@ describe("site content", () => {
   it("every tech folder shows at least one logo", () => {
     for (const { title, tools } of TECH_CATEGORIES) expect(folderIcons(tools).length, title).toBeGreaterThan(0);
   });
+  it("uses the requested technology groups", () => {
+    expect(TECH_CATEGORIES.map(({ title }) => title)).toEqual([
+      "Frontend Engineering",
+      "Mobile Development",
+      "State Management & Data",
+      "Motion & Visual Design",
+      "Testing & Quality",
+      "Engineering Practices",
+    ]);
+  });
 });

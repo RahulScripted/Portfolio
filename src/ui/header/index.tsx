@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { IconHeart } from "@/utilities/Icons";
@@ -22,20 +23,35 @@ export default function Header() {
             <Logo />
           </Link>
           <nav aria-label="Primary" className="hidden items-stretch xl:flex">
-            {NAV.map(({ href, label, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={isActive(pathname, href) ? "page" : undefined}
-                className={cn(
-                  "ca-mono flex items-center gap-2.5 px-5 text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors",
-                  isActive(pathname, href) ? "bg-ca-yellow" : "hover:bg-ca-yellow-soft/60",
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {label}
-              </Link>
-            ))}
+            {NAV.map(({ href, label, Icon }) => {
+              const active = isActive(pathname, href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "ca-mono relative isolate flex items-center px-5 text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors duration-200",
+                    !active && "hover:bg-ca-yellow-soft/60",
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="primary-nav-active"
+                      data-nav-indicator=""
+                      aria-hidden="true"
+                      initial={false}
+                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      className="absolute inset-0 z-0 bg-ca-yellow"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    {label}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
         </div>
         <div className="flex items-center gap-3 py-2">
@@ -47,7 +63,7 @@ export default function Header() {
               href="/contact"
               className="ca-mono hidden items-center gap-2.5 border-2 border-ca-ink bg-ca-surface px-5 py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors hover:bg-ca-yellow xl:flex"
             >
-              <IconHeart className="h-4 w-4" />
+              <IconHeart className="h-[18px] w-[18px] shrink-0" />
               Contact
             </Link>
           )}

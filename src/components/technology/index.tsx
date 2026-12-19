@@ -7,19 +7,18 @@ export default function Technology() {
   return (
     <section
       id="stack"
-      className="ca-grid scroll-mt-20 overflow-x-hidden px-3 py-14 sm:px-5 sm:py-[76px]"
+      className="ca-grid scroll-mt-20 overflow-x-hidden py-14 sm:py-[76px]"
     >
-      <div className="max-w-[1380px] mx-auto">
+      <div className="site-container site-container--about">
         <SectionHeader
-          eyebrow="Evidence Board"
-          title="The Engineering Stack"
-          aside="Tools used to design, build, debug and ship production software."
+          eyebrow="Toolkit"
+          title="Technologies & Tools"
+          aside="The tools I use to turn ideas into working products."
         />
         <Reveal>
           <p className="max-w-4xl font-mono text-[13px] leading-relaxed text-ca-gray">
-            Frontend engineer working across React.js, Next.js, React Native and TypeScript, with Redux Toolkit and
-            TanStack Query for state, REST API integration, Jest and Playwright testing, Node.js and MongoDB on the
-            backend, and AI-assisted development with OpenAI Codex, Claude, Kiro and Amazon Q.
+            React, Next.js, TypeScript, and React Native are at the center of my work, backed by thoughtful state and
+            data management, accessible design, performance tuning, and quality-focused testing.
           </p>
         </Reveal>
         <Reveal delay={0.08} className="grid w-full grid-cols-1 place-items-center gap-8 pt-16 sm:grid-cols-2 lg:grid-cols-3">
