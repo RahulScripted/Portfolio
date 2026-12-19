@@ -30,10 +30,13 @@ export default function Folder({ study, index }: { study: CaseStudy; index: numb
           </Link>
         </div>
         <div className="relative md:pl-4">
-          <Tape color={c.tape} className="absolute -left-2 -top-4 z-10 w-24 -rotate-6" />
-          <Tape color={c.tape} className="absolute -right-2 -top-4 z-10 w-24 rotate-6" />
-          <div className="aspect-[16/10] border-4 border-[#f4f4f2] bg-[#f4f4f2]">
-            <Cover image={study.image} title={study.shortTitle} caption={study.category} />
+          {/* Tapes sit on the top edge of the preview border — overflow-visible on the parent keeps them from clipping */}
+          <div className="relative overflow-visible">
+            <Tape color={c.tape} className="absolute -top-3 left-[15%] z-10 w-20 -translate-y-1/2 -rotate-[10deg]" />
+            <Tape color={c.tape} className="absolute -top-3 right-[15%] z-10 w-20 -translate-y-1/2 rotate-[10deg]" />
+            <div className="aspect-[16/10] border-4 border-[#f4f4f2] bg-[#f4f4f2]">
+              <Cover image={study.image} title={study.shortTitle} caption={study.category} />
+            </div>
           </div>
         </div>
       </div>

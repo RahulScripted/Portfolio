@@ -33,6 +33,7 @@ export default function AskAI() {
               <Image
                 src={art}
                 alt=""
+                priority
                 sizes="(min-width: 600px) 260px, 200px"
                 className="mx-auto h-[300px] w-auto object-contain p-4 transition-transform duration-300 group-hover:scale-[1.03] sm:h-[380px]"
               />

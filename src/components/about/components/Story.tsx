@@ -21,8 +21,8 @@ export default function Story() {
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.1}>
-              <div className="relative h-full px-5 py-6 shadow-[2px_3px_8px_rgba(25,21,16,0.15)]" style={{ background: c.color, transform: `rotate(${c.rotate}deg)` }}>
-                <Tape color="#fffb" className="absolute -top-3 left-6 -rotate-[8deg]" />
+              <div className="relative h-full overflow-visible px-5 py-6 shadow-[2px_3px_8px_rgba(25,21,16,0.15)]" style={{ background: c.color, transform: `rotate(${c.rotate}deg)` }}>
+                <Tape color="#fffb" className="absolute left-[20%] top-0 w-14 -translate-y-1/2 -rotate-[8deg]" />
                 <h3 className="font-sans text-xl font-semibold">{c.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ca-ink/80">{c.body}</p>
               </div>
