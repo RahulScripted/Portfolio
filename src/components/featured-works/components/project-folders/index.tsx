@@ -1,17 +1,25 @@
 import { caseStudies } from "@/lib/caseStudies";
-import Reveal from "@/utilities/Reveal";
 import Folder from "./components/Folder";
+import ScrollStack, { ScrollStackItem } from "./components/ScrollStack";
 export default function ProjectFolders() {
   return (
-    // overflow-hidden prevents the stacked tabs from creating a scrollbar while they overlap
-    <div className="mx-auto w-full max-w-[1265px] overflow-hidden px-4 sm:px-0">
-      {caseStudies.map((study, i) => (
-        // Reveal must wrap the positioning div, not be the positioning div, so the
-        // negative margin-top stacking still takes effect inside normal document flow.
-        <Reveal key={study.id} y={40}>
-          <Folder study={study} index={i} />
-        </Reveal>
-      ))}
+    <div className="mx-auto w-full max-w-[1265px] overflow-x-clip px-4 sm:px-0">
+      <ScrollStack
+        className="project-scroll-stack"
+        itemDistance={130}
+        itemStackDistance={24}
+        stackPosition="15%"
+        itemScale={0.05}
+        baseScale={0.85}
+        dimAmount={0.08}
+        holdDistance={200}
+      >
+        {caseStudies.map((study, index) => (
+          <ScrollStackItem key={study.id} itemClassName="project-folder-card">
+            <Folder study={study} index={index} />
+          </ScrollStackItem>
+        ))}
+      </ScrollStack>
     </div>
   );
 }

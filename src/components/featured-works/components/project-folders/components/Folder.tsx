@@ -9,7 +9,7 @@ export default function Folder({ study, index }: { study: CaseStudy; index: numb
   const c = FOLDER_COLORS[index % FOLDER_COLORS.length];
   const first = index === 0;
   return (
-    <div className="relative" style={{ marginTop: first ? 0 : -72, zIndex: index + 1 }}>
+    <div className="relative">
       <div
         className={
           first

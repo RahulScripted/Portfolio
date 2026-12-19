@@ -106,7 +106,7 @@
   opacity: 0.8;
   filter: drop-shadow(0 1.5px 1px #19151038);
 }
-.ca-tape-strip::before {
+.ca-tape-strip__surface::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -114,6 +114,48 @@
 }
 .ca-torn {
   clip-path: polygon(0 8%, 3% 0, 7% 9%, 12% 1%, 17% 8%, 23% 0, 29% 7%, 35% 1%, 42% 9%, 49% 0, 56% 8%, 63% 1%, 70% 9%, 77% 0, 84% 8%, 91% 1%, 96% 7%, 100% 0, 99% 40%, 100% 62%, 98% 100%, 93% 91%, 87% 100%, 80% 92%, 73% 100%, 66% 91%, 59% 100%, 52% 92%, 45% 100%, 38% 91%, 31% 100%, 24% 92%, 17% 100%, 10% 91%, 4% 100%, 0 92%, 1% 62%, 0 40%);
+}
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+.scroll-stack__inner {
+  position: relative;
+  padding-inline: clamp(1rem, 6%, 5rem);
+}
+.scroll-stack__slot {
+  position: sticky;
+}
+.scroll-stack__end {
+  pointer-events: none;
+}
+.scroll-stack-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20rem;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+}
+.project-scroll-stack .scroll-stack__inner {
+  padding-inline: 0;
+}
+.project-scroll-stack .project-folder-card {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
 }
 .ca-blink {
   transform-origin: 50%;

@@ -11,6 +11,11 @@ describe("header", () => {
     const current = screen.getByRole("navigation", { name: "Primary" }).querySelectorAll('[aria-current="page"]');
     expect([...current].map((a) => a.textContent)).toEqual(["Case Study"]);
   });
+  it("shows the RG mark in the home link", () => {
+    render(<Header />);
+    const homeLink = screen.getByRole("link", { name: "Rahul Goswami" });
+    expect(homeLink.querySelector("svg text")?.textContent).toBe("RG");
+  });
   it("opens the mobile menu", async () => {
     vi.mocked(usePathname).mockReturnValue("/");
     render(<Header />);

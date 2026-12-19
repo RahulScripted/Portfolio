@@ -25,10 +25,12 @@ export default function CaseStudy({ index }: { index: number }) {
         </div>
       </div>
       <Reveal className="relative mx-auto mt-10 max-w-[1265px] px-4 sm:px-[80px]">
-        <Tape color="rgba(255,255,255,0.8)" className="absolute -left-2 -top-3 z-10 w-24 -rotate-[4deg]" />
-        <Tape color="rgba(255,255,255,0.8)" className="absolute -right-2 -top-3 z-10 w-24 rotate-[4deg]" />
-        <div className="aspect-[16/9] border-[4px] border-ca-ink">
-          <Cover image={s.image} title={s.shortTitle} caption={s.category} sizes="(min-width: 1265px) 1105px, 100vw" />
+        <div className="relative">
+          <Tape color="rgba(255,255,255,0.8)" className="absolute left-[15%] top-0 z-10 w-24 -translate-y-1/2 -rotate-[4deg]" />
+          <Tape color="rgba(255,255,255,0.8)" className="absolute right-[15%] top-0 z-10 w-24 -translate-y-1/2 rotate-[4deg]" />
+          <div className="aspect-[16/9] border-[4px] border-ca-ink">
+            <Cover image={s.image} title={s.shortTitle} caption={s.category} sizes="(min-width: 1265px) 1105px, 100vw" />
+          </div>
         </div>
       </Reveal>
       <Challenge study={s} />
