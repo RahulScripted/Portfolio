@@ -8,7 +8,7 @@ import ContributionSkyline, { buildGrid, computeStats, dayMs } from "./graphs/Co
 import RadarChart from "./graphs/RadarChart";
 import EmptyState from "@components/shared/EmptyState";
 import FluidDropdown from "@components/shared/FluidDropdown";
-import Skeleton from "@components/shared/Skeleton";
+import Skeleton, { SkeletonGroup } from "@components/shared/Skeleton";
 import { RADAR_DATA, RADAR_OVERALL, LANG_ICONS } from "@types/bounty";
 
 import leetcodeSvg  from "@assets/svgs/leetcode.svg";
@@ -17,9 +17,9 @@ import codechefSvg  from "@assets/svgs/codechef-light.svg";
 
 function OverviewSkeleton() {
   return (
-    <div role="status" aria-label="Loading stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+    <SkeletonGroup label="Loading stats" className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
       {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-20" />)}
-    </div>
+    </SkeletonGroup>
   );
 }
 
@@ -133,13 +133,13 @@ export default function Bounty() {
             </div>
             <div className="mt-4">
               {loading || githubLoading ? (
-                <div role="status" aria-label="Loading contributions" className="flex min-h-[340px] flex-col gap-3">
+                <SkeletonGroup label="Loading contributions" className="flex min-h-[340px] flex-col gap-3">
                   <Skeleton className="h-4 w-48" />
                   <Skeleton className="flex-1" />
                   <div className="grid grid-cols-4 gap-2">
                     {[...Array(4)].map((_, i) => <Skeleton key={i} className="h-12" />)}
                   </div>
-                </div>
+                </SkeletonGroup>
               ) : days.length > 0 ? (
                 <ContributionSkyline
                   data={days}

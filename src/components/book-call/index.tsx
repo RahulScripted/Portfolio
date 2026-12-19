@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuChevronLeft } from "react-icons/lu";
+import { Skeleton, SkeletonGroup } from "@/components/ui/gooseui-skeleton";
 import { IllosBookingCard, SLOT_GRID, type BookingContact } from "./BookingCard";
 
-const SK = "bg-[color-mix(in_oklab,var(--foreground)_7%,transparent)]";
 
 const CAL_USER = "rahul-goswami-wqevmv";
 const CAL_EVENT = "30min";
@@ -112,55 +112,55 @@ export default function BookCall() {
                 .
               </p>
             ) : (
-              <div aria-label="Loading open times" className="grid w-full animate-pulse gap-2 self-stretch text-left md:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
+              <SkeletonGroup label="Loading open times" className="grid w-full gap-2 self-stretch text-left md:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)]">
                 <div className="flex flex-col">
-                  <div className={`aspect-[11/8] rounded-[14px] ${SK}`} />
+                  <Skeleton className="aspect-[11/8] rounded-[14px]" />
                   <div className="flex flex-col gap-4 px-3 pt-5 pb-3 md:px-4">
-                    <div className={`h-6 w-1/2 rounded ${SK}`} />
+                    <Skeleton className="h-6 w-1/2 rounded" />
                     <div className="flex flex-col gap-2">
                       {["w-full", "w-full", "w-11/12", "w-full", "w-5/6", "w-2/3"].map((w, i) => (
-                        <div key={i} className={`h-3.5 rounded ${w} ${SK}`} />
+                        <Skeleton key={i} className={`h-3.5 rounded ${w}`} />
                       ))}
                     </div>
                     <div className="flex gap-2">
-                      <div className={`h-8 w-20 rounded-full ${SK}`} />
-                      <div className={`h-8 w-28 rounded-full ${SK}`} />
+                      <Skeleton className="h-8 w-20 rounded-full" />
+                      <Skeleton className="h-8 w-28 rounded-full" />
                     </div>
-                    <div className={`mt-2 h-12 w-[240px] max-w-[80%] self-end rounded ${SK}`} />
+                    <Skeleton className="mt-2 h-12 w-[240px] max-w-[80%] self-end rounded" />
                   </div>
                 </div>
                 <div className="flex flex-col gap-5 px-3 pt-4 pb-1 md:px-4 md:pt-5">
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between">
-                      <div className={`h-5 w-28 rounded ${SK}`} />
+                      <Skeleton className="h-5 w-28 rounded" />
                       <div className="flex gap-1">
-                        {[0, 1, 2].map((i) => <div key={i} className={`size-10 rounded-[10px] ${SK}`} />)}
+                        {[0, 1, 2].map((i) => <Skeleton key={i} className="size-10 rounded-[10px]" />)}
                       </div>
                     </div>
                     <div className="grid grid-cols-7 gap-1">
-                      {Array.from({ length: 7 }, (_, i) => <div key={i} className={`h-14 rounded-[10px] ${SK}`} />)}
+                      {Array.from({ length: 7 }, (_, i) => <Skeleton key={i} className="h-14 rounded-[10px]" />)}
                     </div>
                   </div>
                   <div className="flex flex-col gap-3">
-                    <div className={`h-5 w-40 rounded ${SK}`} />
+                    <Skeleton className="h-5 w-40 rounded" />
                     <div className={SLOT_GRID}>
-                      {Array.from({ length: 16 }, (_, i) => <div key={i} className={`h-10 rounded-[10px] ${SK}`} />)}
+                      {Array.from({ length: 16 }, (_, i) => <Skeleton key={i} className="h-10 rounded-[10px]" />)}
                     </div>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {[0, 1].map((i) => (
                       <div key={i} className="flex flex-col gap-1.5">
-                        <div className={`h-4 w-24 rounded ${SK}`} />
-                        <div className={`h-10 rounded-[10px] ${SK}`} />
+                        <Skeleton className="h-4 w-24 rounded" />
+                        <Skeleton className="h-10 rounded-[10px]" />
                       </div>
                     ))}
                   </div>
                   <div className="mt-auto flex flex-col items-center gap-2.5 pb-2">
-                    <div className={`h-10 w-full rounded-[10px] ${SK}`} />
-                    <div className={`h-4 w-48 rounded ${SK}`} />
+                    <Skeleton className="h-10 w-full rounded-[10px]" />
+                    <Skeleton className="h-4 w-48 rounded" />
                   </div>
                 </div>
-              </div>
+              </SkeletonGroup>
             )}
           </div>
         )}

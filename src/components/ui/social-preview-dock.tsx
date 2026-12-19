@@ -1,5 +1,6 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/gooseui-skeleton";
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -174,20 +175,20 @@ function GithubCard({ profile, live, pending }: { profile: SocialProfile; live: 
       : `${live.total.toLocaleString()} contributions in the last year`;
 
   return (
-    <div className={cn(CARD, "w-[420px] p-4")}>
+    <div className={cn(CARD, "skeleton-on-dark w-[420px] p-4")}>
       <div className="flex items-center gap-3">
         {profile.avatar && <img src={profile.avatar} alt="" className="size-9 shrink-0 rounded-full object-cover" />}
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{profile.username}</p>
           {pending ? (
-            <div aria-hidden="true" className="mt-1 h-3 w-48 animate-pulse rounded bg-white/10" />
+            <Skeleton aria-hidden="true" className="mt-1 h-3 w-48 rounded" />
           ) : (
             <p className="truncate text-xs text-muted-foreground">{caption}</p>
           )}
         </div>
       </div>
       {pending ? (
-        <div role="status" aria-label="Loading contributions" className="mt-3 h-[92px] animate-pulse rounded-md bg-white/10" />
+        <Skeleton role="status" aria-label="Loading contributions" className="mt-3 h-[92px] rounded-md" />
       ) : (
         <ContributionHeatmap days={days} label={caption} />
       )}
