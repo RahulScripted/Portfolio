@@ -18,7 +18,7 @@ export default function NamePlate() {
       <div ref={box} className="relative mt-5">
         <motion.div initial={{ opacity: 0, scale: 0.55 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 160, damping: 16, delay: T0 + 0.15 }}>
           <div className="ca-doodle-box relative inline-block border-[3px] border-ca-orange px-5 py-1 sm:px-10 sm:py-2">
-            <h1 className="ca-display inline-block whitespace-nowrap text-[clamp(56px,13vw,170px)] leading-[0.95] tracking-tight">{NAME}</h1>
+            <h2 className="ca-display inline-block whitespace-nowrap text-[clamp(56px,13vw,170px)] leading-[0.95] tracking-tight">{NAME}</h2>
           </div>
         </motion.div>
         <SideNotes />

@@ -5,23 +5,24 @@ import Preloader from "@/ui/preloader";
 describe("hero", () => {
   it("shows the name, role and city", () => {
     render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Rahul Goswami");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("I build");
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Rahul Goswami");
     expect(screen.getAllByText("Frontend Engineer").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Mumbai").length).toBeGreaterThan(0);
   });
-  it("no longer says 'open to new opportunities' in the hero or preloader", () => {
+  it("shows availability and keeps the preloader separate", () => {
     const { container } = render(
       <>
         <Preloader />
         <Hero />
       </>,
     );
-    expect(container.textContent?.toLowerCase()).not.toContain("opportunit");
+    expect(container.textContent?.toLowerCase()).toContain("open to new opportunities");
   });
-  it("has a draggable lens that covers the whole name box", () => {
+  it("has a draggable lens beside the name box", () => {
     const { container } = render(<Hero />);
     const lens = container.querySelector(".cursor-grab");
     expect(lens).not.toBeNull();
-    expect(lens?.parentElement?.querySelector("h1")).not.toBeNull();
+    expect(lens?.parentElement?.querySelector("h2")).not.toBeNull();
   });
 });

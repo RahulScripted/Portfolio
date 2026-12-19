@@ -4,7 +4,7 @@ import { rise } from "../lib/motion";
 const ICON = "mx-1 inline-block h-[0.95em] w-[0.95em] -translate-y-[0.06em] align-middle";
 export default function Tagline() {
   return (
-    <motion.h2 className="mt-16 max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:mt-20 lg:text-6xl" {...rise(0.5)}>
+    <motion.h1 className="mt-16 max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:mt-20 lg:text-6xl" {...rise(0.5)}>
       I build{" "}
       <svg viewBox="0 0 48 48" className={ICON} aria-hidden="true">
         <circle cx="24" cy="24" r="22" fill="#16b06a" stroke="#191510" strokeWidth="3" />
@@ -19,6 +19,6 @@ export default function Tagline() {
         ))}
         <circle cx="24" cy="24" r="5" fill="#191510" />
       </svg>
-    </motion.h2>
+    </motion.h1>
   );
 }

@@ -1,4 +1,6 @@
-import { MASCOT } from "../data/mascot"
+import mascotSvg from "@/asset/svgs/mascot-flower.svg"
+// Loaded as text (see turbopack.rules in next.config.ts); paths are pulled out of it by id below.
+const MASCOT: string = mascotSvg
 function rng(seed: number) {
   let a = seed >>> 0
   return () => {
