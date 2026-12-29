@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { IconArrowUR } from "@/utilities/Icons";
 import Reveal from "@/utilities/Reveal";
-import Smiley from "@/utilities/Smiley";
 import Tape from "@/utilities/Tape";
 import BoostNote from "./components/BoostNote";
+import SmileyLens from "./components/SmileyLens";
 export default function LetsTalk() {
   return (
     <section className="relative px-4 pb-32 pt-20 text-center">
       <Reveal className="flex flex-col items-center">
-        <Smiley className="h-48 w-48 drop-shadow-[0_8px_24px_rgba(255,77,141,0.3)]" />
+        <SmileyLens />
         <h2 className="ca-display -mt-2 text-[clamp(64px,12vw,170px)] leading-[0.95]">Let&apos;s talk</h2>
         <p className="ca-hand mx-auto mt-4 max-w-md text-[clamp(22px,2.4vw,30px)] leading-snug text-ca-ink/80">
           Got a role, a project, or just want to geek out over frontend? Send a message.

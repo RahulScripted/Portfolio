@@ -2,7 +2,7 @@ import type { CaseStudy } from "@/types/content";
 import { METRIC_COLORS } from "../data/notes";
 import Block from "./Block";
 export default function Results({ study }: { study: CaseStudy }) {
-  const { result, learn } = study.sections;
+  const { result } = study.sections;
   return (
     <Block title="the results">
       <p>{result.description}</p>
@@ -19,9 +19,6 @@ export default function Results({ study }: { study: CaseStudy }) {
           </div>
         ))}
       </div>
-      <p className="pt-2">
-        <b className="text-ca-ink">{learn.title}.</b> {learn.description}
-      </p>
     </Block>
   );
 }
