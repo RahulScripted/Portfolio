@@ -1,19 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { featuredProjects } from "@/components/featured-works/components/project-folders/data/projects";
 import { caseStudies } from "@/lib/caseStudies";
-import { CARDS } from "@/components/playground/data/cards";
 import Cover from "@/utilities/Cover";
+
 describe("images", () => {
-  it("every playground card has a real image and alt text", () => {
-    for (const c of CARDS) {
-      expect(c.src).toBeTruthy();
-      expect(c.alt.length).toBeGreaterThan(5);
+  it("every featured project and case study has a real image", () => {
+    for (const p of featuredProjects) {
+      expect(p.image).toBeTruthy();
+    }
+    for (const s of caseStudies) {
+      expect(s.image).toBeTruthy();
     }
   });
-  it("case studies without a screenshot get a lettered cover, never 'Add your image'", () => {
-    const study = caseStudies.find((c) => !c.image)!;
-    const { container } = render(<Cover title={study.shortTitle} caption={study.category} />);
-    expect(screen.getByRole("img", { name: `${study.shortTitle} cover` })).toBeTruthy();
+
+  it("Cover renders a lettered fallback when no image is given", () => {
+    const { container } = render(<Cover title="Demo" caption="Category" />);
+    expect(screen.getByRole("img", { name: "Demo cover" })).toBeTruthy();
     expect(container.textContent).not.toMatch(/add your image/i);
   });
 });

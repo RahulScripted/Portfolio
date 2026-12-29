@@ -9,6 +9,7 @@ import CookieConsent from "@/components/cookie-consent";
 import Preloader from "@/ui/preloader";
 import SmoothScroll from "@/ui/smooth-scroll";
 import MotionProvider from "@/ui/motion-provider";
+import PageTransitionLoader from "@/utilities/LightsaberLoader";
 import "@/index.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: DEFAULT_TITLE,
   description: DEFAULT_DESC,
   authors: [{ name: "Rahul Goswami" }],
-  keywords: ["Rahul Goswami", "Frontend Engineer", "React Developer", "TypeScript", "Next.js", "React Native", "Fintech", "Mumbai"],
+  keywords: ["Rahul Goswami", "Software Engineer", "React Developer", "TypeScript", "Next.js", "React Native", "Fintech", "Mumbai"],
   icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
   manifest: "/manifest.json",
   alternates: { canonical: "/" },
@@ -41,10 +42,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" className={`${inter.variable} ${dmMono.variable} ${handjet.variable} ${hand.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <MotionProvider>
           <Preloader />
+          <PageTransitionLoader />
           <SmoothScroll />
           {children}
           <CookieConsent />

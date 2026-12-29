@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/utilities/Skeleton";
 import Tape from "@/utilities/Tape";
 
 type Props = {
@@ -25,6 +29,7 @@ export default function Polaroid({
   sizes = "270px",
   priority,
 }: Props) {
+  const [loaded, setLoaded] = useState(false);
   return (
     // overflow-visible so the tapes can poke above the top edge without clipping.
     <figure
@@ -55,6 +60,7 @@ export default function Polaroid({
             wide ? "aspect-[16/10]" : "aspect-[4/5]",
           )}
         >
+          {!loaded && <Skeleton className="absolute inset-0 h-full w-full rounded-none" />}
           <Image
             src={src}
             alt={alt}
@@ -62,9 +68,12 @@ export default function Polaroid({
             sizes={sizes}
             placeholder="blur"
             priority={priority}
-            className={
-              wide ? "object-cover object-left-top" : "object-cover object-top"
-            }
+            onLoad={() => setLoaded(true)}
+            className={cn(
+              "transition-opacity duration-500",
+              wide ? "object-contain object-center" : "object-cover object-top",
+              loaded ? "opacity-100" : "opacity-0",
+            )}
             draggable={false}
           />
         </div>

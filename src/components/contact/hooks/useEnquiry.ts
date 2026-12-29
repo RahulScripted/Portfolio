@@ -13,13 +13,26 @@ export function useEnquiry() {
   const [touched, setTouched] = useState(false);
   const nameOk = isName(name);
   const emailOk = isEmail(email);
-  const send = async (e: FormEvent) => {
-    e.preventDefault();
+  const submit = async () => {
     setTouched(true);
     // Honeypot: bots fill the hidden field, people don't.
-    if (!nameOk || !emailOk || trap) return;
+    if (!nameOk || !emailOk || trap) {
+      throw new Error("Please enter a valid name and email.");
+    }
     setStatus("sending");
-    setStatus((await sendEnquiry({ name, email, message })) ? "ok" : "err");
+    const ok = await sendEnquiry({ name, email, message });
+    if (!ok) {
+      setStatus("err");
+      throw new Error("Delivery failed");
+    }
   };
-  return { step, setStep, message, setMessage, name, setName, email, setEmail, trap, setTrap, status, touched, nameOk, emailOk, send };
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      await submit();
+    } catch {
+      // handled by status state / FoldSend retry UI
+    }
+  };
+  return { step, setStep, message, setMessage, name, setName, email, setEmail, trap, setTrap, status, setStatus, touched, nameOk, emailOk, send, submit };
 }

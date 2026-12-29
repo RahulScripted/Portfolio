@@ -16,11 +16,11 @@ function StackingCardItem({ index, count, progress, children }: StackingCardItem
 
   return (
     <div
-      className="stacking-card__slot sticky top-[72px] flex h-[calc(100svh-72px)] items-center justify-center"
+      className="stacking-card__slot sticky top-[72px] flex h-[calc(100svh-72px)] items-center justify-center max-md:!static max-md:!h-auto max-md:py-6"
       style={{ zIndex: index + 1 }}
     >
       <motion.div
-        className="project-folder-card relative w-full origin-top"
+        className="project-folder-card relative w-full origin-top max-md:!top-0 max-md:!transform-none"
         style={{ scale, top: `calc(-5vh + ${index * 25}px)` }}
       >
         {children}

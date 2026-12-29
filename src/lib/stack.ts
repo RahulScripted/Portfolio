@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import figma from "@/asset/svgs/tech-stack/design/figma.svg";
+import css3 from "@/asset/svgs/css3.svg";
 import gsap from "@/asset/svgs/tech-stack/frontend/gsap.svg";
 import framer from "@/asset/svgs/tech-stack/design/framer-light.svg";
 import react from "@/asset/svgs/tech-stack/frontend/react.svg";
@@ -35,6 +36,7 @@ export const TOOL_ICONS: Record<string, StaticImageData> = {
   TypeScript: typescript,
   "JavaScript (ES6+)": javascript,
   "Tailwind CSS": tailwind,
+  CSS3: css3,
   "React Native": reactnative,
   Expo: expo,
   "React Navigation": reactnavigation,
@@ -42,10 +44,12 @@ export const TOOL_ICONS: Record<string, StaticImageData> = {
   "TanStack Query": tanstack,
   "React Hooks": react,
   Postman: postman,
+  "REST APIs": postman,
   Jest: jest,
   Playwright: playwright,
   "OpenAI Codex": openai,
   Claude: claude,
+  "LLM Integration": claude,
   Kiro: kiro,
   "Amazon Q": aws,
   "Node.js": nodejs,
@@ -54,15 +58,45 @@ export const TOOL_ICONS: Record<string, StaticImageData> = {
   MySQL: mysql,
   Git: git,
   GitHub: github,
+  "GitHub Actions": github,
 };
 
 export const TECH_CATEGORIES: { no: string; title: string; tools: string[] }[] = [
-  { no: "01", title: "Frontend Engineering", tools: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design", "Accessibility"] },
-  { no: "02", title: "Mobile Development", tools: ["React Native", "Expo", "React Navigation"] },
-  { no: "03", title: "State Management & Data", tools: ["Redux Toolkit", "TanStack Query", "REST APIs", "GraphQL", "React Hooks", "Context API"] },
-  { no: "04", title: "Motion & Visual Design", tools: ["Figma", "GSAP", "Framer Motion", "Responsive Design", "Accessibility"] },
-  { no: "05", title: "Testing & Quality", tools: ["Jest", "React Testing Library", "Playwright", "Unit Testing", "Integration Testing"] },
-  { no: "06", title: "Engineering Practices", tools: ["Reusable Component Architecture", "Performance Optimization", "Semantic HTML", "Cross-browser Compatibility", "Authentication & RBAC", "Git", "GitHub"] },
+  {
+    no: "01",
+    title: "Frontend Development",
+    tools: ["React.js", "Next.js", "React Native", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Tailwind CSS"],
+  },
+  {
+    no: "02",
+    title: "State Management & UI",
+    tools: ["Redux Toolkit", "TanStack Query", "React Hooks", "Context API", "Recharts", "Responsive Design"],
+  },
+  {
+    no: "03",
+    title: "Real-Time & API Integration",
+    tools: ["WebSockets", "REST APIs", "JSON", "Authentication", "JWT", "RBAC", "Error Handling"],
+  },
+  {
+    no: "04",
+    title: "Backend & Databases",
+    tools: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "MySQL", "Redis"],
+  },
+  {
+    no: "05",
+    title: "Testing & Quality",
+    tools: ["Playwright", "Jest", "Vitest", "React Testing Library", "Unit Testing", "Integration Testing", "E2E Testing"],
+  },
+  {
+    no: "06",
+    title: "DevOps & Tools",
+    tools: ["Docker", "Git", "GitHub Actions", "Postman", "Figma", "CI/CD", "Agile/Scrum", "PWA"],
+  },
+  {
+    no: "07",
+    title: "Security & AI Integration",
+    tools: ["AES-256-GCM", "TOTP", "API Security", "Gemini API", "LLM Integration", "AI Guardrails"],
+  },
 ];
 
 export const folderIcons = (tools: string[]) =>

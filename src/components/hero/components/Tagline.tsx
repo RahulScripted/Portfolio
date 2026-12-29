@@ -9,7 +9,7 @@ export default function Tagline() {
     // h1 so "I build… interfaces" is the page's main heading.
     // The name ("Rahul Goswami") is an h2 inside NamePlate.
     <motion.h1
-      className="mt-16 max-w-3xl text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:mt-20 lg:text-6xl"
+      className="mt-12 max-w-3xl text-3xl font-semibold leading-[1.18] tracking-tight sm:mt-16 sm:text-5xl sm:leading-[1.15] lg:mt-20 lg:text-6xl"
       {...rise(0.5)}
     >
       I build{" "}

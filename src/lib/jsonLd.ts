@@ -13,7 +13,7 @@ export const JSON_LD = [
     alumniOf: { "@type": "EducationalOrganization", name: "Bankura Unnayani Institute of Engineering" },
     address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: "Maharashtra", addressCountry: "IN" },
     email: contact.email,
-    knowsAbout: ["Frontend Development", "React.js", "Next.js", "React Native", "TypeScript", "JavaScript", "Tailwind CSS", "Redux Toolkit", "TanStack Query", "Jest", "Playwright", "Node.js", "Express.js", "MongoDB", "MySQL", "GSAP", "Framer Motion", "Accessibility", "Fintech"],
+    knowsAbout: ["softwareDevelopment", "React.js", "Next.js", "React Native", "TypeScript", "JavaScript", "Tailwind CSS", "Redux Toolkit", "TanStack Query", "Jest", "Playwright", "Node.js", "Express.js", "MongoDB", "MySQL", "GSAP", "Framer Motion", "Accessibility", "Fintech"],
   },
   {
     "@context": "https://schema.org",

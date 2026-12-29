@@ -1,12 +1,29 @@
+"use client";
+
+import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/utilities/Skeleton";
 type Props = { image?: StaticImageData; title: string; caption?: string; className?: string; sizes?: string };
-// A project screenshot, or a lettered cover when there is no screenshot to show.
+// A project screenshot with a skeleton shimmer until loaded, or a lettered cover when there is no screenshot to show.
 export default function Cover({ image, title, caption, className, sizes = "(min-width: 768px) 50vw, 100vw" }: Props) {
+  const [loaded, setLoaded] = useState(false);
   if (image) {
     return (
       <div className={cn("relative h-full w-full overflow-hidden", className)}>
-        <Image src={image} alt={`${title} screenshot`} fill sizes={sizes} placeholder="blur" className="object-cover object-left-top" />
+        {!loaded && <Skeleton className="absolute inset-0 h-full w-full rounded-none" />}
+        <Image
+          src={image}
+          alt={`${title} screenshot`}
+          fill
+          sizes={sizes}
+          placeholder="blur"
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            "object-contain object-center transition-opacity duration-500",
+            loaded ? "opacity-100" : "opacity-0",
+          )}
+        />
       </div>
     );
   }

@@ -61,9 +61,9 @@ describe("visual consistency", () => {
     expect(container.querySelector(".ca-tape-strip")?.classList.contains("-left-3")).toBe(true);
     expect(container.querySelectorAll(".ca-tape-strip")[1].classList.contains("-right-3")).toBe(true);
     expect(container.textContent).toContain("Imagify");
-    expect(container.textContent).toContain("SortLab");
+    expect(container.textContent).toContain("Krikbuzz");
     expect(container.textContent).toContain("Hearthly");
-    expect(container.textContent).toContain("Kinara & Leher");
+    expect(container.textContent).toContain("Kinara & Lehar");
     expect(container.textContent).not.toContain("Template Manager");
     expect(Array.from(projectLinks, (link) => link.getAttribute("href"))).toEqual(featuredProjects.map(({ href }) => href));
     expect(projectLinks[2].target).toBe("_blank");

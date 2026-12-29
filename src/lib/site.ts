@@ -1,7 +1,7 @@
 import type { Contact } from "@/types/content";
 export const ORIGIN = "https://rahul-goswami-1002.vercel.app";
 export const NAME = "Rahul Goswami";
-export const ROLE = "Frontend Engineer";
+export const ROLE = "Software Engineer";
 export const CITY = "Mumbai";
 export const contact: Contact = {
   email: "goswami.rahul1002@gmail.com",
