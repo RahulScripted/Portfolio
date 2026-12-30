@@ -27,7 +27,7 @@ export default function Preloader() {
   if (!show) return null;
 
   return (
-    <div className="ca-splash ca-grid pointer-events-none fixed inset-0 z-[80] grid place-items-center" role="status" aria-label="Loading">
+    <div className="ca-splash pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-ca-surface" role="status" aria-label="Loading">
       <span className={`ca-splash-b1 ${BUBBLE}`} aria-hidden="true">
         <TypedText {...FIRST} />
       </span>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { caseStudies } from "@/lib/caseStudies";
 import Reveal from "@/utilities/Reveal";
 import Tape from "@/utilities/Tape";
@@ -23,7 +24,18 @@ export default function CaseStudy({ index }: { index: number }) {
   const nextIndex = (index + 1) % caseStudies.length;
   const Diagram = DIAGRAMS[s.id];
   return (
-    <article className="ca-grid relative pb-32 pt-16">
+    <article className="ca-grid relative pb-32 pt-10">
+      <div className="site-container mb-8">
+        <Link
+          href="/case-studies"
+          className="ca-mono group inline-flex items-center gap-2 border-2 border-ca-ink bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ca-ink shadow-[3px_3px_0_#191510] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0"
+        >
+          <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-1">
+            ←
+          </span>
+          Back to Case Studies
+        </Link>
+      </div>
       <div className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
         <Reveal>
           <h1 className="ca-display text-[clamp(38px,10vw,120px)] leading-[0.95] break-words">{s.title}</h1>

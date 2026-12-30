@@ -18,7 +18,7 @@ export default function Footer() {
     <footer className="ca-grid relative">
       <div className="px-4 pb-10 pt-16 sm:px-8 lg:px-20">
         <InteractiveWordmark text={NAME} className="mb-12" />
-        <div className="flex flex-col justify-between gap-10 overflow-x-clip md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
             <p className="ca-mono inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.2em]">
               <span className="h-3 w-3 rounded-full bg-ca-blue" />

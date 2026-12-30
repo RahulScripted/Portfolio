@@ -2,30 +2,45 @@ import AboutMe from "@/components/about-me";
 import FeaturedWorks from "@/components/featured-works";
 import Hero from "@/components/hero";
 import LetsTalk from "@/components/lets-talk";
-import CurvedLoop from "@/components/ui/curved-loop";
+import TextLoop from "@/components/ui/text-loop";
+import ProcessStepper from "@/components/ui/process-stepper-line-art";
 export default function HomePage() {
   return (
     <>
       <Hero />
       <AboutMe />
       <section aria-label="Skills marquee" className="ca-grid overflow-hidden py-4">
-        <CurvedLoop
-          marqueeText="DISCOVER · DESIGN · DEVELOP · DEPLOY"
+        <TextLoop
+          text="DISCOVER · DESIGN · DEVELOP · DEPLOY"
           shape="wave"
-          curveAmount={110}
-          speed={1.8}
-          fontSize={72}
+          speed={90}
+          direction="forward"
+          separator="✦"
+          curviness={90}
+          tilt={0}
+          fontSize={46}
           fontWeight={800}
-          separator="·"
-          separatorColor="var(--ca-blue)"
-          color="var(--ca-ink)"
-          className="ca-display"
-          scrollBoost={0.35}
+          letterSpacing={2}
+          uppercase
+          ribbon
+          ribbonColor="#2b57d6"
+          ribbonWidth={86}
+          edgeFade={0}
+          cross={false}
+          crossAngle={16}
+          draggable={false}
+          scrollBoost={0}
+          outline={false}
           pauseOnHover
-          edgeFade={0.18}
         />
       </section>
       <FeaturedWorks />
+      <ProcessStepper
+        eyebrow="The Process"
+        heading="Behind Every Great Build"
+        stepLength={60}
+        drawSpeed={1}
+      />
       <LetsTalk />
     </>
   );

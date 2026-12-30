@@ -7,8 +7,8 @@ export default function StudyCard({ study, index }: { study: CaseStudy; index: n
   return (
     <Link href={`/case-studies/${study.id}`} className="group block" aria-label={`See ${study.title}`}>
       <div className="relative">
-        <div className="h-[62px] w-[170px] bg-[#e3d9c5]" style={{ clipPath: TAB }}>
-          <span className="ml-9 mt-5 block h-3 w-3 rounded-full bg-ca-ink" />
+        <div className="flex h-[62px] w-[170px] items-center bg-[#e3d9c5] pl-9" style={{ clipPath: TAB }}>
+          <span className="block h-3 w-3 rounded-full bg-ca-ink" />
         </div>
         <div className="bg-[#e3d9c5] p-5 transition-transform duration-300 group-hover:-translate-y-1">
           <div className="aspect-[16/10]">
