@@ -23,17 +23,19 @@ export default function Folder({ project, index }: { project: FeaturedProject; i
       <div
         className={
           first
-            ? "project-folder-tab ca-mono flex h-12 w-[clamp(180px,55%,300px)] items-center whitespace-nowrap pl-5 text-xs font-bold uppercase tracking-[0.18em] sm:h-16 sm:w-[clamp(220px,24%,300px)] sm:pl-8 sm:text-sm sm:tracking-[0.22em] max-md:!ml-0"
-            : "project-folder-tab ca-mono flex h-12 w-[clamp(180px,55%,300px)] items-center justify-center whitespace-nowrap text-xs font-bold uppercase tracking-[0.18em] sm:h-16 sm:w-[clamp(180px,24%,300px)] sm:text-sm sm:tracking-[0.22em] max-md:!ml-0"
+            ? "project-folder-tab ca-mono flex h-12 w-[clamp(190px,58%,320px)] items-center gap-2.5 whitespace-nowrap pl-5 text-sm font-bold uppercase leading-none tracking-[0.18em] sm:h-16 sm:w-[clamp(240px,26%,320px)] sm:pl-8 sm:text-base sm:tracking-[0.2em] max-md:!ml-0"
+            : "project-folder-tab ca-mono flex h-12 w-[clamp(190px,58%,320px)] items-center justify-center gap-2.5 whitespace-nowrap text-sm font-bold uppercase leading-none tracking-[0.18em] sm:h-16 sm:w-[clamp(210px,26%,320px)] sm:text-base sm:tracking-[0.2em] max-md:!ml-0"
         }
         style={{ background: c.bg, color: c.fg, clipPath: first ? TAB_FIRST : TAB_OTHER, marginLeft: `${tabOffset}%` }}
       >
-        ✦&nbsp;&nbsp;Project {pad(index + 1)}
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5C12.9 7.8 16.2 11.1 22.5 12C16.2 12.9 12.9 16.2 12 22.5C11.1 16.2 7.8 12.9 1.5 12C7.8 11.1 11.1 7.8 12 1.5Z" />
+        </svg>
+        <span className="leading-none">Project {pad(index + 1)}</span>
       </div>
       <div className="relative grid min-h-[384px] gap-8 px-5 pb-12 pt-10 sm:px-8 md:grid-cols-2 md:gap-0 md:px-14 md:pb-24 md:pt-14" style={{ background: c.bg, color: c.fg }}>
         <div className="flex flex-col items-start md:pr-8">
-          <div className="mb-4 flex items-center gap-3 sm:mb-5">
-            <span className="block h-2.5 w-2.5 rounded-full sm:h-3 sm:w-3" style={{ background: c.fg }} aria-hidden="true" />
+          <div className="mb-4 sm:mb-5">
             <span className="ca-mono text-[11px] font-bold uppercase tracking-[0.16em] opacity-80 sm:text-xs sm:tracking-[0.2em]">{project.category}</span>
           </div>
           <h3 className="font-sans text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">{project.shortTitle}</h3>

@@ -716,7 +716,7 @@ export default function ContributionSkyline({
   const showRow = showStats && !(is3d && corners);
   const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
   const levelNames = ["No " + plural, "Light", "Moderate", "Heavy", "Heaviest"];
-  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"];
+  const hints = ["Hover a day for details | arrow keys to explore", "Drag to orbit | double-click to reset"];
   const hint = hints[is3d && orbit ? 1 : 0];
 
   return (

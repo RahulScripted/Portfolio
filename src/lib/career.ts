@@ -1,13 +1,14 @@
 import type { CareerEntry } from "@/types/content";
 export const careerEntries: CareerEntry[] = [
   {
-    dateRange: "June 2025 — Present",
-    role: "Junior Software Engineer",
+    dateRange: "June 2025 – Present",
+    role: "Software Engineer (Frontend)",
     company: "Mintifi",
     companyUrl: "https://mintifi.com/",
     location: "Mumbai, India",
     type: "Full-time",
-    description: "",
+    description:
+      "Owning frontend architecture and product delivery across React, Next.js, and React Native platforms serving 25K+ fintech customers.",
     contributions: [
       "Built responsive, accessible fintech interfaces used by 25K+ customers, collaborating across product, design, backend, and finance.",
       "Improved dashboard performance by about 30% with React rendering optimization, code splitting, and lazy loading; Lighthouse Performance rose from 70 to 91, with Best Practices and SEO at 100.",
