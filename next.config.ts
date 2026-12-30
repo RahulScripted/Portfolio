@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 // Content-Security-Policy is set per request in src/proxy.ts (it carries a fresh nonce).
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.BUILD_STANDALONE === "1" && { output: "standalone" }),
   // The 404 mascot is read as SVG text so its paths can be redrawn on the scribble canvas.
   turbopack: { rules: { "**/mascot-flower.svg": { type: "raw" } } },
   async redirects() {
