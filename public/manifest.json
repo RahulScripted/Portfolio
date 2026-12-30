@@ -4,8 +4,8 @@
   "description": "Software Engineer at Mintifi building production fintech products. Specializing in React, TypeScript, and product engineering.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F5DC",
-  "theme_color": "#1a1a1a",
+  "background_color": "#FDFDFB",
+  "theme_color": "#FDFDFB",
   "orientation": "portrait-primary",
   "icons": [
     {

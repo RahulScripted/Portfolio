@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@/components/ui/gooseui-skeleton";
+import { Skeleton } from "@/utilities/Skeleton";
 import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -343,11 +343,11 @@ function LinkedinCard({ profile, colors }: { profile: SocialProfile; colors: str
         <img
           src={profile.avatar}
           alt=""
-          className="relative z-10 -mt-7 size-14 rounded-full border-4 border-card object-cover"
+          className="relative z-10 -mt-7 size-14 rounded-full border-4 border-ca-surface object-cover"
         />
-        <p className="mt-2 text-sm font-medium">{profile.name}</p>
+        <p className="mt-2 text-sm font-medium text-ca-ink">{profile.name}</p>
         <div className="mt-2 flex items-end justify-between gap-3">
-          <p className="text-xs leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-ca-gray">
             {profile.headline}
             {profile.headline && profile.location && <br />}
             {profile.location}
@@ -358,7 +358,7 @@ function LinkedinCard({ profile, colors }: { profile: SocialProfile; colors: str
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={-1}
-              className="shrink-0 rounded-full bg-primary px-4 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              className="shrink-0 rounded-full bg-ca-ink px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
             >
               Connect
             </a>
@@ -391,7 +391,7 @@ function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={copy}
       data-copied={copied ? "" : undefined}
-      className="group relative flex items-center justify-center rounded-2xl bg-foreground px-4 py-2 text-sm font-medium text-[var(--background)] outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95"
+      className="group relative flex items-center justify-center rounded-2xl bg-ca-ink px-4 py-2 text-sm font-medium text-white outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ca-ink focus-visible:ring-offset-2 active:scale-95"
     >
 
       <span className="transition-all duration-500 group-data-[copied]:opacity-0 group-data-[copied]:blur-[2px]">
@@ -494,7 +494,7 @@ export function SocialPreviewDock({
 
       <div
         style={{ pointerEvents: visible ? "auto" : "none" }}
-        className="absolute bottom-full left-0 z-20 pb-3 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.14))_drop-shadow(0_2px_6px_rgb(0_0_0/0.08))]"
+        className="absolute bottom-full left-0 z-50 pb-3 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.16))_drop-shadow(0_2px_6px_rgb(0_0_0/0.08))]"
       >
         <motion.div
           ref={panelRef}
@@ -507,7 +507,7 @@ export function SocialPreviewDock({
             height: appearing ? { duration: 0 } : SPRING_SIZE,
           }}
           style={{ willChange: "transform, width, height, opacity" }}
-          className="relative overflow-hidden rounded-2xl border border-border bg-card text-card-foreground"
+          className="relative overflow-hidden rounded-2xl border-2 border-ca-ink/20 bg-ca-surface text-ca-ink shadow-[4px_4px_0_var(--ca-ink)]"
         >
           <AnimatePresence initial={false}>
             {active && (
@@ -541,7 +541,7 @@ export function SocialPreviewDock({
             aria-label={item.label}
             onMouseEnter={() => setActive({ index: i, id: item.id })}
             onFocus={() => setActive({ index: i, id: item.id })}
-            className="rounded-md p-2 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&>svg]:size-6"
+            className="rounded-md p-2 text-ca-ink/70 outline-none transition-colors hover:text-ca-ink focus-visible:text-ca-ink focus-visible:ring-2 focus-visible:ring-ca-ink [&>svg]:size-6"
           >
             {item.icon}
           </a>
