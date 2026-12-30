@@ -1,28 +1,24 @@
 "use client";
 import { motion } from "framer-motion";
-import { TILES, WAVY } from "../data/tiles";
+import { SKILL_PILLS } from "../data/tiles";
 
 export default function IconTiles() {
   return (
-    <div className="mt-10 flex justify-center gap-1.5" aria-hidden="true">
-      {TILES.map(({ bg, icon, label }, i) => (
-        <motion.span
+    <ul className="mx-auto mt-10 flex max-w-xl flex-wrap items-center justify-center gap-3" aria-label="Skills and roles">
+      {SKILL_PILLS.map(({ label, bg, rotate }, i) => (
+        <motion.li
           key={label}
-          initial={{ opacity: 0, y: 24, scale: 0.7 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 16, scale: 0.9, rotate: rotate * 2 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1, rotate }}
+          whileHover={{ y: -3, rotate: 0, scale: 1.04 }}
           viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 200, damping: 14, delay: i * 0.07 }}
-          className="flex h-[70px] w-[63px] items-center justify-center"
-          style={{ background: bg, clipPath: WAVY, color: "rgba(25,21,16,0.75)" }}
+          transition={{ type: "spring", stiffness: 260, damping: 18, delay: i * 0.06 }}
+          className="ca-mono inline-flex select-none items-center rounded-full border-2 border-ca-ink px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-ca-ink shadow-[3px_3px_0_var(--ca-ink)] transition-shadow hover:shadow-[4px_4px_0_var(--ca-ink)]"
+          style={{ backgroundColor: bg }}
         >
-          <svg
-            viewBox="0 0 48 48"
-            className="h-8 w-8"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: icon }}
-          />
-        </motion.span>
+          {label}
+        </motion.li>
       ))}
-    </div>
+    </ul>
   );
 }

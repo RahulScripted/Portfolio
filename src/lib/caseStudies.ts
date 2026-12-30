@@ -1,8 +1,12 @@
-import imagify from "@/asset/projects/imagify.webp";
+import caseStudy1 from "@/asset/webps/Case Study/case-studies-1.webp";
+import caseStudy2 from "@/asset/webps/Case Study/case-studies-2.webp";
+import caseStudy3 from "@/asset/webps/Case Study/case-studies-3.webp";
+import caseStudy4 from "@/asset/webps/Case Study/case-studies-4.webp";
 import type { CaseStudy } from "@/types/content";
 export const caseStudies: CaseStudy[] = [
   {
     id: "template-management",
+    image: caseStudy1,
     number: "01",
     category: "Production System",
     title: "Template Management System",
@@ -14,7 +18,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "A production-grade internal platform for creating, configuring, managing, and maintaining reusable business templates.",
 
-    role: "Frontend Engineer",
+    role: "Software Engineer",
 
     stack: [
       "React",
@@ -166,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
     },
 
     tags: [
-      "Frontend Architecture",
+      "softwareArchitecture",
       "Complex Forms",
       "State Management",
       "API Integration",
@@ -176,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
 
   {
     id: "ai-powered-saas",
-    image: imagify,
+    image: caseStudy2,
     number: "02",
     category: "AI SaaS",
     title: "AI-Powered SaaS Platform",
@@ -269,7 +273,7 @@ export const caseStudies: CaseStudy[] = [
       build: {
         title: "Build",
         description:
-          "I owned major parts of the frontend and backend architecture while also coordinating implementation as the project leader.",
+          "I owned major parts of the softwareand backend architecture while also coordinating implementation as the project leader.",
 
         architecture: [
           "React-based responsive frontend",
@@ -356,6 +360,7 @@ export const caseStudies: CaseStudy[] = [
 
   {
     id: "fintech-customer-platform",
+    image: caseStudy3,
     number: "03",
     category: "Fintech",
     title: "Fintech Customer Platform",
@@ -367,7 +372,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "A production fintech application supporting customer onboarding, loan workflows, offers, and finance-configurable experiences.",
 
-    role: "Frontend Engineer",
+    role: "Software Engineer",
 
     stack: [
       "React Native",
@@ -447,7 +452,7 @@ export const caseStudies: CaseStudy[] = [
       build: {
         title: "Build",
         description:
-          "I worked on production frontend features across the customer journey, focusing on reusable components, predictable state, API integration, and reliable user feedback.",
+          "I worked on production softwarefeatures across the customer journey, focusing on reusable components, predictable state, API integration, and reliable user feedback.",
 
         architecture: [
           "React Native application architecture",
@@ -480,7 +485,7 @@ export const caseStudies: CaseStudy[] = [
           {
             question: "How should the app handle changing business requirements?",
             answer:
-              "Where possible, behaviour is driven by backend configuration and reusable frontend patterns rather than hardcoding every variation.",
+              "Where possible, behaviour is driven by backend configuration and reusable softwarepatterns rather than hardcoding every variation.",
           },
         ],
       },
@@ -533,6 +538,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "fintech-modernization",
+    image: caseStudy4,
     number: "04",
     category: "Fintech",
     title: "Fintech Modernization",
@@ -544,7 +550,7 @@ export const caseStudies: CaseStudy[] = [
     description:
       "A legacy transaction platform rebuilt on a modern Next.js architecture — preserving business capabilities while improving performance, reliability, and observability.",
  
-    role: "Frontend Engineer",
+    role: "Software Engineer",
  
     stack: [
       "Next.js",
@@ -679,7 +685,7 @@ export const caseStudies: CaseStudy[] = [
           "The migration preserved existing financial capabilities while building a more observable, maintainable transaction platform.",
  
         outcomes: [
-          "Modernized frontend architecture on Next.js",
+          "Modernized softwarearchitecture on Next.js",
           "Improved rendering and data-fetching performance",
           "Centralized daily transaction visibility",
           "Data-driven dashboard with charts and filtering",

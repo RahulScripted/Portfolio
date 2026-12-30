@@ -722,8 +722,8 @@ export default function ContributionSkyline({
   return (
     <section
       ref={rootRef}
-      className={"relative w-full rounded-xl border p-2.5 font-mono sm:p-5 " + className}
-      style={{ background: THEME_BG, color: THEME_FG, borderColor: THEME_BORDER }}
+      className={"relative w-full p-2.5 font-mono sm:p-5 " + className}
+      style={{ background: THEME_BG, color: THEME_FG }}
     >
       <header className="mb-3 flex items-center justify-between gap-x-3 gap-y-2">
         <h3 className="m-0 min-w-0 flex-1 text-[13px] font-normal leading-snug sm:text-[15px]">
@@ -763,7 +763,7 @@ export default function ContributionSkyline({
         )}
       </header>
 
-      <div className="relative rounded-lg border" style={{ borderColor: THEME_BORDER }}>
+      <div className="relative">
         <div className="relative px-2 pt-2 sm:px-4 sm:pt-4">
           <div
             ref={stageRef}

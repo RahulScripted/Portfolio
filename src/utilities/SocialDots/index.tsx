@@ -8,7 +8,7 @@ const SOCIALS = [
 ];
 export default function SocialDots({ size = "h-9 w-9" }: { size?: string }) {
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="flex items-center gap-4">
       {SOCIALS.map(({ label, href, color, Icon }) => (
         <a
           key={label}

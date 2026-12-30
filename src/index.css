@@ -147,6 +147,9 @@
   .project-stacking-card .project-folder-tab {
     width: min(80%, 300px) !important;
     margin-inline: auto !important;
+    clip-path: polygon(0 100%, 14% 0, 86% 0, 100% 100%) !important;
+    justify-content: center !important;
+    padding-left: 0 !important;
   }
 }
 .ca-blink {
@@ -373,42 +376,50 @@ html.lenis body {
   display: inline-block;
 }
 
-/* Skeleton: a shimmer sweeps across every block inside a group. */
+/* From Uiverse.io by vk-uiux - https://uiverse.io/vk-uiux/neat-goat-26
+ * MIT License, Copyright (c) vk-uiux (Vishal Kumar)
+ * Scoped and adapted to this project's [data-slot="skeleton"] system.
+ */
 [data-slot="skeleton"],
 [data-slot="skeleton-group"] {
-  --skeleton-base: color-mix(in oklab, #191510 15%, transparent);
-  --skeleton-shine: color-mix(in oklab, #fdfdfb 80%, transparent);
+  --uiverse-skel-base: #ccc;
+  --uiverse-skel-shine: rgb(229 229 229 / 90%);
+  --skeleton-base: var(--uiverse-skel-base);
+  --skeleton-shine: var(--uiverse-skel-shine);
+}
+[data-slot="skeleton"] {
+  background-color: var(--uiverse-skel-base);
+  background-image: linear-gradient(
+    90deg,
+    var(--uiverse-skel-base) 0px,
+    var(--uiverse-skel-shine) 40px,
+    var(--uiverse-skel-base) 80px
+  );
+  background-size: 300%;
+  background-position: 100% 0;
+  animation: uiverse-skeleton-shimmer 1.5s infinite;
 }
 [data-slot="skeleton-group"] {
   position: relative;
-  transform: translate(0);
 }
-[data-slot="skeleton-group"] [data-slot="skeleton"] {
-  clip-path: border-box;
+.uiverse-skeleton-card {
+  border-radius: 0.8rem;
+  background-color: var(--ca-surface);
+  padding: 1rem;
 }
-[data-slot="skeleton"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 40%, var(--skeleton-shine) 50%, transparent 60%) no-repeat 120% 0 / 200% 100%;
-  animation: skeleton-sweep 1.8s ease-in-out infinite;
-}
-[data-slot="skeleton-group"] [data-slot="skeleton"]::before {
-  position: fixed;
-}
-@keyframes skeleton-sweep {
-  from { background-position: 120% 0; }
-  to { background-position: -20% 0; }
+@keyframes uiverse-skeleton-shimmer {
+  to {
+    background-position: -100% 0;
+  }
 }
 .skeleton-on-dark [data-slot="skeleton"],
 .skeleton-on-dark[data-slot="skeleton-group"],
 .skeleton-on-dark [data-slot="skeleton-group"] {
-  --skeleton-base: rgb(255 255 255 / 0.1);
-  --skeleton-shine: rgb(255 255 255 / 0.16);
+  --uiverse-skel-base: rgb(255 255 255 / 0.1);
+  --uiverse-skel-shine: rgb(255 255 255 / 0.2);
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="skeleton"]::before { content: none; animation: none; }
+  [data-slot="skeleton"] { animation: none; background-image: none; }
 }
 /* 404 page (scribble storm): hand font and link hover states. */
 @font-face{font-family:'S4 Hand';font-style:normal;font-weight:600;font-display:block;src:local('Caveat SemiBold'),local('Caveat-SemiBold'),url(/fonts/caveat-latin-600-normal.woff2) format('woff2')}

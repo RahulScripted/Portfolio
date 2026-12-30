@@ -16,8 +16,8 @@ export default function StudyCard({ study, index }: { study: CaseStudy; index: n
           </div>
         </div>
       </div>
-      <p className="ca-mono mt-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-ca-ink/60">Project {pad(index + 1)} · {study.category}</p>
-      <h2 className="mt-2 text-center font-sans text-[clamp(28px,3.2vw,44px)] font-semibold tracking-tight">{study.title}</h2>
+      <p className="ca-mono mt-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-ca-ink/60">Case Study {pad(index + 1)} | {study.category}</p>
+      <h2 className="mt-2 text-center font-sans text-[clamp(24px,6vw,44px)] font-semibold tracking-tight">{study.title}</h2>
     </Link>
   );
 }

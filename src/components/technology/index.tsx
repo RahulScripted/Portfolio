@@ -17,8 +17,8 @@ export default function Technology() {
         />
         <Reveal>
           <p className="max-w-4xl font-mono text-[13px] leading-relaxed text-ca-gray">
-            React, Next.js, TypeScript, and React Native are at the center of my work, backed by thoughtful state and
-            data management, accessible design, performance tuning, and quality-focused testing.
+            Full-stack across React, Next.js, React Native, Node.js, Express, PostgreSQL, MongoDB, and Redis — paired
+            with real-time WebSockets, testing, DevOps, security, and AI integration.
           </p>
         </Reveal>
         <Reveal delay={0.08} className="grid w-full grid-cols-1 place-items-center gap-8 pt-16 sm:grid-cols-2 lg:grid-cols-3">
@@ -28,7 +28,7 @@ export default function Technology() {
               <IconFolder
                 key={cat.no}
                 title={`${cat.no}. ${cat.title}`}
-                tags={icons.map((icon) => icon.label)}
+                tags={cat.tools}
                 icons={icons}
                 spread={70}
               />

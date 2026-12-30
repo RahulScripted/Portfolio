@@ -1,4 +1,5 @@
 "use client";
+import FoldSend from "@/components/ui/fold-send";
 import { useEnquiry } from "../hooks/useEnquiry";
 import { isMessage } from "../lib/validate";
 const FIELD =
@@ -10,7 +11,7 @@ export default function EnquiryForm() {
   return (
     <form onSubmit={f.send} className="relative mt-6 w-full bg-ca-yellow-soft px-5 pb-5 pt-4 text-left shadow-[0_8px_20px_rgba(25,21,16,0.18)]" noValidate>
       <p className="ca-mono text-[13px] font-bold uppercase leading-snug tracking-wide">
-        Got a role, a project, or just want to geek out over frontend? Send a message.
+        Got a role, a project, or just want to build full-stack products? Send a message.
       </p>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.trap} onChange={(e) => f.setTrap(e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
       {f.status === "ok" ? (
@@ -36,9 +37,22 @@ export default function EnquiryForm() {
           {f.status === "err" && <p role="alert" className="text-sm text-red-700">Couldn&apos;t send that. Try again, or email me directly.</p>}
           <div className="flex items-center gap-3 pt-1">
             <button type="button" onClick={() => f.setStep(1)} aria-label="Back" className="ca-mono border-2 border-ca-ink px-4 py-2.5 text-sm font-bold">←</button>
-            <button type="submit" disabled={f.status === "sending"} className={PRIMARY}>
-              {f.status === "sending" ? "Sending…" : "Send (2/2)"}
-            </button>
+            <FoldSend
+              onSend={f.submit}
+              onSuccess={() => window.setTimeout(() => f.setStatus("ok"), 900)}
+              label="Send message"
+              pendingLabel="Sending"
+              successLabel="Sent"
+              retryLabel="Try again"
+              background="#191510"
+              color="#fdfdfb"
+              successColor="#8cd8b6"
+              errorColor="#f29b91"
+              width={176}
+              height={48}
+              radius={10}
+              disabled={!f.nameOk || !f.emailOk}
+            />
           </div>
         </div>
       )}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import emptyImg from "@/asset/webps/empty.webp";
+import emptyImg from "@/asset/webps/Miscellaneous/empty.webp";
 
 type Props = {
   message?: string;

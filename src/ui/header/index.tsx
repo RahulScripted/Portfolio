@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { IconHeart } from "@/utilities/Icons";
@@ -69,19 +69,39 @@ export default function Header() {
           )}
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpenOn(open ? null : pathname)}
-            className="flex h-11 w-11 items-center justify-center border-2 border-ca-ink bg-ca-surface xl:hidden"
+            className="relative z-[103] flex h-11 w-11 items-center justify-center border-2 border-ca-ink bg-ca-surface text-ca-ink xl:hidden"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5" aria-hidden="true">
-              <path d={open ? "M5 5l14 14M19 5 5 19" : "M3 6h18M3 12h18M3 18h18"} />
+            <svg
+              strokeWidth={2}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 32 32"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={cn("h-6 w-6 transition-transform duration-500 ease-out", open && "-rotate-45")}
+            >
+              <path
+                className={cn(
+                  "transition-all duration-500 ease-out",
+                  open
+                    ? "[stroke-dasharray:20_300] [stroke-dashoffset:-32.42px]"
+                    : "[stroke-dasharray:12_63]",
+                )}
+                d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
+              />
+              <path d="M7 16 27 16" />
             </svg>
           </button>
         </div>
       </div>
-      {open && <MobileMenu pathname={pathname} />}
+      <AnimatePresence>
+        {open && <MobileMenu pathname={pathname} onClose={() => setOpenOn(null)} />}
+      </AnimatePresence>
     </header>
   );
 }

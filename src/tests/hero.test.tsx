@@ -7,7 +7,7 @@ describe("hero", () => {
     render(<Hero />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("I build");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Rahul Goswami");
-    expect(screen.getAllByText("Frontend Engineer").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Software Engineer").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Mumbai").length).toBeGreaterThan(0);
   });
   it("shows availability and keeps the preloader separate", () => {

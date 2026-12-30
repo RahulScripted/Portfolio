@@ -6,9 +6,9 @@ import Reveal from "@/utilities/Reveal";
 export default function NextProject({ study, index }: { study: CaseStudy; index: number }) {
   return (
     <Reveal className="site-container mt-24 text-right">
-      <p className="ca-hand text-2xl">more projects</p>
+      <p className="ca-hand text-2xl">more case studies</p>
       <Link href={`/case-studies/${study.id}`} className="group mt-4 inline-block">
-        <span className="ca-mono text-xs font-bold uppercase tracking-[0.2em] text-ca-ink/60">Project {pad(index + 1)}</span>
+        <span className="ca-mono text-xs font-bold uppercase tracking-[0.2em] text-ca-ink/60">Case Study {pad(index + 1)}</span>
         <span className="mt-2 flex items-center justify-end gap-3 font-sans text-[clamp(30px,4vw,56px)] font-semibold tracking-tight">
           {study.title} <IconArrowUR className="h-7 w-7 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
         </span>
