@@ -26,12 +26,13 @@ describe("site content", () => {
   });
   it("uses the requested technology groups", () => {
     expect(TECH_CATEGORIES.map(({ title }) => title)).toEqual([
-      "Software Engineering",
-      "Mobile Development",
-      "State Management & Data",
-      "Motion & Visual Design",
+      "Frontend Development",
+      "State Management & UI",
+      "Real-Time & API Integration",
+      "Backend & Databases",
       "Testing & Quality",
-      "Engineering Practices",
+      "DevOps & Tools",
+      "Security & AI Integration",
     ]);
   });
 });

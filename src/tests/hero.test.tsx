@@ -10,14 +10,16 @@ describe("hero", () => {
     expect(screen.getAllByText("Software Engineer").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Mumbai").length).toBeGreaterThan(0);
   });
-  it("shows availability and keeps the preloader separate", () => {
+  it("shows the download resume CTA and keeps the preloader separate", () => {
     const { container } = render(
       <>
         <Preloader />
         <Hero />
       </>,
     );
-    expect(container.textContent?.toLowerCase()).toContain("open to new opportunities");
+    expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
+    expect(container.textContent?.toLowerCase()).toContain("download resume");
+    expect(screen.getByRole("status", { name: "Loading" }).className).not.toContain("ca-grid");
   });
   it("renders the drag lens hidden over the name box until hovered", () => {
     const { container } = render(<Hero />);

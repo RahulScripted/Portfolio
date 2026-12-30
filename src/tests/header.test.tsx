@@ -49,7 +49,7 @@ describe("header", () => {
     vi.mocked(usePathname).mockReturnValue("/");
     render(<Header />);
     expect(screen.queryByRole("navigation", { name: "Mobile" })).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Toggle menu" }));
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
     expect(screen.getByRole("navigation", { name: "Mobile" })).toBeTruthy();
   });
   it("home only matches the root path", () => {

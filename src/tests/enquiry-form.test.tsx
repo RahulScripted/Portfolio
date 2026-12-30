@@ -13,13 +13,13 @@ describe("contact form", () => {
     expect((next as HTMLButtonElement).disabled).toBe(true);
     await user.type(screen.getByLabelText("Your message"), "Let's build something");
     await user.click(next);
-    await user.click(screen.getByRole("button", { name: "Send (2/2)" }));
-    expect(fetchMock).not.toHaveBeenCalled();
-    expect(screen.getByLabelText("Email").getAttribute("aria-invalid")).toBe("true");
+    const send = screen.getByRole("button", { name: "Send message" });
+    expect((send as HTMLButtonElement).disabled).toBe(true);
     await user.type(screen.getByLabelText("Name"), "Asha Rao");
     await user.type(screen.getByLabelText("Email"), "asha@example.com");
-    await user.click(screen.getByRole("button", { name: "Send (2/2)" }));
-    expect(await screen.findByRole("status")).toHaveProperty("textContent", expect.stringContaining("Thanks Asha"));
+    expect((send as HTMLButtonElement).disabled).toBe(false);
+    await user.click(send);
+    expect(await screen.findByText(/Thanks Asha/i, {}, { timeout: 3000 })).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });
