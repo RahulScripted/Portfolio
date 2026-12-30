@@ -5,7 +5,7 @@ export function buildCsp(nonce: string, dev: boolean) {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
-    "font-src 'self' data:",
+    "font-src 'self'",
     "img-src 'self' data: blob: https://fonts.gstatic.com",
     "media-src 'self'",
     "connect-src 'self' https://api.web3forms.com https://api.cal.com https://github-contributions-api.jogruber.de",

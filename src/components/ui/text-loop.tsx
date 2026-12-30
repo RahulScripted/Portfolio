@@ -11,8 +11,6 @@ import {
 } from "react";
 import { gsap } from "gsap";
 
-import "./text-loop.css";
-
 const VIEW_W = 1200;
 const VIEW_H = 520;
 const CX = VIEW_W / 2;

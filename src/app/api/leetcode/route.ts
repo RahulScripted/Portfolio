@@ -23,6 +23,7 @@ export async function GET() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: QUERY, variables: { username: USERNAME } }),
+      signal: AbortSignal.timeout(8000),
     });
     const { data } = (await r.json()) as { data: LeetCodeData };
     const stats = data.matchedUser.submitStats.acSubmissionNum;
@@ -42,6 +43,6 @@ export async function GET() {
     );
   } catch (e) {
     console.error(e);
-    return Response.json({ error: "Could not load stats" }, { status: 500 });
+    return Response.json({ error: "Could not load stats" }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }
 }

@@ -11,10 +11,10 @@ export async function GET(req: Request) {
   };
   try {
     const [userRes, reposRes, contribRes, eventsRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${USERNAME}`, { headers }),
-      fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`, { headers }),
-      fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${isYear ? rawYear : "last"}`),
-      fetch(`https://api.github.com/users/${USERNAME}/events?per_page=100`, { headers }),
+      fetch(`https://api.github.com/users/${USERNAME}`, { headers, signal: AbortSignal.timeout(8000) }),
+      fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`, { headers, signal: AbortSignal.timeout(8000) }),
+      fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=${isYear ? rawYear : "last"}`, { signal: AbortSignal.timeout(8000) }),
+      fetch(`https://api.github.com/users/${USERNAME}/events?per_page=100`, { headers, signal: AbortSignal.timeout(8000) }),
     ]);
     const user = (await userRes.json()) as { followers?: number; public_repos?: number; created_at?: string };
     const repos = (await reposRes.json()) as unknown;
@@ -38,6 +38,6 @@ export async function GET(req: Request) {
     );
   } catch (e) {
     console.error(e);
-    return Response.json({ error: "Could not load stats" }, { status: 500 });
+    return Response.json({ error: "Could not load stats" }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }
 }

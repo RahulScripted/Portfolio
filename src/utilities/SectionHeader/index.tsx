@@ -9,8 +9,8 @@ const lift = (delay: number) => ({
   shown: { opacity: 1, y: 0, transition: { duration: 0.8, delay, ease: SOFT } },
 });
 
-type Props = { eyebrow: ReactNode; title: ReactNode; aside?: ReactNode };
-export default function SectionHeader({ eyebrow, title, aside }: Props) {
+type Props = { eyebrow: ReactNode; title: ReactNode; aside?: ReactNode; as?: "h1" | "h2" };
+export default function SectionHeader({ eyebrow, title, aside, as: Tag = "h2" }: Props) {
   return (
     <motion.div className="mb-[30px]" initial="exit" whileInView="shown" viewport={view}>
       <div className="flex flex-wrap items-center justify-between gap-5 pb-2.5">
@@ -18,7 +18,7 @@ export default function SectionHeader({ eyebrow, title, aside }: Props) {
           <motion.span className="section-eyebrow inline-block" variants={lift(0)}>
             {eyebrow}
           </motion.span>
-          <h2 className="mt-1.5 section-h2">
+          <Tag className="mt-1.5 section-h2">
             <span className="mask-line">
               <motion.span
                 className="block"
@@ -27,7 +27,7 @@ export default function SectionHeader({ eyebrow, title, aside }: Props) {
                 {title}
               </motion.span>
             </span>
-          </h2>
+          </Tag>
         </div>
         {aside && (
           <motion.span

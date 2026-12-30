@@ -46,7 +46,7 @@ export default function AskAI() {
                   className="mx-auto h-[300px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-[380px]"
                 />
               </div>
-              <span className="flex items-center justify-between border-t-2 border-ca-ink bg-ca-surface px-5 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors duration-200 group-hover:bg-ca-yellow-soft/40">
+              <span className="flex items-center justify-between gap-3 border-t-2 border-ca-ink bg-ca-surface px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors duration-200 group-hover:bg-ca-yellow-soft/40 sm:px-5 sm:py-3.5 sm:text-[13px]">
                 <span>Ask <HandCircle>{name}</HandCircle> about Rahul Goswami</span>
                 <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                   ↗

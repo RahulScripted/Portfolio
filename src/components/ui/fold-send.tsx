@@ -1,7 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import "./fold-send.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const folds = [

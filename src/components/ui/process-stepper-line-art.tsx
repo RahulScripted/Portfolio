@@ -95,41 +95,6 @@ const CLS: Record<Kind, string> = {
   o: "ps-o fill-current",
 };
 
-const CSS = `
-.ps-root{--ps-ease:${EASE}}
-.ps-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s var(--ps-ease)}
-.ps-art[data-s=on]{opacity:1;transition:opacity .3s var(--ps-ease) 80ms}
-.ps-art .ps-l,.ps-art .ps-z{stroke-width:1.1;stroke-dasharray:1 1;stroke-dashoffset:1}
-.ps-art .ps-z{stroke-width:.75}
-.ps-art .ps-w,.ps-art .ps-h,.ps-art .ps-o{stroke:none;opacity:0}
-.ps-art .ps-d{stroke-width:.75;stroke-dasharray:1.5 3.5;opacity:0}
-.ps-art .ps-t{stroke:none;font:400 12px/1.2 var(--font-dm-mono),"DM Mono",ui-monospace,monospace;letter-spacing:.02em;opacity:0}
-.ps-art:is([data-s=on],[data-s=out]) .ps-l{animation:ps-draw calc(1.1s / var(--ps-k)) var(--ps-ease) calc(var(--g) * 55ms / var(--ps-k)) forwards}
-.ps-art:is([data-s=on],[data-s=out]) .ps-z{animation:ps-draw calc(.9s / var(--ps-k)) var(--ps-ease) forwards}
-.ps-art:is([data-s=on],[data-s=out]) :is(.ps-w){animation:ps-fade calc(.3s / var(--ps-k)) ease calc(var(--g) * 55ms / var(--ps-k)) forwards}
-.ps-art:is([data-s=on],[data-s=out]) :is(.ps-h,.ps-o){animation:ps-fade calc(.6s / var(--ps-k)) ease calc((var(--g) * 55ms + 450ms) / var(--ps-k)) forwards}
-.ps-art:is([data-s=on],[data-s=out]) .ps-d{animation:ps-fade calc(.8s / var(--ps-k)) ease calc(300ms / var(--ps-k)) forwards}
-.ps-art:is([data-s=on],[data-s=out]) .ps-t{animation:ps-fade .5s ease calc((var(--n) * 55ms + 500ms + var(--i) * 90ms) / var(--ps-k)) forwards}
-@keyframes ps-draw{to{stroke-dashoffset:0}}
-@keyframes ps-fade{to{opacity:1}}
-.ps-text{opacity:0;transition:opacity .16s var(--ps-ease)}
-.ps-text[data-on=true]{opacity:1;transition:opacity .24s var(--ps-ease)}
-.ps-text[data-on=true] .ps-w8{animation:ps-word .64s var(--ps-ease) calc(var(--w) * 36ms + 60ms) backwards}
-@keyframes ps-word{0%{opacity:0;-webkit-text-fill-color:transparent;text-shadow:0 0 12px currentColor}to{opacity:1;-webkit-text-fill-color:transparent;text-shadow:0 0 0 currentColor}}
-.ps-pill.is-swap .ps-name:not(.ps-old),.ps-pill.is-swap .ps-num{animation:ps-sharpen .42s var(--ps-ease) backwards}
-.ps-old{opacity:0}
-.ps-old.is-out{animation:ps-out .24s var(--ps-ease) both}
-@keyframes ps-out{from{opacity:1}to{opacity:0}}
-.ps-root.is-compact .ps-name{display:none}
-.ps-tip.is-swap{animation:ps-tip-in .16s var(--ps-ease) backwards}
-@keyframes ps-tip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.ps-bdot{opacity:0;transform:scale(.5);transition:opacity .16s var(--ps-ease),transform .32s var(--ps-ease)}
-.ps-bdot.is-past{opacity:1;transform:none}
-.ps-ticks line{transition:stroke .24s var(--ps-ease),opacity .24s var(--ps-ease)}
-@keyframes ps-sharpen{0%{opacity:0;-webkit-text-fill-color:transparent;text-shadow:0 0 10px currentColor}to{opacity:1;-webkit-text-fill-color:transparent;text-shadow:0 0 0 currentColor}}
-@media (prefers-reduced-motion:reduce){.ps-root *{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}}
-`;
-
 function Words({ text }: { text: string }) {
   return (
     <>
@@ -430,8 +395,7 @@ export function ProcessStepper({
         } as CSSProperties
       }
     >
-      <style>{CSS}</style>
-      <div className="sticky top-0 grid h-[100svh] content-center overflow-x-clip px-4 py-8 sm:px-6">
+      <div className="sticky top-0 grid h-[100svh] content-center overflow-x-clip px-4 pb-6 pt-20 sm:px-6 sm:py-8">
         <div className="site-container grid grid-cols-[minmax(0,1fr)] justify-items-center">
           {eyebrow && (
             <div className="flex flex-col items-center">
@@ -439,7 +403,7 @@ export function ProcessStepper({
               <Underline className="mt-1 h-2.5 w-20" />
             </div>
           )}
-          <h2 className="ca-display mt-3 text-center text-[clamp(38px,5.5vw,76px)] leading-[0.95] tracking-tight text-ca-ink">
+          <h2 className="ca-display mt-2 text-center text-[clamp(32px,5.5vw,76px)] leading-[0.95] tracking-tight text-ca-ink sm:mt-3">
             <span>{heading}</span>
             {headingMuted && (
               <>
@@ -467,7 +431,7 @@ export function ProcessStepper({
 
           <div
             ref={trackRef}
-            className="relative mt-8 h-[52px] w-full max-w-[920px] rounded-[28px] border-2 border-ca-ink bg-ca-chrome/70 [.is-compact_&]:mt-[76px]"
+            className="relative mt-5 h-[52px] w-full max-w-[920px] rounded-[28px] border-2 border-ca-ink bg-ca-chrome/70 sm:mt-8 [.is-compact_&]:mt-[60px] sm:[.is-compact_&]:mt-[76px]"
           >
             <svg width="0" height="0" className="absolute" aria-hidden="true">
               <filter id={`${uid}-goo`} x="-5%" y="-60%" width="110%" height="220%" colorInterpolationFilters="sRGB">
@@ -538,7 +502,7 @@ export function ProcessStepper({
 
           <div
             aria-live="polite"
-            className="mt-5 grid w-full max-w-[1080px] rounded-2xl border-2 border-ca-ink bg-ca-chrome/55 p-3 shadow-[6px_6px_0_#191510]"
+            className="mt-3 grid w-full max-w-[1080px] rounded-2xl border-2 border-ca-ink bg-ca-chrome/55 p-2.5 shadow-[6px_6px_0_#191510] sm:mt-5 sm:p-3"
           >
             {list.map((s, i) => {
               const on = i === active;
@@ -546,22 +510,22 @@ export function ProcessStepper({
                 <article
                   key={i}
                   aria-hidden={!on}
-                  className={`[grid-area:1/1] grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${on ? "" : "pointer-events-none"}`}
+                  className={`[grid-area:1/1] grid grid-cols-1 gap-2 sm:gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${on ? "" : "pointer-events-none"}`}
                 >
-                  <div className="ps-text order-2 grid grid-rows-[auto_1fr_auto_auto] justify-items-start gap-3 p-5 md:order-none md:p-6" data-on={on}>
+                  <div className="ps-text order-2 grid grid-rows-[auto_1fr_auto_auto] justify-items-start gap-2 p-3.5 sm:gap-3 md:order-none md:p-6" data-on={on}>
                     <span
                       className="grid size-8 place-items-center rounded-full border-2 border-ca-ink bg-ca-yellow text-[12px] font-bold tracking-[.02em] text-ca-ink shadow-[2px_2px_0_#191510]"
                       style={{ fontFamily: MONO }}
                     >
                       {i + 1}
                     </span>
-                    <h3 className="ca-display row-start-3 text-[clamp(26px,2.4vw,36px)] leading-[1.0] tracking-tight text-ca-ink">
+                    <h3 className="ca-display row-start-3 text-[clamp(24px,2.4vw,36px)] leading-[1.0] tracking-tight text-ca-ink">
                       <Words text={s.title} />
                     </h3>
-                    <p className="row-start-4 max-w-[34ch] text-pretty font-sans text-[15px] leading-[1.55] text-ca-ink/80">{s.description}</p>
+                    <p className="row-start-4 max-w-[34ch] text-pretty font-sans text-[14px] leading-[1.5] text-ca-ink/80 sm:text-[15px] sm:leading-[1.55]">{s.description}</p>
                   </div>
                   <div
-                    className={`relative max-h-[48svh] w-full justify-self-end overflow-hidden rounded-xl border border-ca-ink/15 text-ca-ink/85 ${on ? "bg-ca-surface" : ""}`}
+                    className={`relative max-h-[28svh] w-full justify-self-end overflow-hidden rounded-xl border border-ca-ink/15 text-ca-ink/85 sm:max-h-[38svh] md:max-h-[48svh] ${on ? "bg-ca-surface" : ""}`}
                     style={{
                       aspectRatio: "616 / 486",
                       transform: on ? "none" : "scale(.98)",

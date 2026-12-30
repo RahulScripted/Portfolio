@@ -47,7 +47,7 @@ export default function DecisionsAccordion({ items }: { items: Decision[] }) {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="pt-2.5 pr-8 text-ca-ink/80">{item.answer}</p>
+                <p className="pr-2 pt-2.5 text-ca-ink/80 sm:pr-8">{item.answer}</p>
               </div>
             </div>
           </div>

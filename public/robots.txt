@@ -1,9 +1,5 @@
-
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://rahul-goswami-1002.vercel.app/sitemap.xml
-
-Crawl-delay: 1
-
-Disallow: /api/

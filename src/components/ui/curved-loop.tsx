@@ -10,7 +10,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import "./curved-loop.css";
 
 const VIEW_WIDTH = 1440;
 const VIEW_HEIGHT = 120;

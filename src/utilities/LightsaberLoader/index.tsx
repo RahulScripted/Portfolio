@@ -5,7 +5,6 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { TileTransition, type TileTransitionHandle } from "@/components/ui/tile-transition";
-import "./lightsaber.css";
 
 const ROUTE_LABELS: Record<string, string> = {
   "/": "Home",

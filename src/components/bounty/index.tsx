@@ -57,6 +57,7 @@ export default function Bounty() {
           eyebrow="Bounty Board"
           title="The Bounty Board"
           aside="Live stats — refreshed every hour"
+          as="h1"
         />
 
         <Reveal>
