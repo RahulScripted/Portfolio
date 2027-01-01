@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+.github
+coverage
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+README.md
+src/tests
+vitest.config.*
+eslint.config.*
