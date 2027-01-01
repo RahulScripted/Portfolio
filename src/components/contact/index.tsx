@@ -7,8 +7,8 @@ const CORNERS = ["-left-2.5 -top-2.5", "-right-2.5 -top-2.5", "-bottom-2.5 -left
 export default function Contact() {
   return (
     <section className="ca-grid relative overflow-hidden px-4 pb-24 pt-10">
-      <Polaroid {...PHOTOS.outdoors} rotate={-8} tapes={["#b0bfe8", "var(--ca-yellow-soft)"]} className="pointer-events-none absolute left-[6%] top-[100px] hidden w-[270px] xl:block" />
-      <Polaroid {...PHOTOS.portrait} rotate={8} tapes={["#b0bfe8", "var(--ca-yellow-soft)"]} className="pointer-events-none absolute right-[6%] top-[110px] hidden w-[270px] xl:block" />
+      <Polaroid {...PHOTOS.outdoors} rotate={-8} tapes={["var(--ca-cyan)", "var(--ca-yellow-soft)"]} className="pointer-events-none absolute left-[6%] top-[100px] hidden w-[270px] xl:block" />
+      <Polaroid {...PHOTOS.portrait} rotate={8} tapes={["var(--ca-cyan)", "var(--ca-yellow-soft)"]} className="pointer-events-none absolute right-[6%] top-[110px] hidden w-[270px] xl:block" />
       <div className="relative mx-auto flex max-w-[460px] flex-col items-center text-center">
         <p className="ca-hand text-2xl">say hi</p>
         <Underline className="h-3 w-20" />

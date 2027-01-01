@@ -4,7 +4,7 @@ import { useEnquiry } from "../hooks/useEnquiry";
 import { isMessage } from "../lib/validate";
 const FIELD =
   "w-full border-0 border-b-2 border-ca-ink/40 bg-transparent px-1 py-2 font-sans text-[15px] outline-none placeholder:text-ca-ink/50 focus:border-ca-ink aria-[invalid=true]:border-red-600";
-const PRIMARY = "ca-mono bg-ca-ink px-5 py-3 text-sm font-bold uppercase tracking-[0.15em] text-white transition-opacity disabled:opacity-40";
+const PRIMARY = "ca-mono bg-ca-ink px-5 py-3 text-sm font-bold uppercase tracking-[0.15em] text-ca-surface transition-opacity disabled:opacity-40";
 const LABEL = "ca-mono text-[11px] font-bold uppercase tracking-widest";
 export default function EnquiryForm() {
   const f = useEnquiry();
@@ -19,7 +19,7 @@ export default function EnquiryForm() {
       ) : f.step === 1 ? (
         <>
           <label htmlFor="msg" className="sr-only">Your message</label>
-          <textarea id="msg" rows={4} maxLength={1500} value={f.message} onChange={(e) => f.setMessage(e.target.value)} placeholder="Tell me a story, or a project idea..." className="mt-4 block w-full resize-none bg-transparent px-3 py-2 font-sans text-[15px] outline-none placeholder:text-ca-ink/55" />
+          <textarea id="msg" rows={4} maxLength={1500} value={f.message} onChange={(e) => f.setMessage(e.target.value)} placeholder="Tell me a story, or a project idea..." className="mt-4 block w-full resize-none bg-transparent px-3 py-2 font-sans text-[15px] text-ca-ink outline-none placeholder:text-ca-ink/60" />
           <button type="button" disabled={!isMessage(f.message)} onClick={() => f.setStep(2)} className={`${PRIMARY} mt-5`}>
             Next (1/2)
           </button>

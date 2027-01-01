@@ -12,7 +12,7 @@ import Tape from "@/utilities/Tape";
 const IMPACT_METRICS = [
   { value: "25K+", label: "Customers Served", color: "var(--ca-yellow-soft)" },
   { value: "~30%", label: "Faster Dashboard", color: "var(--ca-mint)" },
-  { value: "70 → 91", label: "Lighthouse Score", color: "#b7c6ef" },
+  { value: "70 → 91", label: "Lighthouse Score", color: "var(--ca-cyan)" },
   { value: "~40%", label: "Fewer Entry Errors", color: "var(--ca-pink-soft)" },
 ];
 
@@ -106,7 +106,7 @@ export default function Experience() {
                   href={job.companyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ca-mono group inline-flex w-fit shrink-0 items-center gap-2 border-2 border-ca-ink bg-ca-yellow px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-ca-ink shadow-[3px_3px_0_#191510] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  className="ca-mono group inline-flex w-fit shrink-0 items-center gap-2 border-2 border-ca-ink bg-ca-yellow px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] !text-[#0e0e11] transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
                 >
                   Visit {job.company}
                   <span aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

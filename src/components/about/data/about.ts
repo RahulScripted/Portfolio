@@ -5,7 +5,7 @@ export const SIDE_NAV = [
 ] as const;
 
 export const BIO_LEAD =
-  "Building interfaces that make complex things feel simple.";
+  "Building software that make complex things feel simple.";
 
 export const BIO_BODY = [
   "I'm a Software Engineer who combines strong engineering fundamentals with a product mindset to build intuitive, scalable digital experiences.",

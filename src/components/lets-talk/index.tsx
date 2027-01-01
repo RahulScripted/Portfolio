@@ -11,7 +11,7 @@ export default function LetsTalk() {
         <SmileyLens />
         <h2 className="ca-display -mt-2 text-[clamp(64px,12vw,170px)] leading-[0.95]">Let&apos;s talk</h2>
         <p className="ca-hand mx-auto mt-4 max-w-md text-[clamp(22px,2.4vw,30px)] leading-snug text-ca-ink/80">
-          Got a role, a project, or just want to geek out over frontend? Send a message.
+          Got a role, a project, or just want to build full-stack products? Send a message.
         </p>
       </Reveal>
       <div className="relative mx-auto mt-16 max-w-4xl overflow-visible">
@@ -19,7 +19,7 @@ export default function LetsTalk() {
         <Reveal>
           <Link
             href="/contact"
-            className="relative block border-2 border-ca-ink bg-ca-yellow px-6 pb-20 pt-14 shadow-[12px_12px_0_#191510] transition-transform duration-300 [border-radius:6px_14px_6px_26px/6px_10px_6px_14px] hover:-translate-y-1"
+            className="relative block border-2 border-ca-ink bg-ca-yellow px-6 pb-20 pt-14 text-[#0e0e11] transition-transform duration-300 [border-radius:6px_14px_6px_26px/6px_10px_6px_14px] hover:-translate-y-1"
           >
             {/* Tape strip centred on the top-right corner of the card */}
             <Tape color="#fffd" className="absolute -right-2 top-0 z-10 w-14 -translate-y-1/2 rotate-[8deg]" />

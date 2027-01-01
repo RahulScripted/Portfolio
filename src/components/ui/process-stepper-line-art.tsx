@@ -514,7 +514,7 @@ export function ProcessStepper({
                 >
                   <div className="ps-text order-2 grid grid-rows-[auto_1fr_auto_auto] justify-items-start gap-2 p-3.5 sm:gap-3 md:order-none md:p-6" data-on={on}>
                     <span
-                      className="grid size-8 place-items-center rounded-full border-2 border-ca-ink bg-ca-yellow text-[12px] font-bold tracking-[.02em] text-ca-ink shadow-[2px_2px_0_#191510]"
+                      className="grid size-8 place-items-center rounded-full border-2 border-ca-ink bg-ca-yellow text-[12px] font-bold tracking-[.02em] !text-[#0e0e11]"
                       style={{ fontFamily: MONO }}
                     >
                       {i + 1}

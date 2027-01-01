@@ -14,7 +14,10 @@ export default function IconTiles() {
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 260, damping: 18, delay: i * 0.06 }}
           className="ca-mono inline-flex select-none items-center rounded-full border-2 border-ca-ink px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-ca-ink shadow-[3px_3px_0_var(--ca-ink)] transition-shadow hover:shadow-[4px_4px_0_var(--ca-ink)]"
-          style={{ backgroundColor: bg }}
+          style={{
+            backgroundColor: bg,
+            color: bg === "var(--ca-yellow)" ? "#0e0e11" : undefined,
+          }}
         >
           {label}
         </motion.li>

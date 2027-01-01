@@ -6,7 +6,7 @@ import { FIRST, SECOND } from "./data/words";
 
 const STORAGE_KEY = "rg_preloader_seen";
 const BUBBLE =
-  "col-start-1 row-start-1 rounded-2xl rounded-tl-none border-2 border-ca-ink bg-ca-yellow px-4 py-3 text-3xl font-medium leading-[1.1] text-ca-ink sm:text-[2.5rem]";
+  "col-start-1 row-start-1 rounded-2xl rounded-tl-none border-2 border-ca-ink bg-ca-yellow px-4 py-3 text-3xl font-medium leading-[1.1] !text-[#0e0e11] sm:text-[2.5rem]";
 
 // Shows the "oh hello! / you found me" splash only on the very first visit (stored in localStorage).
 export default function Preloader() {

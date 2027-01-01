@@ -22,7 +22,7 @@ export default function Smiley({ className = "h-56 w-56" }: { className?: string
   return (
     <svg
       viewBox="0 0 120 120"
-      className={className}
+      className={`ca-keep-ink ${className}`}
       aria-hidden="true"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

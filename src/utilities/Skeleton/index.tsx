@@ -1,5 +1,3 @@
-// From Uiverse.io by vk-uiux - https://uiverse.io/vk-uiux/neat-goat-26
-// MIT License, Copyright (c) vk-uiux (Vishal Kumar)
 // Animation styles live in index.css under [data-slot="skeleton"].
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";

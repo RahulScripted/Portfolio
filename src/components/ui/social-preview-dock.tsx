@@ -358,7 +358,7 @@ function LinkedinCard({ profile, colors }: { profile: SocialProfile; colors: str
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={-1}
-              className="shrink-0 rounded-full bg-ca-ink px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90"
+              className="shrink-0 rounded-full bg-ca-ink px-4 py-1.5 text-xs font-medium text-ca-surface transition-opacity hover:opacity-90"
             >
               Connect
             </a>
@@ -391,7 +391,7 @@ function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={copy}
       data-copied={copied ? "" : undefined}
-      className="group relative flex items-center justify-center rounded-2xl bg-ca-ink px-4 py-2 text-sm font-medium text-white outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ca-ink focus-visible:ring-offset-2 active:scale-95"
+      className="group relative flex items-center justify-center rounded-2xl bg-ca-ink px-4 py-2 text-sm font-medium text-ca-surface outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ca-ink focus-visible:ring-offset-2 active:scale-95"
     >
 
       <span className="transition-all duration-500 group-data-[copied]:opacity-0 group-data-[copied]:blur-[2px]">

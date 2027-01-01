@@ -13,7 +13,7 @@ export default function SideNotes() {
       <motion.span {...drop(0.45, 12)} className={`${PILL} right-0 translate-x-1/2 bg-ca-yellow-soft`} />
       <div className="pointer-events-auto absolute bottom-0 left-0 -translate-x-[35%] translate-y-1/2">
         <motion.span {...drop(0.7, -7)} className="relative inline-block">
-          <span className={`${NOTE} bg-ca-yellow`}>{ROLE}</span>
+          <span className={`${NOTE} bg-ca-yellow !text-[#0e0e11]`}>{ROLE}</span>
           <Arrow className="absolute -right-7 -top-4 h-8 w-8 -scale-x-100" />
         </motion.span>
       </div>

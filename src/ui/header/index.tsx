@@ -7,6 +7,7 @@ import { NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { IconHeart } from "@/utilities/Icons";
 import SocialDots from "@/utilities/SocialDots";
+import BlindPullToggle from "@/components/ui/blind-pull-toggle";
 import Logo from "./components/Logo";
 import MobileMenu from "./components/MobileMenu";
 import { NAV, isActive } from "./data/nav";
@@ -45,7 +46,12 @@ export default function Header() {
                       className="absolute inset-0 z-0 bg-ca-yellow"
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "relative z-10 flex items-center gap-2.5",
+                      active && "!text-[#0e0e11]",
+                    )}
+                  >
                     <Icon className="h-[18px] w-[18px] shrink-0" />
                     {label}
                   </span>
@@ -58,10 +64,11 @@ export default function Header() {
           <div className="hidden sm:block">
             <SocialDots />
           </div>
+          <BlindPullToggle />
           {!pathname.startsWith("/contact") && (
             <Link
               href="/contact"
-              className="ca-mono hidden items-center gap-2.5 border-2 border-ca-ink bg-ca-surface px-5 py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors hover:bg-ca-yellow xl:flex"
+              className="ca-mono hidden items-center gap-2.5 border-2 border-ca-ink bg-ca-surface px-5 py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-ca-ink transition-colors hover:bg-ca-yellow hover:!text-[#0e0e11] xl:flex"
             >
               <IconHeart className="h-[18px] w-[18px] shrink-0" />
               Contact

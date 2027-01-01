@@ -50,7 +50,7 @@ export default function Polaroid({
       />
       <div
         className={cn(
-          "w-full bg-[#f4f4f2] p-[6%] shadow-[0_10px_22px_rgba(25,21,16,0.22)]",
+          "w-full border border-ca-ink/15 bg-[#f4f4f2] p-[6%] shadow-[0_10px_22px_rgba(25,21,16,0.22)]",
           caption && "pb-2",
         )}
       >
@@ -66,6 +66,7 @@ export default function Polaroid({
             alt={alt}
             fill
             sizes={sizes}
+            quality={90}
             placeholder="blur"
             priority={priority}
             onLoad={() => setLoaded(true)}

@@ -6,8 +6,8 @@ export default function SideNav() {
         <a
           key={id}
           href={`#${id}`}
-          className="ca-mono flex w-[118px] items-center gap-2 rounded-r-2xl border-2 border-ca-ink py-2.5 pl-3 text-[11px] font-bold uppercase tracking-[0.12em] shadow-[3px_3px_0_#191510] transition-transform hover:translate-x-1"
-          style={{ background: bg, color: id === "work" ? "#fff" : "var(--ca-ink)" }}
+          className="ca-mono flex w-[118px] items-center gap-2 rounded-r-2xl border-2 border-ca-ink py-2.5 pl-3 text-[11px] font-bold uppercase tracking-[0.12em] transition-transform hover:translate-x-1"
+          style={{ background: bg, color: id === "work" ? "#ffffff" : "#0e0e11" }}
         >
           <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
             {shape === "dot" && <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="2" />}

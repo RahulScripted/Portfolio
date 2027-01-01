@@ -41,8 +41,14 @@ export const viewport: Viewport = { themeColor: "#FDFDFB" };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en" className={`${inter.variable} ${dmMono.variable} ${handjet.variable} ${hand.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${dmMono.variable} ${handjet.variable} ${hand.variable}`}>
       <body suppressHydrationWarning>
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("rg_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
         <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
         <MotionProvider>
           <Preloader />

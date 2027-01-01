@@ -723,7 +723,7 @@ export default function ContributionSkyline({
     <section
       ref={rootRef}
       className={"relative w-full p-2.5 font-mono sm:p-5 " + className}
-      style={{ background: THEME_BG, color: THEME_FG }}
+      style={{ background: "transparent", color: "var(--ca-ink)" }}
     >
       <header className="mb-3 flex items-center justify-between gap-x-3 gap-y-2">
         <h3 className="m-0 min-w-0 flex-1 text-[13px] font-normal leading-snug sm:text-[15px]">

@@ -61,7 +61,7 @@ export default function NamePlate() {
         <DragLens x={lensX} y={lensY} visible={isReady && lensVisible} />
       </div>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:hidden">
-        <motion.span {...drop(0.7, -5)} className={`${MOBILE_NOTE} bg-ca-yellow`}>{ROLE}</motion.span>
+        <motion.span {...drop(0.7, -5)} className={`${MOBILE_NOTE} bg-ca-yellow !text-[#0e0e11]`}>{ROLE}</motion.span>
         <motion.span {...drop(0.85, 4)} className={`${MOBILE_NOTE} bg-ca-mint`}>{CITY}</motion.span>
       </div>
     </div>

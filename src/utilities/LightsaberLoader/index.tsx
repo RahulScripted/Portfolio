@@ -1,9 +1,8 @@
-// From Uiverse.io by NlghtM4re - https://uiverse.io/NlghtM4re/new-seahorse-90
-// MIT License, Copyright (c) NlghtM4re
 "use client";
 
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { caseStudies } from "@/lib/caseStudies";
 import { TileTransition, type TileTransitionHandle } from "@/components/ui/tile-transition";
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -20,7 +19,11 @@ const ROUTE_LABELS: Record<string, string> = {
 function getRouteLabel(href: string) {
   const path = href.split("?")[0].split("#")[0] || "/";
   if (ROUTE_LABELS[path]) return ROUTE_LABELS[path];
-  if (path.startsWith("/case-studies/")) return "Case Study";
+  if (path.startsWith("/case-studies/")) {
+    const id = path.replace("/case-studies/", "").replace(/\/$/, "");
+    const study = caseStudies.find((c) => c.id === id);
+    return study ? study.title : "Case Study";
+  }
   return "";
 }
 

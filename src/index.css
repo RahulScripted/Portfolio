@@ -8,21 +8,199 @@
   size-adjust: 95%;
 }
 @layer base {
+  /* Light theme (default) */
   :root {
     --ca-surface: #fdfdfb;
+    --ca-surface-rgb: 253 253 251;
     --ca-ink: #191510;
+    --ca-ink-rgb: 25 21 16;
     --ca-gray: #857b69;
+    --ca-gray-rgb: 133 123 105;
     --ca-chrome: #ece3d1;
+    --ca-chrome-rgb: 236 227 209;
     --ca-grid-dot: #19151029;
     --ca-blue: #2b57d6;
+    --ca-blue-rgb: 43 87 214;
     --ca-cyan: #b7c6ef;
+    --ca-cyan-rgb: 183 198 239;
     --ca-yellow: #f7c948;
+    --ca-yellow-rgb: 247 201 72;
     --ca-yellow-soft: #f3e2ad;
+    --ca-yellow-soft-rgb: 243 226 173;
     --ca-pink: #ff4d8d;
+    --ca-pink-rgb: 255 77 141;
     --ca-pink-soft: #ffc6da;
+    --ca-pink-soft-rgb: 255 198 218;
     --ca-green: #16b06a;
+    --ca-green-rgb: 22 176 106;
     --ca-mint: #a9dfc6;
+    --ca-mint-rgb: 169 223 198;
     --ca-orange: #ff6a35;
+    --ca-orange-rgb: 255 106 53;
+    --ca-shadow: #191510;
+    --ca-card: #ffffff;
+    --ca-frame: #f4f4f2;
+    --ca-folder: #e3d9c5;
+  }
+
+  /* Circular View Transition reveal for dark/light mode toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+/* Dark theme — obsidian editorial hierarchy */
+  html.dark {
+    color-scheme: dark;
+    --ca-surface: #0e0e11;
+    --ca-surface-rgb: 14 14 17;
+    --ca-ink: #f3efe6;
+    --ca-ink-rgb: 243 239 230;
+    --ca-gray: #a6a096;
+    --ca-gray-rgb: 166 160 150;
+    --ca-chrome: #212128;
+    --ca-chrome-rgb: 33 33 40;
+    --ca-grid-dot: #f3efe616;
+    --ca-blue: #5b8def;
+    --ca-blue-rgb: 91 141 239;
+    --ca-cyan: #1a2744;
+    --ca-cyan-rgb: 26 39 68;
+    --ca-yellow: #f5c451;
+    --ca-yellow-rgb: 245 196 81;
+    --ca-yellow-soft: #3b3214;
+    --ca-yellow-soft-rgb: 59 50 20;
+    --ca-pink: #ff6b9d;
+    --ca-pink-rgb: 255 107 157;
+    --ca-pink-soft: #3d1d2b;
+    --ca-pink-soft-rgb: 61 29 43;
+    --ca-green: #2dd4a0;
+    --ca-green-rgb: 45 212 160;
+    --ca-mint: #143327;
+    --ca-mint-rgb: 20 51 39;
+    --ca-orange: #ff8a5b;
+    --ca-orange-rgb: 255 138 91;
+    --ca-shadow: #000000;
+    --ca-card: #17171c;
+    --ca-frame: #212128;
+    --ca-folder: #23232b;
+  }
+
+  /* Surfaces & frames */
+  html.dark .bg-white {
+    background-color: var(--ca-card) !important;
+  }
+  html.dark .bg-\[\#f4f4f2\] {
+    background-color: var(--ca-frame) !important;
+  }
+  html.dark .bg-\[\#e3d9c5\] {
+    background-color: var(--ca-folder) !important;
+  }
+  html.dark .border-\[\#f4f4f2\] {
+    border-color: var(--ca-frame) !important;
+  }
+  html.dark .ca-grid {
+    background-color: var(--ca-surface);
+  }
+  html.dark .ca-grain {
+    opacity: 0.045;
+    mix-blend-mode: screen;
+  }
+  html.dark header.sticky {
+    background-color: rgb(14 14 17 / 0.88) !important;
+    border-color: rgb(243 239 230 / 0.12) !important;
+  }
+
+  /* Flat, clean dark mode — remove harsh neo-brutalist offset box shadows */
+  html.dark [class*="shadow-"],
+  html.dark .ca-paper-card {
+    box-shadow: none !important;
+  }
+  html.dark .ca-paper-card {
+    background-color: var(--ca-card);
+    border-color: rgb(243 239 230 / 0.16);
+  }
+  /* Subtle crisp borders on bright & neutral cards inside dark mode */
+  html.dark [class*="border-ca-ink"] {
+    border-color: rgb(243 239 230 / 0.24);
+  }
+
+  /* Ensure readable dark ink on ALL bright yellow / solid pastel fills in dark mode */
+  html.dark .bg-ca-yellow,
+  html.dark .bg-ca-yellow *,
+  html.dark .bg-ca-pink,
+  html.dark .bg-ca-pink *,
+  html.dark .bg-ca-green,
+  html.dark .bg-ca-green *,
+  html.dark [style*="var(--ca-yellow)"],
+  html.dark [style*="var(--ca-yellow)"] *,
+  html.dark [style*="background: var(--ca-yellow)"],
+  html.dark [style*="background: var(--ca-yellow)"] * {
+    color: #0e0e11 !important;
+  }
+  /* Soft dark-mode CSS-var backgrounds keep crisp ivory ink */
+  html.dark [style*="var(--ca-yellow-soft)"],
+  html.dark [style*="var(--ca-pink-soft)"],
+  html.dark [style*="var(--ca-mint)"],
+  html.dark [style*="var(--ca-cyan)"],
+  html.dark [style*="var(--ca-surface)"] {
+    color: #f3efe6;
+  }
+  html.dark .ca-splash-b1,
+  html.dark .ca-splash-b2 {
+    color: #0e0e11;
+  }
+
+  /* Inline light SVG strokes/fills inside Hero tagline & doodles (skip .ca-keep-ink like Smiley) */
+  html.dark svg:not(.ca-keep-ink) [stroke="#191510"] {
+    stroke: var(--ca-ink);
+  }
+  html.dark svg:not(.ca-keep-ink) [fill="#191510"] {
+    fill: var(--ca-ink);
+  }
+  html.dark svg.ca-keep-ink [stroke="#191510"] {
+    stroke: #191510 !important;
+  }
+  html.dark svg.ca-keep-ink [fill="#191510"] {
+    fill: #191510 !important;
+  }
+
+  /* Download Resume button keeps crisp high-contrast dark surface in dark mode */
+  html.dark a[download] {
+    background-color: var(--ca-card) !important;
+    color: var(--ca-ink) !important;
+    border-color: rgb(243 239 230 / 0.35) !important;
+  }
+
+  /* Skeleton shimmer in dark theme */
+  html.dark [data-slot="skeleton"],
+  html.dark [data-slot="skeleton-group"] {
+    --uiverse-skel-base: #23232b;
+    --uiverse-skel-shine: rgb(58 58 70 / 90%);
+  }
+
+  /* Project folders subtle border separation on dark surface */
+  html.dark .project-folder-card {
+    filter: drop-shadow(0 -6px 18px rgb(0 0 0 / 0.45));
+  }
+
+  /* Tape strips adapt softly on dark cards */
+  html.dark .ca-tape-strip {
+    opacity: 0.55;
+  }
+
+  /* SocialDots ring matches dark theme */
+  html.dark a[aria-label="LinkedIn"].rounded-full,
+  html.dark a[aria-label="GitHub"].rounded-full,
+  html.dark a[aria-label="Email"].rounded-full {
+    border-color: #212128;
+    color: #0e0e11;
   }
   html {
     scroll-behavior: smooth;
@@ -37,6 +215,7 @@
     font-family: var(--font-inter), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 280ms ease, color 280ms ease;
   }
   [id] {
     scroll-margin-top: 80px;
@@ -376,10 +555,7 @@ html.lenis body {
   display: inline-block;
 }
 
-/* From Uiverse.io by vk-uiux - https://uiverse.io/vk-uiux/neat-goat-26
- * MIT License, Copyright (c) vk-uiux (Vishal Kumar)
- * Scoped and adapted to this project's [data-slot="skeleton"] system.
- */
+/* Skeleton shimmer styles */
 [data-slot="skeleton"],
 [data-slot="skeleton-group"] {
   --uiverse-skel-base: #ccc;
@@ -683,7 +859,7 @@ html.lenis body {
   white-space: nowrap;
 }
 
-/* LightsaberLoader component (From Uiverse.io by NlghtM4re - MIT License) */
+/* LightsaberLoader component */
 .uiverse-ls-loader { width: 80px; height: 40px; position: relative; }
 .uiverse-ls-saber { position: absolute; width: 4px; height: 12px; background-color: #666; border-radius: 1px; bottom: 0; }
 .uiverse-ls-saber.uiverse-ls-left { left: 0; animation: uiverse-ls-fightleft 1.15s ease-in-out infinite; }
