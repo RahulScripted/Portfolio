@@ -8,8 +8,10 @@ describe("header", () => {
   it("marks only the current page as active", () => {
     vi.mocked(usePathname).mockReturnValue("/case-studies/ai-powered-saas");
     render(<Header />);
-    const current = screen.getByRole("navigation", { name: "Primary" }).querySelectorAll('[aria-current="page"]');
-    expect([...current].map((a) => a.textContent)).toEqual(["Case Study"]);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    const current = nav.querySelectorAll('[aria-current="page"]');
+    expect(current).toHaveLength(1);
+    expect(current[0]).toBe(screen.getByRole("link", { name: "Case Study" }));
   });
   it("uses a house icon and active indicator for Home", () => {
     vi.mocked(usePathname).mockReturnValue("/");

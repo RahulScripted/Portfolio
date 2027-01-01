@@ -10,12 +10,17 @@ describe.skipIf(!BASE)("routes on a running server", () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("Rahul Goswami");
-    const css = html.match(/href="([^"]+\.css)"/)?.[1];
-    expect(css).toBeTruthy();
-    const sheet = await fetch(`${BASE}${css}`);
-    expect(sheet.status).toBe(200);
-    // The site's own classes must be in the stylesheet, not just Tailwind's reset.
-    expect(await sheet.text()).toContain(".ca-grid");
+    const cssUrls = [...new Set([...html.matchAll(/href="([^"]+\.css(?:\?[^"]*)?)"/g)].map((m) => m[1]))];
+    expect(cssUrls.length).toBeGreaterThan(0);
+    const sheets = await Promise.all(
+      cssUrls.map(async (url) => {
+        const sheet = await fetch(`${BASE}${url}`);
+        expect(sheet.status).toBe(200);
+        return sheet.text();
+      }),
+    );
+    // The site's own classes must be in the stylesheets, not just Tailwind's reset or fonts.
+    expect(sheets.join("\n")).toContain(".ca-grid");
   });
   it("unknown pages return 404", async () => {
     expect((await fetch(`${BASE}/definitely-missing`)).status).toBe(404);

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { SocialPreviewDock } from "@/components/ui/social-preview-dock";
+import { FlipLink } from "@/components/ui/flip-links";
 import { PHOTOS } from "@/lib/photos";
 import { NAME, ROLE, contact } from "@/lib/site";
 import InteractiveWordmark from "./components/InteractiveWordmark";
@@ -28,9 +28,9 @@ export default function Footer() {
           <div className="relative z-20 flex flex-col items-start gap-5 md:items-end">
             <nav aria-label="Footer" className="flex flex-wrap gap-1">
               {FOOTER_NAV.map(({ href, label }) => (
-                <Link key={href} href={href} className="ca-mono px-3.5 py-2 text-sm font-bold uppercase tracking-widest transition-colors hover:bg-ca-blue hover:text-white">
+                <FlipLink key={href} href={href} className="ca-mono px-3.5 py-2 text-sm font-bold uppercase tracking-widest transition-colors hover:bg-ca-blue hover:text-white">
                   {label}
-                </Link>
+                </FlipLink>
               ))}
             </nav>
             <SocialPreviewDock profile={FOOTER_PROFILE} email={contact.email} />
@@ -40,7 +40,9 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} {NAME}</span>
           <span className="ca-mono flex items-center gap-4 text-xs uppercase tracking-wider">
             {LEGAL_LINKS.map(({ href, label }) => (
-              <Link key={href} href={href} className="hover:underline">{label}</Link>
+              <FlipLink key={href} href={href} className="hover:underline">
+                {label}
+              </FlipLink>
             ))}
           </span>
         </div>
